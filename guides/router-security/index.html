@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lock down your router | It's Broke</title>
+<meta name="description" content="Ten minutes of router settings that keep strangers out of your home network, and how to tell when a router is too old to trust.">
+<link rel="icon" href="../../favicon.ico?v=2" sizes="any">
+<link rel="icon" href="../../favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=2">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#140B2E">
+<link rel="preload" href="../../assets/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=dad6832a">
+<script src="../../assets/site.js?v=a8874d0f" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="hud" id="top">
+  <a class="mark" href="../../">ITSBROKE.WTF</a>
+  <nav aria-label="Site"><a href="../../#how">HOW TO PLAY</a><a href="../../#quests">QUESTS</a><a href="../../tips/">TIPS</a><a href="../../guides/">GUIDES</a><a href="../../#continue">CONTINUE</a><button type="button" id="snd" aria-pressed="false" hidden><canvas id="eq" width="20" height="12" aria-hidden="true"></canvas><span id="snd-label">MUSIC: OFF</span></button></nav>
+</header>
+<main>
+<section><p class="meta"><a href="../#security">SECURITY</a><span>UPDATED DECEMBER 2026</span></p><h1>LOCK DOWN YOUR ROUTER</h1>
+<p>Everything in the house goes through one box that nobody has logged in to since the day it was installed. Give it ten minutes a year.</p>
+</section>
+<section>
+<h2>GET IN</h2>
+<ol>
+  <li>Use the router maker’s app if there is one. Otherwise look for the address on the sticker. It’s often <code>192.168.1.1</code> or <code>192.168.0.1</code>, typed into a browser at home.</li>
+  <li>The sticker also has the first login. If that still works, so would anybody else’s guess.</li>
+</ol>
+</section>
+<section>
+<h2>CHANGE THESE, IN THIS ORDER</h2>
+<ol>
+  <li>The admin password. It’s not the Wi-Fi password. It’s the one that controls the router.</li>
+  <li>Updates. Turn on automatic ones, or check now if there’s no such switch.</li>
+  <li>Wi-Fi security: WPA3, or WPA2/WPA3 mixed if something old won’t connect. Never WEP, and never open.</li>
+  <li>The Wi-Fi password. Three or four random words are strong and easy to read out loud to a guest.</li>
+  <li>Remote management, sometimes called WAN access. Off.</li>
+  <li>WPS, the push-button joining. Off.</li>
+</ol>
+</section>
+<section>
+<h2>USE THE GUEST NETWORK</h2>
+<p>Put visitors on it, and the smart stuff too: TVs, plugs, cameras and anything cheap with an app. If one of them gets broken into, it can’t see your computers.</p>
+</section>
+<section>
+<h2>SEE WHO&#x27;S THERE</h2>
+<p>The device list shows everything connected. Names are cryptic, so turn Wi-Fi off on your phone and see what disappears. Can’t place one? Change the Wi-Fi password and see what complains.</p>
+</section>
+<section>
+<h2>WHEN TO RETIRE IT</h2>
+<ul>
+  <li>Search the maker’s site for your model. If it says end of life or end of support, it gets no more fixes, and old routers are what criminals go looking for.</li>
+  <li>If the best security it offers is plain WPA2 from 2014, it’s due.</li>
+  <li>Rented from the internet company? Ask them for a current one. That’s what the rent is for.</li>
+</ul>
+</section>
+<section>
+<h2>GOOD TO KNOW</h2>
+<ul>
+  <li>Hiding the network name doesn’t hide it. It only annoys you.</li>
+  <li>A factory reset puts the sticker password back. Do that with any used router, then start at step 1.</li>
+</ul>
+</section>
+<section class="more-help"><h2>CONTINUE?</h2><p>Rather hand it off? That&rsquo;s what I&rsquo;m here for.</p><a class="go" href="../../#continue">START A JOB</a></section>
+</main>
+<footer class="foot">
+  <div class="footrow">
+    <nav aria-label="Legal"><a href="../../privacy/">Privacy Policy</a><a href="../../terms/">Terms of Service</a></nav>
+    <a class="totop" href="#top"><svg viewBox="0 0 7 7" width="14" height="14" aria-hidden="true"><path d="M3 0h1v1h1v1h1v1h1v1H5v3H2V4H0V3h1V2h1V1h1z"/></svg>BACK TO TOP</a>
+  </div>
+  <p><img class="life" src="../../favicon.svg?v=2" alt="" width="16" height="16">&copy; 2026 Hooked &amp; Loaded LLC. All rights reserved. It&rsquo;s Broke is a service of Hooked &amp; Loaded LLC, North Dakota.</p>
+</footer>
+</div>
+</body>
+</html>

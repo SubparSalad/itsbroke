@@ -8,6 +8,7 @@ Every release is kept as a branch, so any version can be browsed or downloaded a
 
 | Version | Branch |
 | --- | --- |
+| 3.4.0 | `backup/v3.4.0` |
 | 3.3.0 | `backup/v3.3.0` |
 | 3.2.1 draft | `backup/v3.2.1-draft` |
 | 3.2.0 draft | `backup/v3.2.0-draft` |
@@ -25,6 +26,12 @@ Every release is kept as a branch, so any version can be browsed or downloaded a
 | 1.0.0 | `backup/v1.0.0` |
 
 The older `v1-backup` and `v2-backup` branches are the same as `backup/v1.1.0` and `backup/v2.5.0`.
+
+## [3.4.0] - 2026-12-25
+
+### Added
+- 18 guides, 40 in total. New categories: Games, Make + Grow, and Web, Code + AI.
+- Code boxes in guides, and reading links from every quest.
 
 ## [3.3.0] - 2026-12-25
 

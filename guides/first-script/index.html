@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Write your first useful script | It's Broke</title>
+<meta name="description" content="Install Python on Windows, Mac or Linux and write a six-line program that finds the biggest files in your Downloads folder.">
+<link rel="icon" href="../../favicon.ico?v=2" sizes="any">
+<link rel="icon" href="../../favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=2">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#140B2E">
+<link rel="preload" href="../../assets/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=dad6832a">
+<script src="../../assets/site.js?v=a8874d0f" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="hud" id="top">
+  <a class="mark" href="../../">ITSBROKE.WTF</a>
+  <nav aria-label="Site"><a href="../../#how">HOW TO PLAY</a><a href="../../#quests">QUESTS</a><a href="../../tips/">TIPS</a><a href="../../guides/">GUIDES</a><a href="../../#continue">CONTINUE</a><button type="button" id="snd" aria-pressed="false" hidden><canvas id="eq" width="20" height="12" aria-hidden="true"></canvas><span id="snd-label">MUSIC: OFF</span></button></nav>
+</header>
+<main>
+<section><p class="meta"><a href="../#code">WEB, CODE + AI</a><span>UPDATED DECEMBER 2026</span></p><h1>WRITE YOUR FIRST USEFUL SCRIPT</h1>
+<p>You don’t need a course. You need one small annoying job and about twenty minutes. This one finds what’s filling up your Downloads folder. It only looks. It doesn’t change or delete anything.</p>
+<p class="jump"><span>Jump to your system:</span> <a href="#windows">WINDOWS</a> <a href="#mac">MAC</a> <a href="#linux">LINUX</a></p>
+</section>
+<section>
+<h2>THE SCRIPT</h2>
+<p>Type this into a plain text file and save it as <code>biggest.py</code>. The gap at the start of the last line matters.</p>
+<pre tabindex="0"><code>from pathlib import Path
+
+downloads = Path.home() / "Downloads"
+files = [f for f in downloads.rglob("*") if f.is_file()]
+files.sort(key=lambda f: f.stat().st_size, reverse=True)
+for f in files[:10]:
+    print(round(f.stat().st_size / 1_000_000), "MB", f.name)</code></pre>
+</section>
+<section>
+<h2>ON YOUR SYSTEM</h2>
+<div class="os">
+<div id="windows">
+<h3>WINDOWS</h3>
+<ul>
+  <li>Get Python from <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org</a> or the Microsoft Store.</li>
+  <li>Write the file in Notepad. When saving, set the type to All Files, or you’ll end up with <code>biggest.py.txt</code>.</li>
+  <li>Right-click inside the folder you saved it in, choose Open in Terminal, and run <code>py biggest.py</code>.</li>
+</ul>
+</div>
+<div id="mac">
+<h3>MAC</h3>
+<ul>
+  <li>Open Terminal and type <code>python3</code>. If it isn’t there, the Mac offers to install Apple’s developer tools. Say yes.</li>
+  <li>In TextEdit, choose Format, then Make Plain Text before you save.</li>
+  <li>Type <code>python3</code> and a space, drag the file into the Terminal window, and press Return.</li>
+  <li>It will ask permission to look in Downloads. That’s the Mac doing its job.</li>
+</ul>
+</div>
+<div id="linux">
+<h3>LINUX</h3>
+<ul>
+  <li>Python is already there.</li>
+  <li>Open a terminal in that folder and run <code>python3 biggest.py</code>.</li>
+</ul>
+</div>
+</div>
+</section>
+<section>
+<h2>WHAT IT SAYS, LINE BY LINE</h2>
+<ol>
+  <li>Borrow a tool for working with folders.</li>
+  <li>Say which folder to look in.</li>
+  <li>Make a list of every file in it, and in the folders inside it.</li>
+  <li>Sort that list by size, biggest first.</li>
+  <li>Take the first ten.</li>
+  <li>Print the size in megabytes and the name.</li>
+</ol>
+</section>
+<section>
+<h2>NOW BREAK IT</h2>
+<ul>
+  <li>Change 10 to 25.</li>
+  <li>Change “Downloads” to “Documents” or “Videos.”</li>
+  <li>Change <code>"*"</code> to <code>"*.zip"</code> to see only zip files.</li>
+</ul>
+<p>Changing one thing at a time and seeing what happens is most of programming.</p>
+</section>
+<section>
+<h2>WHEN IT YELLS AT YOU</h2>
+<ul>
+  <li>Read the last line of the error first. That’s the actual complaint. The rest is where it happened.</li>
+  <li>“Command not found” means Python isn’t installed, or it wants <code>python3</code>.</li>
+  <li>“IndentationError” means the spaces at the start of a line are off.</li>
+</ul>
+</section>
+<section>
+<h2>FOUR RULES BEFORE YOU LET ONE CHANGE THINGS</h2>
+<ol>
+  <li>Work on a copy of the folder.</li>
+  <li>Have it print what it would do before it does it.</li>
+  <li>Never run a script you can’t roughly explain, wherever it came from.</li>
+  <li>Keep passwords out of the file.</li>
+</ol>
+</section>
+<section>
+<h2>WHERE NEXT</h2>
+<p><a href="https://automatetheboringstuff.com" target="_blank" rel="noopener">Automate the Boring Stuff with Python</a> is free to read online, and it’s about exactly this kind of job.</p>
+</section>
+<section class="more-help"><h2>CONTINUE?</h2><p>Rather hand it off? That&rsquo;s what I&rsquo;m here for.</p><a class="go" href="../../#continue">START A JOB</a></section>
+</main>
+<footer class="foot">
+  <div class="footrow">
+    <nav aria-label="Legal"><a href="../../privacy/">Privacy Policy</a><a href="../../terms/">Terms of Service</a></nav>
+    <a class="totop" href="#top"><svg viewBox="0 0 7 7" width="14" height="14" aria-hidden="true"><path d="M3 0h1v1h1v1h1v1h1v1H5v3H2V4H0V3h1V2h1V1h1z"/></svg>BACK TO TOP</a>
+  </div>
+  <p><img class="life" src="../../favicon.svg?v=2" alt="" width="16" height="16">&copy; 2026 Hooked &amp; Loaded LLC. All rights reserved. It&rsquo;s Broke is a service of Hooked &amp; Loaded LLC, North Dakota.</p>
+</footer>
+</div>
+</body>
+</html>

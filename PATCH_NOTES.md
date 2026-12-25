@@ -2,7 +2,11 @@
 
 What changed, in plain language. The technical list is in [CHANGELOG.md](CHANGELOG.md).
 
-## PATCH 3.3 "INSERT COIN" (live)
+## PATCH 3.4 "READ THE MANUAL" (live)
+
+- 18 new guides, from laggy games to house plants in January. That makes 40.
+
+## PATCH 3.3 "INSERT COIN"
 
 - Everything from the patches below is now live.
 - New icon: a cracked gold coin. The heart has been traded in.
