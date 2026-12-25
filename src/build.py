@@ -259,7 +259,7 @@ for gd in GUIDES:
         else:
             b = blocks_html(lines); words += len(re.sub(r"<[^>]+>", " ", b).split())
             out.append(f"<section>\n<h2>{html.escape(head)}</h2>\n{b}\n</section>")
-    out.append('<section><p><a href="../">All guides</a></p><a class="go" href="../../#continue">RATHER HAND IT OFF? START A JOB</a></section>')
+    out.append('<section><a class="go" href="../../#continue">RATHER HAND IT OFF? START A JOB</a></section>')
     gd["words"] = words
     write(f'guides/{gd["slug"]}/index.html', page("../../", sentence(gd["title"]), gd["desc"], "\n".join(out)))
 G = [(gd["slug"],) for gd in GUIDES]
