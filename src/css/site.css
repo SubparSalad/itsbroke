@@ -60,15 +60,15 @@ section[id]{scroll-margin-top:16px}
 @media (max-width:520px){.items li{grid-template-columns:1fr}.items .price{text-align:left}}
 
 /* ---------- panels: inner pages are built from the same bordered boxes as the home page ---------- */
-.wrap>section:first-of-type{padding:clamp(12px,3vw,32px) 0 4px;gap:16px;animation:crt .6s cubic-bezier(.2,.8,.2,1) both}
+main>section:first-of-type{padding:clamp(12px,3vw,32px) 0 4px;gap:16px;animation:crt .6s cubic-bezier(.2,.8,.2,1) both}
 @keyframes crt{0%{transform:scale(.3,.006);filter:brightness(5)}35%{transform:scale(1,.006);filter:brightness(5)}100%{transform:none;filter:none}}
-.wrap>section:not(:first-of-type):not(:has(>.cards)):not(.shop){border:4px solid #4A3790;background:var(--panel);padding:clamp(18px,4vw,32px);transition:border-color .12s steps(3)}
-.wrap>section:not(:first-of-type):not(:has(>.cards)):not(.shop):hover{border-color:var(--cyan)}
-.wrap>section>h2{font-size:clamp(14px,2vw,18px);line-height:1.6;color:var(--coin)}
-.wrap>section:has(>.cards)>h2{color:var(--oneup)}
+main>section:not(:first-of-type):not(:has(>.cards)):not(.shop){border:4px solid #4A3790;background:var(--panel);padding:clamp(18px,4vw,32px);transition:border-color .12s steps(3)}
+main>section:not(:first-of-type):not(:has(>.cards)):not(.shop):hover{border-color:var(--cyan)}
+main>section>h2{font-size:clamp(14px,2vw,18px);line-height:1.6;color:var(--coin)}
+main>section:has(>.cards)>h2{color:var(--oneup)}
 .wrap p,.wrap li{max-width:76ch}
 .wrap .tiplist li,.wrap .cards li,.wrap .items li{max-width:none}
-.wrap>section.more-help.more-help{border-color:var(--coin);gap:16px}
+main>section.more-help.more-help{border-color:var(--coin);gap:16px}
 .more-help h2::after{content:" 9";color:var(--hot);animation:blink 1s steps(1) infinite}
 @media (min-width:860px){.cards{display:grid;grid-template-columns:1fr 1fr}}
 .cards a::before{content:"> ";color:var(--hot)}

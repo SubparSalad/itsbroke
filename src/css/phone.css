@@ -42,8 +42,8 @@
   .continue .email{font-size:clamp(30px,9.4vw,44px);overflow-wrap:normal;white-space:nowrap}
   /* inner pages */
   h1{font-size:clamp(22px,6.6vw,34px)}
-  .wrap>section:not(:first-of-type):not(:has(>.cards)):not(.shop){padding:18px 16px;border-width:3px}
-  .wrap>section>h2{font-size:15px}
+  main>section:not(:first-of-type):not(:has(>.cards)):not(.shop){padding:18px 16px;border-width:3px}
+  main>section>h2{font-size:15px}
   .cats a:last-child:nth-child(odd){grid-column:1/-1}
   .jump{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
   .jump>:first-child{margin-top:4px}

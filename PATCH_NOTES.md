@@ -2,6 +2,10 @@
 
 What changed, in plain language. The technical list is in [CHANGELOG.md](CHANGELOG.md).
 
+## PATCH 3.2.1 (draft, not live)
+
+- Bug hunt and security check. Smoother after long visits, and the alien found the Guides page.
+
 ## PATCH 3.2 (draft, not live)
 
 - Pick your quest from twelve tiles, each with its own color and moving pixel art.

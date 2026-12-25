@@ -153,13 +153,13 @@ function setupPage(){
   rest=new IntersectionObserver(function(es){
     es.forEach(function(e){e.target.classList.toggle('off',!e.isIntersecting)});
   },{rootMargin:'120px 0px'});
-  [].forEach.call(d.querySelectorAll('.wrap>*:not(header)'),function(b){rest.observe(b)});
+  [].forEach.call(d.querySelectorAll('main>*,.foot'),function(b){rest.observe(b)});
   if(calm)return;
   /* Blocks that start below the fold scan in the first time they're reached. What's on screen is left alone. */
   show=new IntersectionObserver(function(es){
     es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');show.unobserve(e.target)}});
   },{rootMargin:'0px 0px -48px 0px'});
-  [].forEach.call(d.querySelectorAll('.wrap>*:not(header),.cards>li,.os>div'),function(b){
+  [].forEach.call(d.querySelectorAll('main>*,.foot,.cards>li,.os>div'),function(b){
     if(b.getBoundingClientRect().top>innerHeight*.94){b.classList.add('rv');show.observe(b)}
   });
 }
@@ -197,7 +197,7 @@ function peekSoon(ms){clearTimeout(peekT);peekT=setTimeout(peekNow,ms)}
 function peekNow(){
   if(d.hidden||busy||moving||!wrap||d.querySelector('.e404')){peekSoon(6000);return}
   hidePeek();
-  var spots=[].filter.call(d.querySelectorAll('.wrap>.box,.wrap>.tip,.wrap>.continue,.wrap>section:not(.title):not(.jar)'),function(b){
+  var spots=[].filter.call(d.querySelectorAll('main>section:not(.title):not(.jar),.cards>li'),function(b){
     var r=b.getBoundingClientRect();return parseFloat(getComputedStyle(b).borderTopWidth)>1&&r.top>70&&r.top<innerHeight-60&&!(b.classList.contains('rv')&&!b.classList.contains('in'));
   });
   if(!spots.length){peekSoon(3000);return}
@@ -296,9 +296,10 @@ var soft=!!(window.fetch&&window.DOMParser&&window.URL&&window.Promise&&history.
 try{history.replaceState(history.state,'',location.href)}catch(e){soft=false}
 function norm(p){return p.replace(/index\.html$/,'')}
 function abs(doc,sel,attr,base){var n=doc.querySelector(sel);return n?new URL(n.getAttribute(attr),base).href:''}
+var leaving=[];
 function slideAll(w,frames,opt,done){
-  var parts=[].filter.call(w.children,function(e){return !e.classList.contains('hud')&&e.getClientRects().length}),last;
-  parts.forEach(function(e){last=e.animate(frames,opt)});
+  var parts=[].filter.call(w.querySelectorAll('main>*,.foot'),function(e){return e.getClientRects().length}),last;
+  parts.forEach(function(e){last=e.animate(frames,opt);if(opt.fill)leaving.push(last)});
   if(last)last.onfinish=done;else done();
 }
 function go(href,push,y,back){
@@ -327,7 +328,8 @@ function go(href,push,y,back){
     leavePage();
     if(push){try{history.replaceState({y:scrollY,i:idx},'')}catch(e){}idx++;history.pushState({i:idx},'',u.href)}
     here=norm(u.pathname);d.title=got.doc.title;
-    if(fresh){fresh.media='all';cur.parentNode.removeChild(cur)}
+    /* clearing the handlers matters: each one remembers the page it was made on, and so on back to the first */
+    if(fresh){fresh.onload=fresh.onerror=null;fresh.media='all';cur.parentNode.removeChild(cur)}
     /* Its links and pictures are written relative to its own address: spell them out, in case the address bar has moved on. */
     ['href','src','data-src'].forEach(function(k){
       [].forEach.call(got.nw.querySelectorAll('['+k+']'),function(n){
@@ -339,6 +341,9 @@ function go(href,push,y,back){
     var bar=old.querySelector('.hud'),spare=next.querySelector('.hud');
     if(bar&&spare)next.replaceChild(bar,spare);
     old.parentNode.replaceChild(next,old);
+    /* a finished slide still holds on to what it moved: let go, so the old page can be cleared from memory */
+    if(old.getAnimations)old.getAnimations({subtree:true}).forEach(function(x){x.cancel()});
+    leaving.forEach(function(x){x.cancel()});leaving=[];
     [].forEach.call(d.querySelectorAll('script[data-page]'),function(s){s.parentNode.removeChild(s)});
     var t=u.hash&&d.getElementById(decodeURIComponent(u.hash.slice(1)));
     if(t){jump(0);jump(Math.max(0,Math.round(t.getBoundingClientRect().top+scrollY-16)))}else jump(y||0);

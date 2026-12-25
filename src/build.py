@@ -90,12 +90,14 @@ def page(root, title, desc, body, noindex=False):
 {assets(root, "site")}
 </head>
 <body>
-<div class="wrap" role="main">
+<div class="wrap">
 <header class="hud" id="top">
   <a class="mark" href="{root}">ITSBROKE.WTF</a>
   <nav aria-label="Site"><a href="{root}#how">HOW TO PLAY</a><a href="{root}#quests">QUESTS</a><a href="{root}tips/">TIPS</a><a href="{root}guides/">GUIDES</a><a href="{root}#continue">CONTINUE</a>{SND}</nav>
 </header>
+<main>
 {body}
+</main>
 {footer(root)}
 </div>
 </body>
@@ -395,7 +397,7 @@ urls = ["", "tips/", "guides/"] + [f"guides/{g[0]}/" for g in G] + ["privacy/", 
 if not DRAFT:
   write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "\n".join(f"  <url><loc>https://itsbroke.wtf/{u}</loc></url>" for u in urls) + "\n</urlset>\n")
-  write("robots.txt", "User-agent: *\nAllow: /\nDisallow: /backup/\n\nSitemap: https://itsbroke.wtf/sitemap.xml\n")
+  write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: https://itsbroke.wtf/sitemap.xml\n")
 if DRAFT:
     os.remove(os.path.join(OUT, "404.html")); os.remove(os.path.join(OUT, "assets", "404.js"))
 print(len(tips), "tips,", len(GUIDES), "guides,", sum(len(f) for _, _, f in os.walk(OUT)), "files in dist/", "(draft)" if DRAFT else "")

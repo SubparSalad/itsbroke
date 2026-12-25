@@ -8,6 +8,7 @@ Every release is kept as a branch, so any version can be browsed or downloaded a
 
 | Version | Branch |
 | --- | --- |
+| 3.2.1 draft | `backup/v3.2.1-draft` |
 | 3.2.0 draft | `backup/v3.2.0-draft` |
 | 3.1.0 draft | `backup/v3.1.0-draft` |
 | 3.0.0 | `backup/v3.0.0` |
@@ -23,6 +24,18 @@ Every release is kept as a branch, so any version can be browsed or downloaded a
 | 1.0.0 | `backup/v1.0.0` |
 
 The older `v1-backup` and `v2-backup` branches are the same as `backup/v1.1.0` and `backup/v2.5.0`.
+
+## [3.2.1] - Draft, not live
+
+### Fixed
+- Old pages are cleared from memory after moving between pages.
+- The home title could stop halfway through its power-on if you scrolled away at once.
+- The alien now visits the Guides page.
+- Header, main content and footer are separate landmarks for screen readers.
+
+### Security
+- Removed the public copy of the version 1 page, the only page without a content security policy. It is still in `backup/v1.0.0`.
+- Build tool pinned to an exact version.
 
 ## [3.2.0] - Draft, not live
 

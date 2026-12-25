@@ -7,6 +7,8 @@
 ::selection{background:#FF6FB5;color:#140B2E}
 html{scrollbar-color:#D6257F #140B2E}
 
+/* The landmark is for screen readers; its sections lay out as if it weren't there. */
+main{display:contents}
 /* The top bar: identical on every page, and it stays put while pages slide underneath. */
 .hud{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:26px;font:400 13px/1.6 var(--pixel);position:relative;z-index:1}
 .hud .mark{color:var(--coin);text-decoration:none;font-size:16px}
@@ -50,8 +52,8 @@ html{scrollbar-color:#D6257F #140B2E}
 .rv.in{opacity:1;animation:rv .42s steps(7) backwards}
 @keyframes rv{from{opacity:1;clip-path:inset(0 0 100% 0);filter:brightness(1.7)}to{opacity:1;clip-path:inset(0 0 0 0);filter:none}}
 /* Anything off screen stops animating, so the page only moves where you're looking. */
-/* (A block's own power-on is exempt: its clipping makes the browser think it is off screen, and pausing it there would leave it blank.) */
-.off:not(.rv),.off *,.off *::before,.off *::after{animation-play-state:paused!important}
+/* (Only what's inside a block pauses. Pausing the block's own power-on could freeze it half drawn.) */
+.off *,.off *::before,.off *::after{animation-play-state:paused!important}
 
 /* Where a jump within the page lands: the section blinks a frame around itself. */
 .landed{animation:landed .9s steps(1)}
