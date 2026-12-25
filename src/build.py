@@ -3,6 +3,7 @@
 
     python3 src/build.py            the real site, into dist/
     python3 src/build.py --draft    a preview copy: every page marked noindex, no sitemap or robots file
+    python3 src/build.py --analysis the real site with nothing minified, into analysis/, for reading and auditing. Never publish it.
 
 Reads src/content (tips, guides), src/templates (home, pricing, privacy), src/css and src/js, and
 writes plain static files. Needs `pip install segno` for the QR codes. If terser is installed
@@ -15,8 +16,10 @@ import sprites
 
 SRC = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(SRC)
-OUT = os.path.join(ROOT, "dist")
 DRAFT = "--draft" in sys.argv
+ANALYSIS = "--analysis" in sys.argv
+assert not (DRAFT and ANALYSIS), "pick one: --draft or --analysis"
+OUT = os.path.join(ROOT, "analysis" if ANALYSIS else "dist")
 EMAIL_QR = "mailto:help@itsbroke.wtf?subject=It%27s%20broke"
 TIP_JAR = "https://buymeacoffee.com/subpar"
 
@@ -33,9 +36,11 @@ os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
 shutil.move(os.path.join(OUT, "fonts"), os.path.join(OUT, "assets", "fonts"))
 
 def min_css(s):
+    if ANALYSIS: return s
     s = re.sub(r"/\*.*?\*/", "", s, flags=re.S)
     return "".join(line.strip() for line in s.splitlines()) + "\n"
 def min_js(s):
+    if ANALYSIS: return s
     terser = os.path.join(ROOT, "node_modules", ".bin", "terser")
     if not os.path.exists(terser): return s
     return subprocess.run([terser, "--compress", "--mangle"], input=s, capture_output=True, text=True, check=True).stdout + "\n"
@@ -73,7 +78,24 @@ def footer(root):
   </div>
   <p>{life(root)}&copy; 2026 Hooked &amp; Loaded LLC. All rights reserved. It&rsquo;s Broke is a service of Hooked &amp; Loaded LLC, North Dakota.</p>
 </footer>"""
-def page(root, title, desc, body, noindex=False):
+SITE = "https://itsbroke.wtf/"
+UPDATED = "2026-12-25"      # goes in the sitemap and the guides' data: change it when the words change
+def ld(data): return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>\n"
+def share(path, title, desc, about):
+    """The page's one true address, what a shared link shows, and the same facts in the form search engines read."""
+    url = SITE + path; e = html.escape
+    out = (f'<link rel="canonical" href="{url}">\n<meta property="og:type" content="{"article" if about else "website"}">\n<meta property="og:site_name" content="It\'s Broke">\n'
+           f'<meta property="og:title" content="{e(title)}">\n<meta property="og:description" content="{e(desc)}">\n<meta property="og:url" content="{url}">\n'
+           f'<meta property="og:image" content="{SITE}og.png">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+           f'<meta property="og:image:alt" content="It\'s Broke: game over for broken tech.">\n<meta name="twitter:card" content="summary_large_image">\n')
+    trail = [("It's Broke", SITE)] + ([("Guides", SITE + "guides/")] if about else []) + [(title, url)]
+    graph = [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(trail)]}]
+    if about:
+        org = {"@type": "Organization", "@id": SITE + "#business", "name": "It's Broke", "url": SITE, "logo": SITE + "icon-512.png"}
+        graph.append({"@type": "TechArticle", "headline": title, "description": desc, "articleSection": about, "dateModified": UPDATED, "inLanguage": "en-US",
+                      "mainEntityOfPage": url, "image": SITE + "og.png", "author": org, "publisher": org})
+    return out + ld({"@context": "https://schema.org", "@graph": graph})
+def page(root, title, desc, body, noindex=False, path="", about=""):
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -82,7 +104,7 @@ def page(root, title, desc, body, noindex=False):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)} | It's Broke</title>
 <meta name="description" content="{html.escape(desc)}">
-{NOINDEX if (noindex or DRAFT) else ""}<link rel="icon" href="{root}favicon.ico?v=2" sizes="any">
+{NOINDEX if (noindex or DRAFT) else ""}{share(path, title, desc, about) if path else ""}<link rel="icon" href="{root}favicon.ico?v=2" sizes="any">
 <link rel="icon" href="{root}favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{root}apple-touch-icon.png?v=2">
 <link rel="manifest" href="{root}site.webmanifest">
@@ -136,15 +158,15 @@ for k, (start, name) in enumerate(starts):
     items = "\n".join(f"    <li>{typo(t)}</li>" for t in tips[start:end])
     body.append(f'<section>\n  <h2>{html.escape(name)}</h2>\n  <ul class="tiplist">\n{items}\n  </ul>\n</section>')
 body.append('<section class="more-help"><h2>CONTINUE?</h2><p>Still broke? Tell me what it&rsquo;s doing.</p><a class="go" href="../#continue">START A JOB</a></section>')
-write("tips/index.html", page("../", "1,000 pro tips for phones, PCs, Wi-Fi and consoles",
-      "A thousand short, blunt tech tips: wet phones, slow PCs, Wi-Fi dead zones, scams, consoles, backups, 3D printing and more.", "\n".join(body)))
+write("tips/index.html", page("../", "1,000 pro tips for phones, PCs and Wi-Fi",
+      "A thousand short, blunt tech tips: wet phones, slow PCs, Wi-Fi dead zones, scams, consoles, backups, 3D printing and more.", "\n".join(body), path="tips/"))
 
 
 # ---------- pricing + privacy ----------
 for name in ("pricing", "privacy"):
     t = read("templates", name + ".html")
     meta = dict(re.findall(r"<!-- (\w+): (.*?) -->\n", t))
-    write(name + "/index.html", page("../", meta["title"], html.unescape(meta["description"]), re.sub(r"<!-- \w+: .*? -->\n", "", t).strip(), noindex=meta["noindex"] == "yes"))
+    write(name + "/index.html", page("../", meta["title"], html.unescape(meta["description"]), re.sub(r"<!-- \w+: .*? -->\n", "", t).strip(), noindex=meta["noindex"] == "yes", path=name + "/"))
 
 # ---------- guides ----------
 GUIDE_ROOT = "../"      # where guide links point from the page being written
@@ -242,9 +264,15 @@ for gd in GUIDES:
         else:
             b = blocks_html(lines); words += len(re.sub(r"<[^>]+>", " ", b).split())
             out.append(f"<section>\n<h2>{html.escape(head)}</h2>\n{b}\n</section>")
+    kin = [x for x in GUIDES if x["cat"] == gd["cat"]]; at = kin.index(gd); kin = (kin[at + 1:] + kin[:at])[:4 if len(kin) > 4 else 2]
+    said = " ".join(ln for _, ls in gd["parts"] for ln in ls)
+    kin = [x for x in kin if f'[[{x["slug"]}|' not in said]
+    if kin:
+        cards = "\n".join(f'  <li><a href="../{x["slug"]}/">{html.escape(x["title"])}</a><p>{typo(x["desc"])}</p></li>' for x in kin)
+        out.append(f'<section>\n<h2>MORE IN {html.escape(gd["cat"])}</h2>\n<ul class="cards">\n{cards}\n</ul>\n</section>')
     out.append('<section class="more-help"><h2>CONTINUE?</h2><p>Rather hand it off? That&rsquo;s what I&rsquo;m here for.</p><a class="go" href="../../#continue">START A JOB</a></section>')
     gd["words"] = words
-    write(f'guides/{gd["slug"]}/index.html', page("../../", sentence(gd["title"]), gd["desc"], "\n".join(out)))
+    write(f'guides/{gd["slug"]}/index.html', page("../../", sentence(gd["title"]), gd["desc"], "\n".join(out), path=f'guides/{gd["slug"]}/', about=sentence(gd["cat"])))
 G = [(gd["slug"],) for gd in GUIDES]
 idx = ['<section><h1>GUIDES</h1><p class="lede">Plain-language how-tos for Windows, Mac and Linux. No sign-up and no fluff.</p>\n<nav class="cats" aria-label="Guide categories">'
        + "".join(f'<a href="#{slug}">{html.escape(name)}<span>{sum(1 for gd in GUIDES if gd["cat"] == name)}</span></a>' for name, slug, _ in CATS) + "</nav></section>"]
@@ -252,7 +280,7 @@ for name, slug, blurb in CATS:
     cards = "\n".join(f'  <li><a href="{gd["slug"]}/">{html.escape(gd["title"])}</a><p>{typo(gd["desc"])}</p></li>' for gd in GUIDES if gd["cat"] == name)
     idx.append(f'<section id="{slug}">\n<h2>{html.escape(name)}</h2>\n<p>{typo(blurb)}</p>\n<ul class="cards">\n{cards}\n</ul>\n</section>')
 write("guides/index.html", page("../", "Tech guides for Windows, Mac and Linux",
-      "Free how-to guides: slow computers, printers, phones, privacy, scams, backups, games, 3D printing, house plants, first scripts and AI, with Windows, Mac and Linux steps.", "\n".join(idx)))
+      "Free how-to guides for slow computers, printers, phones, scams, backups, games, 3D printing and more, with Windows, Mac and Linux steps.", "\n".join(idx), path="guides/"))
 print(len(GUIDES), "guides;", sum(g["words"] for g in GUIDES), "words;", {g["slug"]: g["words"] for g in GUIDES})
 
 # ---------- home ----------
@@ -313,12 +341,20 @@ quests.append(f"""    <li class="secret">
           <p class="verdict" id="verdict" role="status"></p>
         </div>
       </div></li>""")
+offers = re.findall(r"^@ (.+?) \| .+? \| (.+)$", read("content", "quests.txt"), re.M)
+home_ld = ld({"@context": "https://schema.org", "@graph": [
+    {"@type": "ProfessionalService", "@id": SITE + "#business", "name": "It's Broke", "legalName": "Hooked & Loaded LLC", "url": SITE, "email": "help@itsbroke.wtf",
+     "logo": SITE + "icon-512.png", "image": SITE + "og.png",
+     "description": "Phone, console and PC repair, custom PC builds, home networks, game servers, websites, small programs and 3D printed parts.",
+     "areaServed": {"@type": "AdministrativeArea", "name": "Southeast North Dakota"},
+     "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Services", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": sentence(n).replace("pcs", "PCs"), "description": d}} for n, d in offers]}},
+    {"@type": "WebSite", "@id": SITE + "#website", "url": SITE, "name": "It's Broke", "inLanguage": "en-US", "publisher": {"@id": SITE + "#business"}}]})
 assert len(quests) == len(sprites.ICONS) == 12, "the quest grid is laid out for twelve tiles"
 GUIDE_ROOT = "../"
 h = read("templates", "home.html")
 for key, val in (("<!--SIZERS-->", "\n".join(f"      <li>{typo(t)}</li>" for t in sorted(tips, key=len)[-6:])),
                  ("<!--TIP1-->", typo(tips[0])), ("<!--TIP1B-->", typo(tips[0])), ("<!--TOTAL-->", str(len(tips))),
-                 ("<!--QUESTS-->", "\n".join(quests)), ("<!--QR-->", qr_svg), ("<!--TV-->", sprites.scene()), ("<!--CUP-->", cup), ("<!--LIFE-->", life("")), ("<!--TOTOP-->", TOTOP),
+                 ("<!--LD-->", home_ld), ("<!--QUESTS-->", "\n".join(quests)), ("<!--QR-->", qr_svg), ("<!--TV-->", sprites.scene()), ("<!--CUP-->", cup), ("<!--LIFE-->", life("")), ("<!--TOTOP-->", TOTOP),
                  ("<!--CSP-->", csp(BOOT)), ("<!--BOOT-->", "<script>" + BOOT + "</script>" + ("\n" + NOINDEX.strip() if DRAFT else "")),
                  ("<!--ASSETS-->", assets("", "home").replace('data-src="assets/tips.txt"', ""))):
     assert h.count(key) == 1, key
@@ -343,7 +379,7 @@ tb = ['<section><h1>TERMS OF SERVICE</h1><p class="lede">Last updated December 2
 for name, items in T:
     tb.append(f"<section>\n<h2>{name}</h2>\n<ul>\n" + "\n".join(f"  <li>{typo(i)}</li>" for i in items) + "\n</ul>\n</section>")
 tb.append('<section>\n<h2>PRIVACY</h2>\n<p>What this site does and doesn&rsquo;t collect is on the <a href="../privacy/">privacy page</a>.</p>\n</section>')
-write("terms/index.html", page("../", "Terms of service", "Plain-language terms for using itsbroke.wtf.", "\n".join(tb)))
+write("terms/index.html", page("../", "Terms of service", "The plain-language rules for using itsbroke.wtf: guides and tips, repair quotes, the tip jar, links and ads.", "\n".join(tb), path="terms/"))
 # The 404 page: a large alien "hiding" behind a small houseplant. Mostly met by people poking at addresses that don't exist.
 ALIEN = """
 ....g.........g....
@@ -404,8 +440,8 @@ write("404.html", page("/", "Page not found", "That page doesn't exist.",
 urls = ["", "tips/", "guides/"] + [f"guides/{g[0]}/" for g in G] + ["privacy/", "terms/"]
 if not DRAFT:
   write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-        "\n".join(f"  <url><loc>https://itsbroke.wtf/{u}</loc></url>" for u in urls) + "\n</urlset>\n")
+        "\n".join(f"  <url><loc>https://itsbroke.wtf/{u}</loc><lastmod>{UPDATED}</lastmod></url>" for u in urls) + "\n</urlset>\n")
   write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: https://itsbroke.wtf/sitemap.xml\n")
 if DRAFT:
     os.remove(os.path.join(OUT, "404.html")); os.remove(os.path.join(OUT, "assets", "404.js"))
-print(len(tips), "tips,", len(GUIDES), "guides,", sum(len(f) for _, _, f in os.walk(OUT)), "files in dist/", "(draft)" if DRAFT else "")
+print(len(tips), "tips,", len(GUIDES), "guides,", sum(len(f) for _, _, f in os.walk(OUT)), "files in", os.path.basename(OUT) + "/", "(draft)" if DRAFT else "(analysis, not minified)" if ANALYSIS else "")

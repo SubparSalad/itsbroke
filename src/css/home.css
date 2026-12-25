@@ -17,7 +17,6 @@ a:hover{color:#fff}
 button{font-family:inherit}
 :focus-visible{outline:3px solid var(--coin);outline-offset:4px}
 .wrap{max-width:1040px;margin:0 auto;padding:0 24px 48px;display:flex;flex-direction:column;gap:56px}
-.todo{border-bottom:2px dashed var(--coin)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
@@ -70,7 +69,6 @@ button{font-family:inherit}
 .tile .f2{visibility:hidden}
 .tile h3{font-size:12px;line-height:1.5;color:var(--c)}
 .tile p{font-size:22px;line-height:1.15}
-.tile a{color:var(--c)}
 .quests .q{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer}
 .quests .q::after{content:"";position:absolute;inset:-3px}
 .quests .q:focus-visible{outline:none}

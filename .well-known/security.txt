@@ -1,4 +1,0 @@
-Contact: mailto:help@itsbroke.wtf
-Expires: 2027-12-24T00:00:00.000Z
-Preferred-Languages: en
-Canonical: https://itsbroke.wtf/.well-known/security.txt

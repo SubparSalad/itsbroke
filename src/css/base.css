@@ -116,7 +116,7 @@ html.moving::after{content:"LOADING...";position:fixed;left:0;right:0;top:45%;te
 @keyframes duck{from{transform:none}to{transform:translateY(44px)}}
 @media (max-width:640px){.peek.peek{width:48px;height:29px}.peek svg{width:38px;height:26px;margin-top:3px}}
 /* One-line announcements: catching him, or the cheat code. */
-.toast{position:fixed;left:50%;bottom:22px;z-index:20;transform:translate(-50%,0);width:max-content;max-width:calc(100vw - 32px);padding:14px 18px;font:400 12px/1.7 "Press Start 2P","Courier New",monospace;text-align:center;color:#7CFF6B;background:#0B0620;border:3px solid currentColor;visibility:hidden}
+.toast{position:fixed;left:50%;bottom:22px;z-index:20;transform:translate(-50%,0);width:max-content;max-width:calc(100vw - 32px);padding:14px 18px;font:400 12px/1.7 "Press Start 2P","Courier New",monospace;text-align:center;color:#7CFF6B;background:#0B0620;border:3px solid currentColor;visibility:hidden;pointer-events:none}
 .toast.on{visibility:visible;animation:toast .25s steps(4)}
 @keyframes toast{from{transform:translate(-50%,90px)}}
 /* The cheat: everything on a green phosphor monitor. */

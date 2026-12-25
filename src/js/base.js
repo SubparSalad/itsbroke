@@ -120,17 +120,20 @@ function size(){
   SW=sc.width=w;SH=sc.height=h;sc.style.width=w*3+'px';sc.style.height=h*3+'px';stars=[];
   for(var i=0;i<Math.round(w*h/1300);i++)stars.push({x:Math.random()*w,y:Math.random()*h,z:1+(i%3)});
 }
-function draw(){
+function draw(k){
+  k=k||1;
   var boost=Math.max(level(),warp),streak=1+Math.round(warp*6);
-  if(warp>0&&!busy)warp=Math.max(0,warp-.06);      /* ease back to cruising speed after a jump */
+  if(warp>0&&!busy)warp=Math.max(0,warp-.06*k);      /* ease back to cruising speed after a jump */
   sx.clearRect(0,0,SW,SH);
   for(var i=0;i<stars.length;i++){
-    var s=stars[i];s.x-=s.z*.12*(1+boost*5);if(s.x<0){s.x+=SW;s.y=Math.random()*SH}
+    var s=stars[i];s.x-=s.z*.12*k*(1+boost*5);if(s.x<0){s.x+=SW;s.y=Math.random()*SH}
     sx.fillStyle=TINT[s.z-1];sx.fillRect(s.x|0,s.y|0,streak,1);
   }
   if(on)drawEq();
 }
-function loop(){draw();requestAnimationFrame(loop)}
+/* Drawn 30 times a second whatever the screen's own rate. The stars move in 3-pixel steps, so more frames only cost battery. */
+var drawn=0;
+function loop(t){requestAnimationFrame(loop);var dt=t-drawn;if(dt<30)return;drawn=t;draw(Math.min(dt,100)/16.67)}
 addEventListener('resize',function(){size();if(calm)draw()});
 size();if(calm)draw();else requestAnimationFrame(loop);
 
@@ -298,6 +301,8 @@ var soft=!!(window.fetch&&window.DOMParser&&window.URL&&window.Promise&&history.
 [].forEach.call(d.querySelectorAll('head link[href],.hud a[href]'),function(l){l.href=l.classList.contains('mark')?l.href.split('#')[0]:l.href});
 try{history.replaceState(history.state,'',location.href)}catch(e){soft=false}
 function norm(p){return p.replace(/index\.html$/,'')}
+/* A mangled #part in a link must not stop a page change halfway. */
+function byHash(h){try{return h.length>1?d.getElementById(decodeURIComponent(h.slice(1))):null}catch(e){return null}}
 function abs(doc,sel,attr,base){var n=doc.querySelector(sel);return n?new URL(n.getAttribute(attr),base).href:''}
 var leaving=[];
 function slideAll(w,frames,opt,done){
@@ -348,7 +353,7 @@ function go(href,push,y,back){
     if(old.getAnimations)old.getAnimations({subtree:true}).forEach(function(x){x.cancel()});
     leaving.forEach(function(x){x.cancel()});leaving=[];
     [].forEach.call(d.querySelectorAll('script[data-page]'),function(s){s.parentNode.removeChild(s)});
-    var t=u.hash&&d.getElementById(decodeURIComponent(u.hash.slice(1)));
+    var t=byHash(u.hash);
     if(t){jump(0);jump(Math.max(0,Math.round(t.getBoundingClientRect().top+scrollY-16)))}else jump(y||0);
     setupPage();focusTop();
     if(got.homejs){var s=d.createElement('script');s.src=got.homejs;s.setAttribute('data-page','');d.head.appendChild(s)}
@@ -379,13 +384,22 @@ d.addEventListener('click',function(e){
     if(u.hash.length<2){if(u.pathname!==location.pathname||!u.search){e.preventDefault();toTop()}return}
     if(calm||!wrap||!wrap.animate)return;
     if(u.hash==='#top'){e.preventDefault();toTop();return}
-    var dest=d.getElementById(decodeURIComponent(u.hash.slice(1)));
+    var dest=byHash(u.hash);
     if(dest){e.preventDefault();warpTo(dest,u.hash)}
     return;
   }
   if(!soft||!/(\/|\.html)$/.test(u.pathname))return;
   e.preventDefault();go(u.href,true);
 });
+/* Pointing at a link, or putting a finger on it, starts fetching that page, so it's usually there by the time of the click. */
+var warmed={};
+function warm(e){
+  var a=soft&&e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;
+  var u=new URL(a.href,location.href),k=u.origin+u.pathname;
+  if(u.origin!==location.origin||warmed[k]||norm(u.pathname)===here||!/(\/|\.html)$/.test(u.pathname)||(navigator.connection&&navigator.connection.saveData))return;
+  warmed[k]=1;fetch(k).then(function(r){return r.text()}).catch(function(){warmed[k]=0});
+}
+d.addEventListener('pointerover',warm,{passive:true});d.addEventListener('touchstart',warm,{passive:true});
 addEventListener('popstate',function(e){
   var i=(e.state&&e.state.i)||0,back=i<idx;idx=i;
   if(!soft||norm(location.pathname)===here)return;      /* a jump within the page: the browser handles it */

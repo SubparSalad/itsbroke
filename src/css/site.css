@@ -40,7 +40,6 @@ code{font:400 .68em/1.5 ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,"D
 .os>div:nth-child(2) h3{color:var(--hot)}
 .os>div:nth-child(3) h3{color:var(--oneup)}
 section[id]{scroll-margin-top:16px}
-@media (min-width:700px){.cards.two{display:grid;grid-template-columns:1fr 1fr}}
 .foot{display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:10px;font-size:22px;color:var(--dim);border-top:2px solid #3B2A72;padding-top:22px}
 .foot nav{display:flex;flex-wrap:wrap;gap:6px 22px}
 .foot a{color:var(--dim)}

@@ -96,7 +96,7 @@ if(!calm){
 /* ---------- Attempted hacks: the scoreboard ---------- */
 var RANKS=['HARMLESS','CURIOUS','SNEAKY','MENACE','MASTER HACKER'];
 IB.board=function(k){
-  var s=IB.score,n=s.keys+s.alien+s.cheat*2+s.chest*4,r=n>7?4:n>4?3:n>2?2:n?1:0;
+  var s=IB.score,n=s.keys+s.alien+s.cheat*2,r=s.chest?4:n>4?3:n>2?2:n?1:0;      /* only cracking the chest earns the top rank */
   for(var id in s)$('hk-'+id).textContent=('00'+Math.min(999,s[id])).slice(-3);
   $('threat').textContent=RANKS[r];
   [].forEach.call($('meter').children,function(e,i){e.className=i<=r?'lit':''});
@@ -109,8 +109,8 @@ IB.board();
   var box=$('vault'),win=$('q11'),cip=$('cipher'),raw=cip.textContent,n=0,out=$('verdict'),ans=$('answer'),bad=0,working=false,
       NOPE=['NOPE. THE CHEST SNICKERS.','THE LOCK DOES NOT EVEN BLINK.','CLOSE! (NOT REALLY.)','THAT KEY JUST SNAPPED OFF.'];
   if(!window.crypto||!crypto.subtle||!window.TextEncoder){out.textContent='This lock needs a newer browser.';return}
-  $('wheel').hidden=$('guess').hidden=$('ask').hidden=false;
-  $('ask').addEventListener('click',function(){out.textContent=IB.hint()});
+  $('wheel').hidden=$('guess').hidden=$('ask').hidden=false;IB.stage=0;      /* a fresh, locked chest: hints start over with it */
+  $('ask').addEventListener('click',function(){out.textContent=IB.hint();IB.bump('cheat')});      /* asking for the answer is cheating, and the scoreboard knows */
   function turn(by){
     n=(n+by+26)%26;$('turned').textContent='SHIFT '+n;
     cip.textContent=raw.replace(/[A-Z]/g,function(l){return String.fromCharCode((l.charCodeAt(0)-65-n+26)%26+65)});
@@ -201,7 +201,7 @@ var rc=$('scroller'),rx=rc.getContext('2d'),RW=0,dpr=1,seen=true,font='16px "Pre
     MSG='ITSBROKE.WTF PRESENTS ... CRACKED BY: YOU ... FIXED BY: ME ... PHONES + CONSOLES + PCS + CURSED WI-FI ... NO SERIAL NUMBER REQUIRED ... GREETZ TO EVERYONE WHO BACKS UP THEIR STUFF ... NO GREETZ TO GAS STATION CHARGERS ... WORLD: NORTH DAKOTA, THE 701 ... PRESS START A JOB TO CONTINUE ...     ',
     HUE=['#FFE14D','#FF6FB5','#3DE8FF','#7CFF6B'],off=0,CW=18;
 function sizeScroller(){dpr=Math.min(window.devicePixelRatio||1,2);RW=rc.clientWidth;rc.width=Math.round(RW*dpr);rc.height=Math.round(56*dpr)}
-function drawScroller(t,boost){
+function drawScroller(t,boost,k){
   rx.setTransform(dpr,0,0,dpr,0,0);rx.clearRect(0,0,RW,56);rx.font=font;rx.textBaseline='middle';
   if(calm){rx.fillStyle=HUE[0];rx.textAlign='center';rx.fillText(RW<620?'CRACKED BY: YOU':'CRACKED BY: YOU ... FIXED BY: ME',RW/2,29);return}
   var total=MSG.length*CW,first=Math.floor(off/CW);
@@ -210,14 +210,16 @@ function drawScroller(t,boost){
     var x=i*CW-off,y=29+Math.round(Math.sin(x*.022+t*.004)*(9+boost*8));
     rx.fillStyle=HUE[(Math.floor(i/6)+Math.floor(t/400))%4];rx.fillText(ch,x,y);
   }
-  off+=1.6;if(off>total)off-=total;
+  off+=1.6*k;if(off>total)off-=total;
 }
 watch(function(e){seen=e[0].isIntersecting},{},rc);
+/* k is how many 60ths of a second have gone by, so the text runs at one speed on 60, 90 and 120 Hz screens. */
+var was=0;
 function frame(t){
-  var boost=level();
   if(dead)return;
-  if(seen||calm)drawScroller(t,boost);
   if(!calm)requestAnimationFrame(frame);
+  var dt=t-was;if(!calm&&dt<12)return;was=t;
+  if(seen||calm)drawScroller(t,level(),Math.min(dt,100)/16.67);
 }
 function resize(){sizeScroller();if(calm)frame(0)}
 addEventListener('resize',resize);sizeScroller();
