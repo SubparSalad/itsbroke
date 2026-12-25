@@ -6,6 +6,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>It's Broke | Tech repair in southeast North Dakota</title>
 <meta name="description" content="Phone, console and PC repair, custom builds, home networks and game servers in southeast North Dakota (701). If it's broke, email help@itsbroke.wtf.">
+<link rel="canonical" href="https://itsbroke.wtf/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="It's Broke">
+<meta property="og:title" content="It's Broke | Tech repair in southeast North Dakota">
+<meta property="og:description" content="Phones, consoles, PCs and Wi-Fi fixed. Custom rigs, game servers and one-off parts built. Southeast North Dakota, the 701.">
+<meta property="og:url" content="https://itsbroke.wtf/">
+<meta property="og:image" content="https://itsbroke.wtf/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="It's Broke: game over for broken tech.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"It's Broke","legalName":"Hooked & Loaded LLC","url":"https://itsbroke.wtf/","email":"help@itsbroke.wtf","image":"https://itsbroke.wtf/og.png","description":"Phone, console and PC repair, custom PC builds, home networks, game servers and made-to-order parts.","areaServed":{"@type":"AdministrativeArea","name":"Southeast North Dakota"}}</script>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#140B2E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
@@ -91,28 +108,31 @@ button{font-family:inherit}
 .box{border:4px solid var(--cyan);background:var(--panel);padding:clamp(20px,4vw,36px);display:flex;flex-direction:column;gap:22px}
 .label{font-size:clamp(18px,2.6vw,26px);line-height:1.4;color:var(--coin)}
 .quests{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-.quests li{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;padding:6px 10px;margin:0 -10px;animation:pick 9.6s steps(1) infinite;animation-delay:calc(var(--i)*1.2s)}
+.quests>li{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;padding:6px 10px;margin:0 -10px;animation:pick 9.6s steps(1) infinite;animation-delay:calc(var(--i)*1.2s)}
 .quests h3{flex:0 0 330px;max-width:100%;font-size:14px;line-height:1.6;color:var(--cyan)}
 .quests h3 span{color:var(--hot)}
 .quests p{flex:1 1 380px}
 .quests .secret h3,.quests .secret a{color:var(--oneup)}
 @keyframes pick{0%{background:rgba(61,232,255,.10);box-shadow:inset 4px 0 0 var(--coin)}12.5%,100%{background:none;box-shadow:none}}
 .quests:hover li{animation:none}
-.quests li:hover,.quests li:focus-within{background:rgba(61,232,255,.14);box-shadow:inset 4px 0 0 var(--coin)}
-.quests li:hover h3 span{animation:blink .5s steps(1) infinite}
+.quests>li:hover,.quests>li:focus-within{background:rgba(61,232,255,.14);box-shadow:inset 4px 0 0 var(--coin)}
+.quests>li:hover h3 span{animation:blink .5s steps(1) infinite}
 .quests .q{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer}
 .quests .q[aria-expanded="true"]{color:var(--coin)}
-.js .quests li:has(.q){cursor:pointer}
-.more{flex:1 1 100%;margin:8px 0 6px;border:3px solid var(--oneup);background:var(--ink);padding:14px 18px;cursor:auto}
+.js .quests>li:has(.q){cursor:pointer}
+.more{flex:1 1 100%;margin:10px 0 8px;border:3px solid var(--oneup);background:var(--ink);padding:18px 22px 22px;cursor:auto;position:relative;z-index:3;font:400 17px/1.6 ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;color:#EDE8FF}
 .js .more{display:none}
 .js .more.open{display:block;animation:boot .4s steps(8) both}
 @keyframes boot{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
-.more .path{font:400 11px/1.8 var(--pixel);color:var(--oneup);margin-bottom:8px;overflow-wrap:anywhere}
+.more .path{font:400 11px/1.8 var(--pixel);color:var(--oneup);overflow-wrap:anywhere}
 .more .path::after{content:"_";animation:blink 1s steps(1) infinite}
-.more dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 20px}
-.more dt{font:400 11px/2.2 var(--pixel);color:var(--hot)}
-.more dd{margin:0}
-@media (max-width:600px){.more dl{grid-template-columns:1fr;gap:2px}.more dd{margin-bottom:8px}}
+.more h4{font:400 12px/1.6 var(--pixel);color:var(--hot);margin:18px 0 8px}
+.more ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.more li{padding-left:2ch;text-indent:-2ch;max-width:70ch}
+.more li::before{content:"> ";color:var(--oneup)}
+.more p{max-width:70ch}
+.quests .q[aria-expanded="true"] span{display:inline-block;transform:rotate(90deg) translateX(-2px);margin-right:.9em}
+@media (max-width:600px){.more{padding:14px 14px 18px;font-size:16px}.more .path{font-size:8px}}
 </style>
 <section class="box" id="quests">
   <h2 class="label">SELECT YOUR QUEST</h2>
@@ -120,37 +140,51 @@ button{font-family:inherit}
     <li style="--i:0"><h3><button type="button" class="q" aria-expanded="false" aria-controls="q0"><span aria-hidden="true">&gt; </span>DEVICE REPAIR</button></h3><p>Phones, consoles and computers. Cracked, dead, slow or just acting strange.</p>
       <div class="more" id="q0">
         <p class="path" aria-hidden="true">C:\QUESTS\DEVICE_REPAIR.EXE</p>
-        <dl><dt>LOADOUT</dt><dd>Phone screens, batteries, charging ports, cameras and speakers. Console ports, loud fans, disc drives and drifting controllers. Computers that won&rsquo;t boot, crawl, overheat or need a new part.</dd><dt>COMMON BOSSES</dt><dd>The cracked screen, the phone that dies at 30%, the console that sounds like a jet, the laptop that took a coffee bath.</dd><dt>BRING</dt><dd>The device, its charger and the passcode. If it still turns on, back it up first.</dd></dl>
+        <h4>WHAT YOU GET</h4><ul><li>Phones: screens, batteries, charging ports, cameras and speakers.</li><li>Consoles: video ports, loud fans, disc drives and drifting controllers.</li><li>Computers: won&rsquo;t boot, runs slow, overheats or needs a new part.</li></ul>
+        <h4>COMMON BOSSES</h4><ul><li>The cracked screen.</li><li>The phone that dies at 30%.</li><li>The console that sounds like a jet.</li><li>The laptop that took a coffee bath.</li></ul>
+        <h4>BRING</h4><p>The device, its charger and the passcode. If it still turns on, back it up first.</p>
       </div></li>
     <li style="--i:1"><h3><button type="button" class="q" aria-expanded="false" aria-controls="q1"><span aria-hidden="true">&gt; </span>CUSTOM PCS</button></h3><p>Built around your budget and your games, tested before you take it home.</p>
       <div class="more" id="q1">
         <p class="path" aria-hidden="true">C:\QUESTS\CUSTOM_PC.EXE</p>
-        <dl><dt>LOADOUT</dt><dd>A parts list you approve before anything is ordered, then assembly, tidy cabling, Windows, drivers and a stress test. Upgrades to a PC you already own count too.</dd><dt>COMMON BOSSES</dt><dd>The prebuilt with a mystery power supply, the bottleneck nobody warned you about, the build that won&rsquo;t show a picture.</dd><dt>BRING</dt><dd>Your budget, the games or work it has to handle, and any parts you already have.</dd></dl>
+        <h4>WHAT YOU GET</h4><ul><li>A parts list you approve before anything is ordered.</li><li>Assembly, tidy cabling, Windows and drivers.</li><li>A stress test before it goes home.</li><li>Upgrades to a PC you already own.</li></ul>
+        <h4>COMMON BOSSES</h4><ul><li>The prebuilt with a mystery power supply.</li><li>The bottleneck nobody warned you about.</li><li>The build that won&rsquo;t show a picture.</li></ul>
+        <h4>BRING</h4><p>Your budget, the games or work it has to handle, and any parts you already have.</p>
       </div></li>
     <li style="--i:2"><h3><button type="button" class="q" aria-expanded="false" aria-controls="q2"><span aria-hidden="true">&gt; </span>HOME NETWORK</button></h3><p>Strong Wi-Fi in every room, and ads blocked on every device before they load.</p>
       <div class="more" id="q2">
         <p class="path" aria-hidden="true">C:\QUESTS\HOME_NETWORK.EXE</p>
-        <dl><dt>LOADOUT</dt><dd>Router placement and setup, mesh for big or stubborn houses, wired lines to the TV and consoles, a guest network for smart gadgets, and ad blocking for the whole house.</dd><dt>COMMON BOSSES</dt><dd>The dead zone in the bedroom, buffering at 8 p.m., the router from 2014, the shop that never got signal.</dd><dt>BRING</dt><dd>Your internet plan details and the router&rsquo;s login if you know it. A rough sketch of the house helps.</dd></dl>
+        <h4>WHAT YOU GET</h4><ul><li>Router placement and setup.</li><li>Mesh Wi-Fi for big or stubborn houses.</li><li>Wired lines to the TV and consoles.</li><li>A guest network for smart gadgets.</li><li>Ad blocking for the whole house.</li></ul>
+        <h4>COMMON BOSSES</h4><ul><li>The dead zone in the bedroom.</li><li>Buffering at 8 p.m.</li><li>The router from 2014.</li><li>The shop that never got signal.</li></ul>
+        <h4>BRING</h4><p>Your internet plan details and the router&rsquo;s login if you know it. A rough sketch of the house helps.</p>
       </div></li>
     <li style="--i:3"><h3><button type="button" class="q" aria-expanded="false" aria-controls="q3"><span aria-hidden="true">&gt; </span>PRIVACY + SAFETY</button></h3><p>Accounts locked down, plus one-on-one lessons on spotting scams.</p>
       <div class="more" id="q3">
         <p class="path" aria-hidden="true">C:\QUESTS\PRIVACY_SAFETY.EXE</p>
-        <dl><dt>LOADOUT</dt><dd>A password manager set up and filled in, two-step login on the accounts that matter, backups that run by themselves, and a sit-down lesson on spotting scam calls, texts and emails.</dd><dt>COMMON BOSSES</dt><dd>One password everywhere, the pop-up with a phone number, the gift card request, the account that got taken over.</dd><dt>BRING</dt><dd>The devices you use every day and a list of the accounts you care about most.</dd></dl>
+        <h4>WHAT YOU GET</h4><ul><li>A password manager, set up and filled in.</li><li>Two-step login on the accounts that matter.</li><li>Backups that run by themselves.</li><li>A sit-down lesson on spotting scam calls, texts and emails.</li></ul>
+        <h4>COMMON BOSSES</h4><ul><li>One password everywhere.</li><li>The pop-up with a phone number.</li><li>The gift card request.</li><li>The account that got taken over.</li></ul>
+        <h4>BRING</h4><p>The devices you use every day and a list of the accounts you care about most.</p>
       </div></li>
     <li style="--i:4"><h3><button type="button" class="q" aria-expanded="false" aria-controls="q4"><span aria-hidden="true">&gt; </span>GAMING + SERVERS</button></h3><p>Minecraft servers with plugins, and every classic console in one box under the TV.</p>
       <div class="more" id="q4">
         <p class="path" aria-hidden="true">C:\QUESTS\GAME_SERVERS.EXE</p>
-        <dl><dt>LOADOUT</dt><dd>Minecraft servers for Java or Bedrock with plugins, a whitelist and backups. A retro box that plays your classic games on a modern TV, with controllers mapped properly.</dd><dt>COMMON BOSSES</dt><dd>The server that dies when the laptop sleeps, the world with no backup, the old console that looks rough on a new TV.</dd><dt>BRING</dt><dd>How many players, which version, and the games or consoles you want on the box.</dd></dl>
+        <h4>WHAT YOU GET</h4><ul><li>Minecraft servers for Java or Bedrock.</li><li>Plugins, a whitelist and automatic backups.</li><li>A retro box that plays your classic games on a modern TV.</li><li>Controllers mapped properly.</li></ul>
+        <h4>COMMON BOSSES</h4><ul><li>The server that dies when the laptop sleeps.</li><li>The world with no backup.</li><li>The old console that looks rough on a new TV.</li></ul>
+        <h4>BRING</h4><p>How many players, which version, and the games or consoles you want on the box.</p>
       </div></li>
     <li style="--i:5"><h3><button type="button" class="q" aria-expanded="false" aria-controls="q5"><span aria-hidden="true">&gt; </span>AI SETUP</button></h3><p>The right AI tools picked, set up and explained so they save you time.</p>
       <div class="more" id="q5">
         <p class="path" aria-hidden="true">C:\QUESTS\AI_SETUP.EXE</p>
-        <dl><dt>LOADOUT</dt><dd>Picking tools that fit what you do, setting them up, and showing you how to use them on your real tasks. Includes what never to paste into one.</dd><dt>COMMON BOSSES</dt><dd>Six subscriptions and no idea which to open, answers that sound right and aren&rsquo;t, a messy process waiting to be automated.</dd><dt>BRING</dt><dd>Two or three jobs you wish took less time.</dd></dl>
+        <h4>WHAT YOU GET</h4><ul><li>Tools picked to fit what you actually do.</li><li>Everything set up and signed in.</li><li>A walkthrough on your real tasks.</li><li>What never to paste into one.</li></ul>
+        <h4>COMMON BOSSES</h4><ul><li>Six subscriptions and no idea which to open.</li><li>Answers that sound right and aren&rsquo;t.</li><li>A messy process waiting to be automated.</li></ul>
+        <h4>BRING</h4><p>Two or three jobs you wish took less time.</p>
       </div></li>
     <li style="--i:6"><h3><button type="button" class="q" aria-expanded="false" aria-controls="q6"><span aria-hidden="true">&gt; </span>MADE TO ORDER</button></h3><p>3D prints up to 300 mm a side, hand-blown glass and house plants.</p>
       <div class="more" id="q6">
         <p class="path" aria-hidden="true">C:\QUESTS\MADE_TO_ORDER.EXE</p>
-        <dl><dt>LOADOUT</dt><dd>3D printed parts up to 300 mm a side: brackets, knobs, clips, mounts and replacements for things nobody sells anymore. Hand-blown glass pieces. House plants.</dd><dt>COMMON BOSSES</dt><dd>The broken plastic part with no part number, the gift that has to be one of a kind, the empty windowsill.</dd><dt>BRING</dt><dd>A photo, a sketch, measurements or a model file. For glass and plants, just tell me what you have in mind.</dd></dl>
+        <h4>WHAT YOU GET</h4><ul><li>3D printed parts up to 300 mm a side.</li><li>Brackets, knobs, clips, mounts and replacements nobody sells anymore.</li><li>Hand-blown glass pieces.</li><li>House plants.</li></ul>
+        <h4>COMMON BOSSES</h4><ul><li>The broken plastic part with no part number.</li><li>The gift that has to be one of a kind.</li><li>The empty windowsill.</li></ul>
+        <h4>BRING</h4><p>A photo, a sketch, measurements or a model file. For glass and plants, just tell me what you have in mind.</p>
       </div></li>
     <li style="--i:7" class="secret"><h3><span aria-hidden="true">&gt; </span>SECRET LEVEL</h3><p>Not on the list? <a href="#continue">Ask anyway.</a></p></li>
   </ul>
@@ -1297,7 +1331,11 @@ a.coin:hover{background:var(--coin);color:var(--screen)}
   .continue{grid-template-columns:1fr auto;justify-items:start;text-align:left;gap:48px}
   .continue .say{align-items:flex-start}
 }
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:22px;color:var(--dim)}
+.foot{display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:10px;font-size:22px;color:var(--dim);border-top:2px solid #3B2A72;padding-top:22px}
+.foot nav{display:flex;flex-wrap:wrap;gap:6px 22px}
+.foot a{color:var(--dim)}
+.foot a:hover{color:#fff}
+.foot .fine{font-size:20px;max-width:72ch}
 </style>
 <section class="continue" id="continue">
   <div class="say">
@@ -1324,9 +1362,10 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;fo
   </div>
 </aside>
 
-<footer>
-  <span>Hooked &amp; Loaded LLC. Independent tech repair, builds and custom work.</span>
-  <span><a href="tips/">All tips</a> &nbsp; <a href="guides/">Guides</a> &nbsp; <a href="privacy/">Privacy</a> &nbsp; <a href="#top">Back to top</a></span>
+<footer class="foot">
+  <nav aria-label="Footer"><a href="tips/">Tips</a><a href="guides/">Guides</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="#continue">Contact</a><a href="#top">Back to top</a></nav>
+  <p>&copy; 2026 Hooked &amp; Loaded LLC. All rights reserved. It&rsquo;s Broke is a service of Hooked &amp; Loaded LLC, North Dakota.</p>
+  <p class="fine">Independent repair service. Not affiliated with or endorsed by Apple, Samsung, Sony, Microsoft, Nintendo or any other brand named on this site. Product names are trademarks of their owners.</p>
 </footer>
 
 </div>
@@ -1466,7 +1505,7 @@ if(!calm){
 }
 
 /* ---------- Quests open into a detail window ---------- */
-[].forEach.call(document.querySelectorAll('.quests li'),function(li){
+[].forEach.call(document.querySelectorAll('.quests>li'),function(li){
   var b=li.querySelector('.q'),m=li.querySelector('.more');if(!b)return;
   li.addEventListener('click',function(e){
     if(e.target.closest('.more')||e.target.closest('a'))return;

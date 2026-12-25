@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My phone got wet. now what? | It's Broke</title>
 <meta name="description" content="What to do in the first ten minutes after a phone gets wet, and what makes it worse.">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#140B2E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
@@ -36,7 +41,11 @@ ul,ol{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
 .cards a:hover{color:#fff}
 .go{align-self:flex-start;font:400 14px/1.4 var(--pixel);background:var(--coin);color:var(--screen);text-decoration:none;padding:14px 20px;box-shadow:6px 6px 0 var(--shadow)}
 .go:hover{color:var(--screen);background:#FFEC85}
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:22px;color:var(--dim)}
+.foot{display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:10px;font-size:22px;color:var(--dim);border-top:2px solid #3B2A72;padding-top:22px}
+.foot nav{display:flex;flex-wrap:wrap;gap:6px 22px}
+.foot a{color:var(--dim)}
+.foot a:hover{color:#fff}
+.foot .fine{font-size:20px;max-width:72ch}
 </style>
 </head>
 <body>
@@ -73,9 +82,10 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;fo
 <p>If it does power back on, back it up straight away. Phones that survive a swim sometimes fail a week later.</p>
 </section>
 <section><p><a href="../">More guides</a></p><a class="go" href="../../#continue">START A JOB</a></section>
-<footer>
-  <span>Hooked &amp; Loaded LLC. Independent tech repair, builds and custom work.</span>
-  <span><a href="../../privacy/">Privacy</a> &nbsp; <a href="../../">Home</a></span>
+<footer class="foot">
+  <nav aria-label="Footer"><a href="../../tips/">Tips</a><a href="../../guides/">Guides</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a><a href="../../#continue">Contact</a><a href="../../">Home</a></nav>
+  <p>&copy; 2026 Hooked &amp; Loaded LLC. All rights reserved. It&rsquo;s Broke is a service of Hooked &amp; Loaded LLC, North Dakota.</p>
+  <p class="fine">Independent repair service. Not affiliated with or endorsed by Apple, Samsung, Sony, Microsoft, Nintendo or any other brand named on this site. Product names are trademarks of their owners.</p>
 </footer>
 </div>
 </body>
