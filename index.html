@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
 <style>
-/* Plan: one committed arcade world. Deep purple screen, coin yellow, hot magenta, cyan, 1-up green.
-   Layout: centred title screen, then a left-aligned quest menu, dialog box, how-to-play row and a continue screen. */
+/* One committed arcade world, now with a cracktro streak: starfield, sine scroller, colour-cycling title,
+   and an original chiptune that stays off until the visitor asks for it. */
 :root{
   color-scheme:dark;
   --screen:#140B2E; --panel:#1B1040; --ink:#0B0620; --text:#F5F0FF; --dim:#C9BFEA;
@@ -21,25 +21,34 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--screen);color:var(--text);font:400 26px/1.25 var(--term);position:relative;font-variant-ligatures:none}
 body::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) 3px,rgba(0,0,0,.22) 3px,rgba(0,0,0,.22) 4px)}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1;image-rendering:pixelated}
 h1,h2,h3{font-family:var(--pixel);font-weight:400;margin:0}
 p{margin:0}
 a{color:inherit}
 a:hover{color:#fff}
+button{font-family:inherit}
 :focus-visible{outline:3px solid var(--coin);outline-offset:4px}
 .wrap{max-width:1040px;margin:0 auto;padding:0 24px 48px;display:flex;flex-direction:column;gap:56px}
 .todo{border-bottom:2px dashed var(--coin)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@keyframes blink{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<canvas id="stars" aria-hidden="true"></canvas>
 <div class="wrap">
 
 <style>
 .hud{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding-top:26px;font:400 13px/1.6 var(--pixel)}
 .hud .mark{color:var(--coin);text-decoration:none;font-size:16px}
-.hud nav{display:flex;flex-wrap:wrap;gap:8px 26px}
+.hud nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px}
 .hud nav a{color:var(--cyan);text-decoration:none}
 .hud nav a:hover{color:#fff}
+#snd{display:inline-flex;align-items:center;gap:10px;font:400 12px/1.4 var(--pixel);background:var(--ink);color:var(--hot);border:3px solid var(--hot);padding:9px 12px;cursor:pointer}
+#snd:hover{color:#fff;border-color:#fff}
+#snd[aria-pressed="true"]{color:var(--oneup);border-color:var(--oneup)}
+#eq{width:20px;height:12px;image-rendering:pixelated}
 </style>
 <header class="hud" id="top">
   <a class="mark" href="#top">ITSBROKE.WTF</a>
@@ -47,16 +56,24 @@ a:hover{color:#fff}
     <a href="#quests">QUESTS</a>
     <a href="#how">HOW TO PLAY</a>
     <a href="#continue">CONTINUE</a>
+    <button type="button" id="snd" aria-pressed="false" hidden><canvas id="eq" width="20" height="12" aria-hidden="true"></canvas><span id="snd-label">MUSIC: OFF</span></button>
   </nav>
 </header>
 
 <style>
-.title{display:flex;flex-direction:column;align-items:center;text-align:center;gap:28px;padding:clamp(16px,5vw,56px) 0 8px}
-.stage{font:400 13px/1.6 var(--pixel);color:var(--hot)}
+.title{display:flex;flex-direction:column;align-items:center;text-align:center;gap:28px;padding:clamp(16px,5vw,56px) 0 8px;animation:crt .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes crt{0%{transform:scale(.3,.006);filter:brightness(5)}35%{transform:scale(1,.006);filter:brightness(5)}100%{transform:none;filter:none}}
+.stage{font:400 13px/1.6 var(--pixel);color:var(--hot);animation:blink 1.4s steps(1) infinite}
 .title h1{font-size:clamp(20px,5vw,60px);line-height:1.35;color:var(--coin);text-shadow:4px 4px 0 var(--shadow);max-width:16ch}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .title h1{background:repeating-linear-gradient(to bottom,#FFE14D 0 16px,#FFC53D 16px 24px,#FF9A4D 24px 32px,#FF6FB5 32px 40px,#FF9A4D 40px 48px,#FFC53D 48px 56px);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(clamp(2px,.45vw,4px) clamp(2px,.45vw,4px) 0 var(--shadow));animation:raster 1.4s steps(7) infinite}
+}
+@keyframes raster{to{background-position:0 56px}}
 .title .pitch{max-width:44ch;font-size:clamp(26px,4vw,30px)}
-.start{font:400 16px/1.4 var(--pixel);background:var(--coin);color:var(--screen);text-decoration:none;padding:18px 26px;box-shadow:6px 6px 0 var(--shadow)}
+.start{font:400 16px/1.4 var(--pixel);background:var(--coin);color:var(--screen);text-decoration:none;padding:18px 26px;box-shadow:6px 6px 0 var(--shadow);transition:transform .08s steps(2),box-shadow .08s steps(2)}
 .start:hover{color:var(--screen);background:#FFEC85}
+.start:active{transform:translate(6px,6px);box-shadow:0 0 0 var(--shadow)}
+.scroller{display:block;width:100%;height:56px;border-top:2px solid #3B2A72;border-bottom:2px solid #3B2A72;background:rgba(11,6,32,.7)}
 </style>
 <section class="title">
   <p class="stage">STAGE 1: YOUR PROBLEM</p>
@@ -65,88 +82,173 @@ a:hover{color:#fff}
   <a class="start" href="#continue">START A JOB</a>
 </section>
 
+<canvas class="scroller" id="scroller" height="56" aria-hidden="true"></canvas>
+
 <style>
 .box{border:4px solid var(--cyan);background:var(--panel);padding:clamp(20px,4vw,36px);display:flex;flex-direction:column;gap:22px}
 .label{font-size:clamp(18px,2.6vw,26px);line-height:1.4;color:var(--coin)}
-.quests{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:18px}
-.quests li{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline}
+.quests{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.quests li{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;padding:6px 10px;margin:0 -10px;animation:pick 9.6s steps(1) infinite;animation-delay:calc(var(--i)*1.2s)}
 .quests h3{flex:0 0 330px;max-width:100%;font-size:14px;line-height:1.6;color:var(--cyan)}
 .quests h3 span{color:var(--hot)}
 .quests p{flex:1 1 380px}
 .quests .secret h3,.quests .secret a{color:var(--oneup)}
+@keyframes pick{0%{background:rgba(61,232,255,.10);box-shadow:inset 4px 0 0 var(--coin)}12.5%,100%{background:none;box-shadow:none}}
+.quests:hover li{animation:none}
+.quests li:hover,.quests li:focus-within{background:rgba(61,232,255,.14);box-shadow:inset 4px 0 0 var(--coin)}
+.quests li:hover h3 span{animation:blink .5s steps(1) infinite}
 </style>
 <section class="box" id="quests">
   <h2 class="label">SELECT YOUR QUEST</h2>
   <ul class="quests">
-    <li><h3><span aria-hidden="true">&gt; </span>DEVICE REPAIR</h3><p>Phones, consoles and computers. Cracked, dead, slow or just acting strange.</p></li>
-    <li><h3><span aria-hidden="true">&gt; </span>CUSTOM PCS</h3><p>Built around your budget and your games, tested before you take it home.</p></li>
-    <li><h3><span aria-hidden="true">&gt; </span>HOME NETWORK</h3><p>Strong Wi-Fi in every room, and ads blocked on every device before they load.</p></li>
-    <li><h3><span aria-hidden="true">&gt; </span>PRIVACY + SAFETY</h3><p>Accounts locked down, plus one-on-one lessons on spotting scams.</p></li>
-    <li><h3><span aria-hidden="true">&gt; </span>GAMING + SERVERS</h3><p>Minecraft servers with plugins, and every classic console in one box under the TV.</p></li>
-    <li><h3><span aria-hidden="true">&gt; </span>AI SETUP</h3><p>The right AI tools picked, set up and explained so they save you time.</p></li>
-    <li><h3><span aria-hidden="true">&gt; </span>MADE TO ORDER</h3><p>3D prints up to 300 mm a side, hand-blown glass and house plants.</p></li>
-    <li class="secret"><h3><span aria-hidden="true">&gt; </span>SECRET LEVEL</h3><p>Not on the list? <a href="#continue">Ask anyway.</a></p></li>
+    <li style="--i:0"><h3><span aria-hidden="true">&gt; </span>DEVICE REPAIR</h3><p>Phones, consoles and computers. Cracked, dead, slow or just acting strange.</p></li>
+    <li style="--i:1"><h3><span aria-hidden="true">&gt; </span>CUSTOM PCS</h3><p>Built around your budget and your games, tested before you take it home.</p></li>
+    <li style="--i:2"><h3><span aria-hidden="true">&gt; </span>HOME NETWORK</h3><p>Strong Wi-Fi in every room, and ads blocked on every device before they load.</p></li>
+    <li style="--i:3"><h3><span aria-hidden="true">&gt; </span>PRIVACY + SAFETY</h3><p>Accounts locked down, plus one-on-one lessons on spotting scams.</p></li>
+    <li style="--i:4"><h3><span aria-hidden="true">&gt; </span>GAMING + SERVERS</h3><p>Minecraft servers with plugins, and every classic console in one box under the TV.</p></li>
+    <li style="--i:5"><h3><span aria-hidden="true">&gt; </span>AI SETUP</h3><p>The right AI tools picked, set up and explained so they save you time.</p></li>
+    <li style="--i:6"><h3><span aria-hidden="true">&gt; </span>MADE TO ORDER</h3><p>3D prints up to 300 mm a side, hand-blown glass and house plants.</p></li>
+    <li style="--i:7" class="secret"><h3><span aria-hidden="true">&gt; </span>SECRET LEVEL</h3><p>Not on the list? <a href="#continue">Ask anyway.</a></p></li>
   </ul>
 </section>
 
 <style>
 .tip{border:4px solid var(--text);background:var(--ink);padding:clamp(20px,4vw,32px);display:flex;flex-direction:column;align-items:flex-start;gap:16px}
 .tip h2{font-size:14px;line-height:1.6;color:var(--oneup)}
-.tips{list-style:none;margin:0;padding:0;display:grid;align-self:stretch}
-.tips li{grid-area:1/1;visibility:hidden;font-size:clamp(30px,4vw,42px);line-height:1.1;color:#fff}
+.tipbox{display:grid;align-self:stretch}
+.tips,.now{grid-area:1/1;font-size:clamp(30px,4vw,42px);line-height:1.1;color:#fff}
+.tips{list-style:none;margin:0;padding:0;display:grid}
+.tips li{grid-area:1/1;visibility:hidden}
 .tips li.on{visibility:visible}
+.now::after{content:"";display:inline-block;width:.45em;height:.8em;margin-left:6px;vertical-align:-.06em;background:var(--oneup);animation:blink 1s steps(1) infinite}
 .tip button{font:400 13px/1.4 var(--pixel);background:none;color:var(--hot);border:3px solid var(--hot);padding:12px 16px;cursor:pointer}
 .tip button:hover{background:var(--hot);color:var(--ink)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 </style>
 <section class="tip">
   <h2 id="tip-count">PRO TIP</h2>
-  <ul class="tips" id="tips" aria-hidden="true">
-    <li class="on">Rice is for dinner. It does not fix wet phones.</li>
-    <li>Blowing in the cartridge never did anything. You know this.</li>
-    <li>If it&rsquo;s making a new noise, that&rsquo;s not a feature.</li>
-    <li>Your Wi-Fi isn&rsquo;t haunted. The router is behind the fish tank.</li>
-    <li>Hitting it only works in movies. Email me before round two.</li>
-    <li>Whatever got spilled on it, just tell me. I&rsquo;ve seen worse.</li>
-    <li>Back up your stuff. Yes, now. I&rsquo;ll wait.</li>
-  </ul>
+  <div class="tipbox">
+    <ul class="tips" id="tips" aria-hidden="true">
+      <li class="on">Rice is for dinner. It does not fix wet phones.</li>
+      <li>Blowing in the cartridge never did anything. You know this.</li>
+      <li>If it’s making a new noise, that’s not a feature.</li>
+      <li>Your Wi-Fi isn’t haunted. The router is behind the fish tank.</li>
+      <li>Hitting it only works in movies. Email me before round two.</li>
+      <li>Whatever got spilled on it, just tell me. I’ve seen worse.</li>
+      <li>Back up your stuff. Yes, now. I’ll wait.</li>
+      <li>“Password123” is not a password. It’s an invitation.</li>
+      <li>Off and on again works more often than anyone admits.</li>
+      <li>A laptop on a blanket is a space heater with a keyboard.</li>
+      <li>Dust is not a cooling upgrade.</li>
+      <li>A gas station charger is a fire with a cable attached.</li>
+      <li>If the battery is bulging, stop reading and unplug it.</li>
+      <li>Your phone isn’t slow. It has 9,000 photos of your dog.</li>
+      <li>Free Wi-Fi is free for everybody. Including that guy.</li>
+      <li>Nobody from Microsoft is calling you. Ever.</li>
+      <li>The pop-up says you have 47 viruses. The pop-up is the virus.</li>
+      <li>One antivirus is plenty. Three is a bar fight.</li>
+      <li>Updates are annoying. Getting hacked is more annoying.</li>
+      <li>If the deal looks too good, the graphics card is a brick.</li>
+      <li>Thermal paste: a pea, not a pancake.</li>
+      <li>The power supply is the one part you never cheap out on.</li>
+      <li>RGB adds zero frames. It does add happiness.</li>
+      <li>Cable management is free therapy.</li>
+      <li>RAM goes in harder than you think. Not that hard, though.</li>
+      <li>Monitor plugged into the motherboard? A classic. No shame.</li>
+      <li>Stick drift isn’t a skill issue. This time.</li>
+      <li>Your console sounds like a jet because it’s full of cat.</li>
+      <li>A console in a closed cabinet is an oven with a save file.</li>
+      <li>Save often. In games and in life.</li>
+      <li>Lag isn’t always your internet. Sometimes it’s your cousin.</li>
+      <li>Wired beats wireless. Every time. Sorry.</li>
+      <li>The router your internet company rents you is rarely the good one.</li>
+      <li>Restart the router before you restart the argument.</li>
+      <li>2.4 goes far. 5 goes fast. Pick your fighter.</li>
+      <li>Your smart TV is watching you back. That can be turned down.</li>
+      <li>Most ads are optional. I can block them for the whole house.</li>
+      <li>If the app is free, you’re the product. Read what it wants.</li>
+      <li>Two-factor is annoying for you and miserable for them.</li>
+      <li>Passwords go in a manager, not on a sticky note.</li>
+      <li>Your birthday is not a PIN. Everyone knows your birthday.</li>
+      <li>That text about a package? You didn’t order a package.</li>
+      <li>The prince does not need help moving his money.</li>
+      <li>Grandma got asked for gift cards? Call before she drives.</li>
+      <li>Check the sender. “Arnazon” is not Amazon.</li>
+      <li>Don’t click it. You know which one I mean.</li>
+      <li>A cracked screen is a countdown, not a personality.</li>
+      <li>Screen protectors cost less than screens. Wild, I know.</li>
+      <li>Your charging port is full of pocket lint. Bet.</li>
+      <li>No paperclips in the charging port. Metal and batteries argue.</li>
+      <li>Batteries like living between 20 and 80. Don’t we all.</li>
+      <li>Minus 20 kills batteries. Keep the phone in an inside pocket.</li>
+      <li>A dashboard in July cooks phones medium rare.</li>
+      <li>Fell in the lake? Power it off. Do not “just check.”</li>
+      <li>Hair dryers melt things. Phones are things.</li>
+      <li>A case is cheaper than a regret.</li>
+      <li>1% storage left is not a flex.</li>
+      <li>Deleting the app doesn’t delete the account.</li>
+      <li>The cloud is just somebody else’s computer.</li>
+      <li>One backup is none. Two is one.</li>
+      <li>A backup you never tested is a rumor.</li>
+      <li>A clicking hard drive is saying goodbye. Listen to it.</li>
+      <li>Files missing? Stop using that drive right now.</li>
+      <li>SSDs don’t need defragging. Let them rest.</li>
+      <li>“It was working yesterday” is how every story starts.</li>
+      <li>Error messages are clues. Screenshot them before you click OK.</li>
+      <li>“I didn’t change anything” is never the whole story. It’s fine.</li>
+      <li>Ctrl+Z has saved more lives than seatbelts. Probably.</li>
+      <li>Ctrl+Shift+T brings the tab back. You’re welcome.</li>
+      <li>87 open tabs is a cry for help.</li>
+      <li>Printers can smell fear.</li>
+      <li>The printer isn’t broken. It’s a printer. That’s worse.</li>
+      <li>Cheap ink is a gamble. So is expensive ink.</li>
+      <li>Tried a different cable? Try a different cable.</li>
+      <li>It’s always the cable. Except when it’s DNS.</li>
+      <li>HDMI 1 or HDMI 2? It’s always the other one.</li>
+      <li>USB goes in on the third try. That’s just science.</li>
+      <li>Label your chargers. Future you says thanks.</li>
+      <li>Minecraft servers eat RAM like creepers eat your house.</li>
+      <li>Too many plugins and the server becomes a slideshow.</li>
+      <li>Back up the world before you update the server.</li>
+      <li>Never give a nine-year-old operator powers. Trust me.</li>
+      <li>Old consoles aren’t junk. They’re sleeping.</li>
+      <li>Batteries leaked in the old Game Boy? Often fixable. Ask.</li>
+      <li>Your old PC isn’t dead. It wants an SSD.</li>
+      <li>More RAM won’t fix a virus. It just gives it legroom.</li>
+      <li>A PC sitting on carpet is a vacuum with a power button.</li>
+      <li>Compressed air, short bursts. Hold the fan still.</li>
+      <li>Vacuuming inside a PC builds static. Static builds regret.</li>
+      <li>3D prints fail at 3 a.m. That’s the rule.</li>
+      <li>The first layer is everything. In printing and in pancakes.</li>
+      <li>If the print looks like spaghetti, it’s spaghetti. Start over.</li>
+      <li>AI is confident, not correct. Check its homework.</li>
+      <li>Don’t paste your passwords into a chatbot.</li>
+      <li>A good question beats a fancy subscription.</li>
+      <li>Plants don’t need Wi-Fi. They need you to stop overwatering.</li>
+      <li>Hot glass looks exactly like cold glass. Ask me how I know.</li>
+      <li>Half of tech support is “is it plugged in.” The rest is swearing.</li>
+      <li>Cheap fixes get expensive when you wait.</li>
+      <li>Read all 100? You’re stalling. Just email me.</li>
+    </ul>
+    <p class="now" id="tip-now" aria-hidden="true" hidden></p>
+  </div>
   <p class="sr" id="tip-live" aria-live="polite">Rice is for dinner. It does not fix wet phones.</p>
   <button type="button" id="tip-next" hidden>NEXT TIP</button>
 </section>
-<script>
-(function(){
-  var items=document.querySelectorAll('#tips li'),count=document.getElementById('tip-count'),
-      live=document.getElementById('tip-live'),next=document.getElementById('tip-next'),i=0;
-  function show(){
-    items.forEach(function(li,n){li.classList.toggle('on',n===i)});
-    count.textContent='PRO TIP '+(i+1)+' OF '+items.length;
-    live.textContent=items[i].textContent;
-  }
-  next.hidden=false;
-  next.addEventListener('click',function(){i=(i+1)%items.length;show()});
-  count.textContent='PRO TIP 1 OF '+items.length;
-})();
-</script>
 
 <style>
 .how{display:flex;flex-direction:column;gap:26px}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px 36px}
 .steps li{display:flex;flex-direction:column;gap:10px}
-.steps .n{font:400 40px/1 var(--pixel);color:var(--hot)}
+.steps .n{font:400 40px/1 var(--pixel);color:var(--hot);align-self:flex-start;animation:chase 3.6s steps(1) infinite;animation-delay:calc(var(--i)*1.2s)}
+@keyframes chase{0%{color:var(--coin);transform:translateY(-6px)}33.3%,100%{color:var(--hot);transform:none}}
 .steps h3{font-size:14px;line-height:1.6;color:var(--cyan)}
-.bonus{display:flex;flex-direction:column;gap:10px}
-.bonus .label{color:var(--oneup)}
-.bonus p{max-width:56ch}
-.coin{align-self:flex-start;margin-top:6px;font:400 13px/1.4 var(--pixel);color:var(--coin);border:3px solid var(--coin);padding:12px 16px;text-decoration:none}
-a.coin:hover{background:var(--coin);color:var(--screen)}
-.coin.todo{border-style:dashed}
 </style>
 <section class="how" id="how">
   <h2 class="label">HOW TO PLAY</h2>
   <ol class="steps">
-    <li><span class="n">1</span><h3>TELL ME THE JOB</h3><p>What it is, what&rsquo;s wrong and when you need it.</p></li>
-    <li><span class="n">2</span><h3>GET THE PRICE</h3><p>Cost and timeline up front, before I start anything.</p></li>
-    <li><span class="n">3</span><h3>COLLECT YOUR LOOT</h3><p>Tested, working and explained in plain language.</p></li>
+    <li><span class="n" style="--i:0">1</span><h3>TELL ME THE JOB</h3><p>What it is, what&rsquo;s wrong and when you need it.</p></li>
+    <li><span class="n" style="--i:1">2</span><h3>GET THE PRICE</h3><p>Cost and timeline up front, before I start anything.</p></li>
+    <li><span class="n" style="--i:2">3</span><h3>COLLECT YOUR LOOT</h3><p>Tested, working and explained in plain language.</p></li>
   </ol>
 </section>
 
@@ -170,10 +272,20 @@ a.coin:hover{background:var(--coin);color:var(--screen)}
   </div>
 </aside>
 
-<section class="bonus">
-  <h2 class="label">BONUS STAGE</h2>
-  <p>I make retro gaming and emulation videos on YouTube. Find them at <span class="todo">[YOUR CHANNEL LINK]</span>.</p>
-  <p>Did a video or a tip save you a repair bill? Insert a coin.</p>
+<style>
+.jar{display:flex;flex-direction:column;gap:10px}
+.jar .label{color:var(--oneup);display:flex;align-items:center;gap:14px}
+.jar p{max-width:56ch}
+.coinpix{width:22px;height:22px;flex:none;background:var(--coin);box-shadow:inset -4px -4px 0 #C99A1E,inset 4px 4px 0 #FFF3A6;clip-path:polygon(27% 0,73% 0,100% 27%,100% 73%,73% 100%,27% 100%,0 73%,0 27%);animation:spin 1s steps(5) infinite alternate}
+@keyframes spin{to{transform:scaleX(.12)}}
+.coin{align-self:flex-start;margin-top:6px;font:400 13px/1.4 var(--pixel);color:var(--coin);border:3px solid var(--coin);padding:12px 16px;text-decoration:none}
+a.coin:hover{background:var(--coin);color:var(--screen)}
+.coin.todo{border-style:dashed}
+</style>
+<section class="jar">
+  <h2 class="label"><span class="coinpix" aria-hidden="true"></span>TIP JAR</h2>
+  <p>The 100 tips up there are free. This jar is for the other kind.</p>
+  <p>It&rsquo;s a donation, never a bill. Paid jobs get a real quote first.</p>
   <span class="coin todo">BUY ME A COFFEE [YOUR LINK]</span>
 </section>
 
@@ -181,6 +293,7 @@ a.coin:hover{background:var(--coin);color:var(--screen)}
 .continue{border:4px solid var(--coin);background:var(--panel);padding:clamp(24px,5vw,48px);display:grid;grid-template-columns:1fr;justify-items:center;align-items:center;text-align:center;gap:36px}
 .continue .say{display:flex;flex-direction:column;align-items:center;gap:18px}
 .continue h2{font-size:clamp(22px,4vw,44px);line-height:1.35;color:var(--coin);text-shadow:4px 4px 0 var(--shadow)}
+.continue h2 span{color:var(--hot)}
 .continue .ask{max-width:40ch}
 .continue .email{font-size:clamp(34px,5vw,56px);line-height:1.1;overflow-wrap:anywhere}
 .continue .email a{color:var(--cyan);text-decoration-thickness:3px;text-underline-offset:8px}
@@ -198,7 +311,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;fo
 </style>
 <section class="continue" id="continue">
   <div class="say">
-    <h2>CONTINUE?</h2>
+    <h2>CONTINUE? <span id="count" aria-hidden="true">9</span></h2>
     <p class="ask">Email me the device or project, what&rsquo;s wrong or what you want, and your deadline.</p>
     <p class="email"><a href="mailto:help@itsbroke.wtf?subject=It%27s%20broke">help@itsbroke.wtf</a></p>
     <p class="base"><span class="world">WORLD 7-01</span>Home base: southeast North Dakota, the 701.</p>
@@ -218,13 +331,188 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;fo
   </div>
 </aside>
 
-<script>if(/[?&]ads=preview/.test(location.search))document.querySelectorAll(".ad").forEach(function(a){a.hidden=false});</script>
-
 <footer>
   <span>Hooked &amp; Loaded LLC. Independent tech repair, builds and custom work.</span>
   <a href="#top">Back to top</a>
 </footer>
 
 </div>
+
+<script>
+(function(){
+'use strict';
+var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+function $(id){return document.getElementById(id)}
+if(/[?&]ads=preview/.test(location.search))document.querySelectorAll('.ad').forEach(function(a){a.hidden=false});
+
+/* ---------- Chiptune: an original loop in D minor, 138 BPM, built from oscillators ---------- */
+var AC=window.AudioContext||window.webkitAudioContext;
+var STEP=60/138/4;
+var CHORD=[[62,65,69],[58,62,65],[55,58,62],[57,61,64]],ROOT=[38,34,31,33];
+var BASS=[0,null,12,0,null,0,12,null,0,null,12,0,null,0,12,7];
+var ARP='x.xx.xx.x.xx.xxx';
+var LEAD={};
+[[0,81,3],[3,77,1],[4,74,2],[6,76,2],[8,77,3],[11,76,1],[12,74,2],[14,69,2],
+ [16,70,3],[19,74,1],[20,77,4],[24,79,2],[26,77,2],[28,74,2],[30,77,2],
+ [32,79,3],[35,82,1],[36,81,2],[38,79,2],[40,74,3],[43,79,1],[44,82,2],[46,81,2],
+ [48,81,4],[52,76,2],[54,73,2],[56,76,2],[58,81,2],[60,85,4]].forEach(function(n){LEAD[n[0]]=n});
+var RUN=[[0,12],[1,12],[2,12],[0,24],[2,12],[1,12],[0,12],[2,0],[0,24],[2,12],[1,12],[0,12],[1,12],[2,12],[0,24],[1,24]];
+function hz(m){return 440*Math.pow(2,(m-69)/12)}
+
+function Engine(ctx){
+  var out=ctx.createGain(),comp=ctx.createDynamicsCompressor(),lp=ctx.createBiquadFilter(),an=ctx.createAnalyser(),
+      bus=ctx.createGain(),bf=ctx.createBiquadFilter(),lead=ctx.createGain(),dl=ctx.createDelay(1),fb=ctx.createGain(),wet=ctx.createGain();
+  lp.type='lowpass';lp.frequency.value=8500;an.fftSize=256;an.smoothingTimeConstant=.6;
+  out.connect(comp);comp.connect(lp);lp.connect(an);an.connect(ctx.destination);
+  bus.connect(out);
+  bf.type='lowpass';bf.frequency.value=950;bf.Q.value=6;bf.connect(bus);
+  lead.connect(bus);lead.connect(dl);dl.delayTime.value=STEP*3;dl.connect(fb);fb.gain.value=.34;fb.connect(dl);dl.connect(wet);wet.gain.value=.3;wet.connect(bus);
+  var len=ctx.sampleRate,nb=ctx.createBuffer(1,len,ctx.sampleRate),d=nb.getChannelData(0);
+  for(var i=0;i<len;i++)d[i]=Math.random()*2-1;
+  function pulse(duty){var n=24,re=new Float32Array(n),im=new Float32Array(n);for(var k=1;k<n;k++)re[k]=2/(k*Math.PI)*Math.sin(k*Math.PI*duty);return ctx.createPeriodicWave(re,im)}
+  var p25=pulse(.25),p12=pulse(.125);
+  function voice(wave,f,t,dur,vol,dest){
+    var o=ctx.createOscillator(),g=ctx.createGain();
+    if(typeof wave==='string')o.type=wave;else o.setPeriodicWave(wave);
+    o.frequency.setValueAtTime(f,t);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.004);g.gain.setValueAtTime(vol,t+dur*.78);g.gain.linearRampToValueAtTime(0,t+dur);
+    o.connect(g);g.connect(dest);o.start(t);o.stop(t+dur+.02);return o;
+  }
+  function kick(t){
+    var o=ctx.createOscillator(),g=ctx.createGain();
+    o.frequency.setValueAtTime(165,t);o.frequency.exponentialRampToValueAtTime(42,t+.11);
+    g.gain.setValueAtTime(.62,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);
+    o.connect(g);g.connect(out);o.start(t);o.stop(t+.26);
+    bus.gain.setValueAtTime(.6,t);bus.gain.linearRampToValueAtTime(1,t+STEP*1.8);
+  }
+  function hit(t,dur,vol,type,freq){
+    var s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();
+    s.buffer=nb;f.type=type;f.frequency.value=freq;
+    g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+    s.connect(f);f.connect(g);g.connect(out);s.start(t,Math.random()*.5);s.stop(t+dur+.02);
+  }
+  function sched(n,t){
+    var bar=Math.floor(n/16)%16,s=n%16,sec=bar>>2,c=bar%4,ch=CHORD[c],root=ROOT[c];
+    if(s%4===0||(c===3&&s===14))kick(t);
+    if(sec>=1&&(s===4||s===12)){hit(t,.14,.5,'bandpass',1800);voice('triangle',190,t,.06,.2,out)}
+    if(bar===15&&s>=12)hit(t,.07,.22,'bandpass',2400);
+    if(s%4===2)hit(t,.04,.2,'highpass',7000);else if(sec>=2&&s%2===1)hit(t,.025,.1,'highpass',8000);
+    var b=BASS[s];
+    if(b!==null){voice('sawtooth',hz(root+b),t,STEP*.92,.3,bf);voice('sine',hz(root),t,STEP*.92,.17,bus)}
+    if(sec!==2&&ARP.charAt(s)==='x'){
+      var o=voice(p25,hz(ch[0]),t,STEP*.95,.12,bus),up=(s%4===2)?12:0;
+      for(var k=0;k<3;k++)o.frequency.setValueAtTime(hz(ch[k]+up),t+k*STEP/3);
+    }
+    if(sec===1||sec===3){var L=LEAD[c*16+s];if(L){var lo=voice(p12,hz(L[1]),t,STEP*L[2]*.96,.2,lead);if(L[2]>2){lo.detune.setValueAtTime(0,t+STEP*1.5);lo.detune.linearRampToValueAtTime(22,t+STEP*2.2);lo.detune.linearRampToValueAtTime(-12,t+STEP*3)}}}
+    if(sec===2){var r=RUN[s];voice(p12,hz(ch[r[0]]+r[1]),t,STEP*.9,.15,lead)}
+  }
+  this.out=out;this.an=an;this.sched=sched;this.voice=voice;this.p25=p25;
+}
+window.itsbrokeTune={Engine:Engine,STEP:STEP};
+
+var ctx,eng,timer,step=0,next=0,on=false,snd=$('snd'),sndLabel=$('snd-label'),freq;
+function pump(){while(next<ctx.currentTime+.12){eng.sched(step,next);next+=STEP;step=(step+1)%256}}
+function musicOn(){
+  if(!ctx){ctx=new AC();eng=new Engine(ctx);freq=new Uint8Array(eng.an.frequencyBinCount)}
+  ctx.resume();step=0;next=ctx.currentTime+.08;
+  var t=ctx.currentTime;eng.out.gain.cancelScheduledValues(t);eng.out.gain.setValueAtTime(0,t);eng.out.gain.linearRampToValueAtTime(.5,t+.4);
+  clearInterval(timer);timer=setInterval(pump,25);on=true;
+  snd.setAttribute('aria-pressed','true');sndLabel.textContent='MUSIC: ON';
+}
+function musicOff(){
+  clearInterval(timer);on=false;
+  var t=ctx.currentTime;eng.out.gain.cancelScheduledValues(t);eng.out.gain.setValueAtTime(eng.out.gain.value,t);eng.out.gain.linearRampToValueAtTime(0,t+.2);
+  setTimeout(function(){if(!on)ctx.suspend()},320);
+  snd.setAttribute('aria-pressed','false');sndLabel.textContent='MUSIC: OFF';
+}
+function blip(m){if(on)eng.voice(eng.p25,hz(m),ctx.currentTime,.05,.09,eng.out)}
+function level(){if(!on)return 0;eng.an.getByteFrequencyData(freq);return (freq[0]+freq[1])/510}
+if(AC){
+  snd.hidden=false;
+  snd.addEventListener('click',function(){on?musicOff():musicOn()});
+  document.addEventListener('visibilitychange',function(){
+    if(!on)return;
+    if(document.hidden){clearInterval(timer);ctx.suspend()}
+    else{ctx.resume();next=Math.max(next,ctx.currentTime+.06);clearInterval(timer);timer=setInterval(pump,25)}
+  });
+}
+
+/* ---------- Pro tips: typed out one at a time ---------- */
+var items=[].slice.call(document.querySelectorAll('#tips li')),tips=items.map(function(li){return li.textContent}),
+    now=$('tip-now'),count=$('tip-count'),live=$('tip-live'),nextBtn=$('tip-next'),ti=0,typing=null;
+function showTip(instant){
+  clearInterval(typing);typing=null;
+  var text=tips[ti],n=0;
+  count.textContent='PRO TIP '+(ti+1)+' OF '+tips.length;live.textContent=text;
+  if(instant||calm){now.textContent=text;return}
+  now.textContent='';
+  typing=setInterval(function(){
+    n++;now.textContent=text.slice(0,n);
+    if(n%3===0)blip(84);
+    if(n>=text.length){clearInterval(typing);typing=null}
+  },22);
+}
+items.forEach(function(li){li.classList.remove('on')});
+now.hidden=false;nextBtn.hidden=false;showTip(true);
+nextBtn.addEventListener('click',function(){
+  if(typing){clearInterval(typing);typing=null;now.textContent=tips[ti];return}
+  ti=(ti+1)%tips.length;blip(72);showTip(false);
+});
+
+/* ---------- Continue countdown ---------- */
+var cnt=$('count'),cv=9;
+if(!calm)setInterval(function(){if(document.hidden)return;cv=cv>0?cv-1:9;cnt.textContent=cv;if(cv===0)blip(60)},1000);
+
+/* ---------- Starfield, scroller and level meter ---------- */
+var sc=$('stars'),sx=sc.getContext('2d'),SW=0,SH=0,stars=[],TINT=['#32266A','#5A49A6','#9C8BE0'];
+function sizeStars(){
+  var w=Math.ceil(innerWidth/3),h=Math.ceil(innerHeight/3);
+  if(w===SW&&h===SH)return;
+  SW=sc.width=w;SH=sc.height=h;stars=[];
+  for(var i=0;i<Math.round(w*h/1300);i++)stars.push({x:Math.random()*w,y:Math.random()*h,z:1+(i%3)});
+}
+function drawStars(boost){
+  sx.clearRect(0,0,SW,SH);
+  for(var i=0;i<stars.length;i++){
+    var s=stars[i];s.x-=s.z*.12*(1+boost*5);if(s.x<0){s.x+=SW;s.y=Math.random()*SH}
+    sx.fillStyle=TINT[s.z-1];sx.fillRect(s.x|0,s.y|0,1,1);
+  }
+}
+var rc=$('scroller'),rx=rc.getContext('2d'),RW=0,dpr=1,seen=true,font='16px "Press Start 2P","Courier New",monospace',
+    MSG='ITSBROKE.WTF PRESENTS ... CRACKED BY: YOU ... FIXED BY: ME ... PHONES + CONSOLES + PCS + CURSED WI-FI ... NO SERIAL NUMBER REQUIRED ... GREETZ TO EVERYONE WHO BACKS UP THEIR STUFF ... NO GREETZ TO GAS STATION CHARGERS ... SOUTHEAST NORTH DAKOTA, WORLD 7-01 ... PRESS START A JOB TO CONTINUE ...     ',
+    HUE=['#FFE14D','#FF6FB5','#3DE8FF','#7CFF6B'],off=0,CW=18;
+function sizeScroller(){dpr=Math.min(window.devicePixelRatio||1,2);RW=rc.clientWidth;rc.width=Math.round(RW*dpr);rc.height=Math.round(56*dpr)}
+function drawScroller(t,boost){
+  rx.setTransform(dpr,0,0,dpr,0,0);rx.clearRect(0,0,RW,56);rx.font=font;rx.textBaseline='middle';
+  if(calm){rx.fillStyle=HUE[0];rx.textAlign='center';rx.fillText(RW<620?'CRACKED BY: YOU':'CRACKED BY: YOU ... FIXED BY: ME',RW/2,29);return}
+  var total=MSG.length*CW,first=Math.floor(off/CW);
+  for(var i=first;i*CW-off<RW;i++){
+    var ch=MSG.charAt(((i%MSG.length)+MSG.length)%MSG.length);if(ch===' ')continue;
+    var x=i*CW-off,y=29+Math.round(Math.sin(x*.022+t*.004)*(9+boost*8));
+    rx.fillStyle=HUE[(Math.floor(i/6)+Math.floor(t/400))%4];rx.fillText(ch,x,y);
+  }
+  off+=1.6;if(off>total)off-=total;
+}
+var ec=$('eq'),ex=ec.getContext('2d'),BINS=[[0,1],[2,3],[4,8],[9,20],[21,44]];
+function drawEq(){
+  ex.clearRect(0,0,20,12);ex.fillStyle=on?'#7CFF6B':'#FF6FB5';
+  for(var b=0;b<5;b++){
+    var h=1;
+    if(on){var sum=0,r=BINS[b];for(var k=r[0];k<=r[1];k++)sum+=freq[k];h=1+Math.round(sum/(r[1]-r[0]+1)/255*11)}
+    ex.fillRect(b*4,12-h,3,h);
+  }
+}
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[0].isIntersecting}).observe(rc);
+function frame(t){
+  var boost=level();
+  drawStars(boost);if(seen)drawScroller(t,boost);drawEq();
+  if(!calm)requestAnimationFrame(frame);
+}
+function resize(){sizeStars();sizeScroller();if(calm)frame(0)}
+addEventListener('resize',resize);sizeStars();sizeScroller();
+if(calm){frame(0)}else requestAnimationFrame(frame);
+if(document.fonts&&document.fonts.load)document.fonts.load('16px "Press Start 2P"').then(function(){if(calm)frame(0)});
+})();
+</script>
 </body>
 </html>
