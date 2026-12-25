@@ -19,7 +19,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--screen);color:var(--text);font:400 26px/1.25 var(--term);position:relative}
+body{margin:0;background:var(--screen);color:var(--text);font:400 26px/1.25 var(--term);position:relative;font-variant-ligatures:none}
 body::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) 3px,rgba(0,0,0,.22) 3px,rgba(0,0,0,.22) 4px)}
 h1,h2,h3{font-family:var(--pixel);font-weight:400;margin:0}
 p{margin:0}
@@ -90,16 +90,43 @@ a:hover{color:#fff}
 </section>
 
 <style>
-.dialog{margin:0;border:4px solid var(--text);background:var(--ink);padding:clamp(20px,4vw,32px);display:flex;flex-direction:column;gap:12px}
-.dialog .skill{font:400 14px/1.6 var(--pixel);color:var(--oneup)}
-.dialog blockquote{margin:0;font-size:clamp(30px,4vw,42px);line-height:1.1;color:#fff}
-.dialog figcaption{font:400 12px/1.7 var(--pixel);color:var(--hot)}
+.tip{border:4px solid var(--text);background:var(--ink);padding:clamp(20px,4vw,32px);display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.tip h2{font-size:14px;line-height:1.6;color:var(--oneup)}
+.tips{list-style:none;margin:0;padding:0;display:grid;align-self:stretch}
+.tips li{grid-area:1/1;visibility:hidden;font-size:clamp(30px,4vw,42px);line-height:1.1;color:#fff}
+.tips li.on{visibility:visible}
+.tip button{font:400 13px/1.4 var(--pixel);background:none;color:var(--hot);border:3px solid var(--hot);padding:12px 16px;cursor:pointer}
+.tip button:hover{background:var(--hot);color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 </style>
-<figure class="dialog">
-  <p class="skill">SKILL: REPAIR</p>
-  <blockquote>&ldquo;The fixing of broken equipment, machinery and electronics.&rdquo;</blockquote>
-  <figcaption>REPAIR SKILL DESCRIPTION, FALLOUT (1997)</figcaption>
-</figure>
+<section class="tip">
+  <h2 id="tip-count">PRO TIP</h2>
+  <ul class="tips" id="tips" aria-hidden="true">
+    <li class="on">Rice is for dinner. It does not fix wet phones.</li>
+    <li>Blowing in the cartridge never did anything. You know this.</li>
+    <li>If it&rsquo;s making a new noise, that&rsquo;s not a feature.</li>
+    <li>Your Wi-Fi isn&rsquo;t haunted. The router is behind the fish tank.</li>
+    <li>Hitting it only works in movies. Email me before round two.</li>
+    <li>Whatever got spilled on it, just tell me. I&rsquo;ve seen worse.</li>
+    <li>Back up your stuff. Yes, now. I&rsquo;ll wait.</li>
+  </ul>
+  <p class="sr" id="tip-live" aria-live="polite">Rice is for dinner. It does not fix wet phones.</p>
+  <button type="button" id="tip-next" hidden>NEXT TIP</button>
+</section>
+<script>
+(function(){
+  var items=document.querySelectorAll('#tips li'),count=document.getElementById('tip-count'),
+      live=document.getElementById('tip-live'),next=document.getElementById('tip-next'),i=0;
+  function show(){
+    items.forEach(function(li,n){li.classList.toggle('on',n===i)});
+    count.textContent='PRO TIP '+(i+1)+' OF '+items.length;
+    live.textContent=items[i].textContent;
+  }
+  next.hidden=false;
+  next.addEventListener('click',function(){i=(i+1)%items.length;show()});
+  count.textContent='PRO TIP 1 OF '+items.length;
+})();
+</script>
 
 <style>
 .how{display:flex;flex-direction:column;gap:26px}
@@ -126,17 +153,33 @@ a:hover{color:#fff}
 </section>
 
 <style>
-.continue{border:4px solid var(--coin);background:var(--panel);padding:clamp(24px,5vw,48px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
+.continue{border:4px solid var(--coin);background:var(--panel);padding:clamp(24px,5vw,48px);display:grid;grid-template-columns:1fr;justify-items:center;align-items:center;text-align:center;gap:36px}
+.continue .say{display:flex;flex-direction:column;align-items:center;gap:18px}
 .continue h2{font-size:clamp(22px,4vw,44px);line-height:1.35;color:var(--coin);text-shadow:4px 4px 0 var(--shadow)}
-.continue .ask{max-width:44ch}
-.continue .email{font-size:clamp(34px,5vw,56px);line-height:1.1;color:var(--cyan);overflow-wrap:anywhere}
+.continue .ask{max-width:40ch}
+.continue .email{font-size:clamp(34px,5vw,56px);line-height:1.1;overflow-wrap:anywhere}
+.continue .email a{color:var(--cyan);text-decoration-thickness:3px;text-underline-offset:8px}
+.continue .email a:hover{color:#fff}
+.scan{margin:0;display:flex;flex-direction:column;align-items:center;gap:16px;position:relative;z-index:3}
+.scan svg{display:block;width:204px;height:204px;background:#F5F0FF;box-shadow:6px 6px 0 var(--shadow)}
+.scan figcaption{font:400 12px/1.7 var(--pixel);color:var(--coin)}
+@media (min-width:820px){
+  .continue{grid-template-columns:1fr auto;justify-items:start;text-align:left;gap:48px}
+  .continue .say{align-items:flex-start}
+}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:22px;color:var(--dim)}
 </style>
 <section class="continue" id="continue">
-  <h2>CONTINUE?</h2>
-  <p class="ask">Email me the device or project, what&rsquo;s wrong or what you want, and your deadline.</p>
-  <p class="email"><span class="todo">[YOUR EMAIL]</span></p>
-  <p>Home base: <span class="todo">[YOUR TOWN]</span></p>
+  <div class="say">
+    <h2>CONTINUE?</h2>
+    <p class="ask">Email me the device or project, what&rsquo;s wrong or what you want, and your deadline.</p>
+    <p class="email"><a href="mailto:help@itsbroke.wtf?subject=It%27s%20broke">help@itsbroke.wtf</a></p>
+    <p>Home base: <span class="todo">[YOUR TOWN]</span></p>
+  </div>
+  <figure class="scan">
+    <svg role="img" aria-label="QR code that starts an email to help@itsbroke.wtf" shape-rendering="crispEdges" viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#0b0620" d="M4 4.5h7m1 0h1m1 0h1m2 0h1m2 0h2m1 0h2m1 0h2m2 0h7m-33 1h1m5 0h1m1 0h3m2 0h1m4 0h1m1 0h5m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m1 0h1m2 0h3m2 0h1m5 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m5 0h1m1 0h1m2 0h2m1 0h3m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h3m2 0h1m2 0h1m2 0h1m3 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m6 0h2m2 0h4m5 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h5m4 0h2m1 0h1m-21 1h1m1 0h2m1 0h3m4 0h1m1 0h1m1 0h4m1 0h1m4 0h1m2 0h1m1 0h2m-33 1h1m1 0h1m4 0h1m1 0h1m6 0h1m2 0h1m2 0h2m2 0h1m3 0h1m-31 1h3m1 0h3m1 0h4m2 0h1m2 0h1m3 0h1m1 0h1m2 0h1m1 0h1m2 0h2m-28 1h1m1 0h1m4 0h5m1 0h3m5 0h1m2 0h1m-30 1h3m1 0h3m1 0h1m2 0h1m3 0h1m2 0h1m3 0h1m5 0h1m2 0h2m-30 1h1m1 0h1m3 0h3m1 0h1m2 0h3m5 0h1m2 0h1m1 0h2m-30 1h1m4 0h4m1 0h1m1 0h4m1 0h1m2 0h2m2 0h3m1 0h1m-25 1h1m1 0h2m1 0h1m1 0h2m2 0h1m1 0h7m4 0h3m-28 1h1m1 0h1m2 0h1m1 0h3m1 0h1m2 0h6m1 0h4m1 0h2m-32 1h1m2 0h1m4 0h4m2 0h2m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m-32 1h1m2 0h1m1 0h4m2 0h1m1 0h4m2 0h3m1 0h2m2 0h3m-30 1h2m1 0h1m2 0h1m2 0h5m1 0h1m2 0h2m1 0h2m1 0h4m3 0h1m-29 1h3m1 0h1m2 0h1m2 0h1m3 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m-31 1h1m1 0h4m2 0h4m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h3m1 0h2m1 0h1m-31 1h1m3 0h1m1 0h2m1 0h1m4 0h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h2m1 0h2m-32 1h4m4 0h3m4 0h1m2 0h1m2 0h1m5 0h1m3 0h1m-33 1h1m1 0h1m2 0h3m2 0h1m2 0h1m1 0h4m3 0h1m1 0h5m2 0h2m-25 1h5m2 0h5m2 0h1m1 0h1m3 0h1m1 0h2m-32 1h7m1 0h1m1 0h1m2 0h1m5 0h2m1 0h3m1 0h1m1 0h1m-29 1h1m5 0h1m1 0h4m7 0h3m1 0h2m3 0h5m-33 1h1m1 0h3m1 0h1m3 0h1m1 0h2m3 0h1m1 0h2m2 0h6m1 0h1m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m3 0h4m1 0h1m6 0h1m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h2m7 0h1m1 0h1m3 0h1m2 0h1m2 0h2m-31 1h1m5 0h1m3 0h2m2 0h6m4 0h1m1 0h1m2 0h1m2 0h1m-33 1h7m1 0h1m1 0h1m1 0h4m1 0h2m2 0h1m3 0h6"/></svg>
+    <figcaption>SCAN TO EMAIL ME</figcaption>
+  </figure>
 </section>
 
 <footer>

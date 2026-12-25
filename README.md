@@ -8,9 +8,12 @@ The whole site is `index.html`. There is no build step. Edit the file and push t
 
 Search `index.html` for these and replace them with the real details:
 
-- `[YOUR EMAIL]`
 - `[YOUR TOWN]`
 - `[YOUR CHANNEL LINK]`
+
+## Contact address
+
+The page shows `help@itsbroke.wtf`, as a link and as a QR code. The QR code is drawn inline in `index.html` and opens `mailto:help@itsbroke.wtf?subject=It%27s%20broke`. If the address changes, the QR code has to be generated again to match.
 
 ## Hosting on GitHub Pages
 
