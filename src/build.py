@@ -134,47 +134,6 @@ write("tips/index.html", page("../", "1,000 pro tips for phones, PCs, Wi-Fi and 
       "A thousand short, blunt tech tips: wet phones, slow PCs, Wi-Fi dead zones, scams, consoles, backups, 3D printing and more.", "\n".join(body)))
 
 
-# ---------- home ----------
-raw = ["".join(("\u201c" if (i % 2 == 1) else "\u201d") + seg if i else seg for i, seg in enumerate(t.split('"'))).replace("'", "\u2019") for t in tips]
-asset("tips.txt", "\n".join(raw) + "\n")
-qr = segno.make(EMAIL_QR, error="m", micro=False)
-qr_svg = qr.svg_inline(dark="#0B0620", light=None, border=4, omitsize=True).replace("<svg ", '<svg role="img" aria-label="QR code that starts an email to help@itsbroke.wtf" shape-rendering="crispEdges" ', 1)
-def cup_svg(url):
-    q=segno.make(url,error='q',micro=False)
-    m=[list(r) for r in q.matrix]; n=len(m)
-    bx,by=6,15; ox,oy=bx+4,by+4
-    d=[]
-    for y,row in enumerate(m):
-        x=0
-        while x<n:
-            if row[x]:
-                x0=x
-                while x<n and row[x]: x+=1
-                d.append(f"M{ox+x0} {oy+y}h{x-x0}v1h-{x-x0}z")
-            else: x+=1
-    body=lambda dx,dy:f"{bx+dx},{by+dy} {bx+37+dx},{by+dy} {bx+37+dx},{by+35+dy} {bx+35+dx},{by+37+dy} {bx+2+dx},{by+37+dy} {bx+dx},{by+35+dy}"
-    handle=lambda dx,dy:f'<rect x="{bx+37+dx}" y="{by+8+dy}" width="9" height="4"/><rect x="{bx+42+dx}" y="{by+8+dy}" width="4" height="20"/><rect x="{bx+37+dx}" y="{by+24+dy}" width="9" height="4"/>'
-    steam="".join(f'<rect x="{x+dx}" y="{y}" width="2" height="2"/>' for x in (14,24,34) for dx,y in ((0,9),(2,6),(0,3)))
-    return (f'<svg role="img" aria-label="Coffee cup with a QR code that opens buymeacoffee.com/subpar" shape-rendering="crispEdges" viewBox="0 0 56 60">'
-        f'<g fill="#D6257F"><polygon points="{body(2,2)}"/>{handle(2,2)}<rect x="3" y="55" width="47" height="3"/></g>'
-        f'<g class="steam" fill="#C9BFEA">{steam}</g>'
-        f'<g fill="#FFF6E0"><polygon points="{body(0,0)}"/>{handle(0,0)}</g>'
-        f'<rect x="{bx-1}" y="{by-2}" width="39" height="2" fill="#FFFFFF"/>'
-        f'<rect x="1" y="53" width="47" height="3" fill="#E9D9B4"/>'
-        f'<path fill="#2B1608" d="{"".join(d)}"/></svg>'), q
-cup, _ = cup_svg(TIP_JAR)
-h = read("templates", "home.html")
-for key, val in (("<!--SIZERS-->", "\n".join(f"      <li>{typo(t)}</li>" for t in sorted(tips, key=len)[-6:])),
-                 ("<!--TIP1-->", typo(tips[0])), ("<!--TIP1B-->", typo(tips[0])), ("<!--TOTAL-->", str(len(tips))),
-                 ("<!--QR-->", qr_svg), ("<!--CUP-->", cup), ("<!--LIFE-->", life("")), ("<!--TOTOP-->", TOTOP),
-                 ("<!--CSP-->", csp(BOOT)), ("<!--BOOT-->", "<script>" + BOOT + "</script>" + ("\n" + NOINDEX.strip() if DRAFT else "")),
-                 ("<!--ASSETS-->", assets("", "home").replace('data-src="assets/tips.txt"', ""))):
-    assert h.count(key) == 1, key
-    h = h.replace(key, val)
-h = h.replace('data-src="assets/tips.txt"', f'data-src="assets/tips.txt?v={VER["tips.txt"]}"')
-assert " style=" not in h and "<style" not in h, "inline styles would be blocked by the content security policy"
-write("index.html", h)
-
 # ---------- pricing + privacy ----------
 for name in ("pricing", "privacy"):
     t = read("templates", name + ".html")
@@ -182,16 +141,23 @@ for name in ("pricing", "privacy"):
     write(name + "/index.html", page("../", meta["title"], html.unescape(meta["description"]), re.sub(r"<!-- \w+: .*? -->\n", "", t).strip(), noindex=meta["noindex"] == "yes"))
 
 # ---------- guides ----------
+GUIDE_ROOT = "../"      # where guide links point from the page being written
+GUIDE_SLUGS = set(re.findall(r"^@ ([a-z0-9-]+) \|", read("content", "guides.txt"), re.M))
 def inline(s):
     """Curly quotes for prose, raw text inside `code`, and [[slug|text]] links to other guides."""
     out = []
     for i, seg in enumerate(s.split("`")):
         if i % 2: out.append("<code>" + html.escape(seg, quote=False) + "</code>")
         else:
-            parts = re.split(r"\[\[([a-z0-9-]+)\|([^\]]+)\]\]", seg)
+            parts = re.split(r"\[\[([^|\]]+)\|([^\]]+)\]\]", seg)
             for j in range(0, len(parts), 3):
                 out.append(typo(parts[j]))
-                if j + 2 < len(parts): out.append(f'<a href="../{parts[j+1]}/">{typo(parts[j+2])}</a>')
+                if j + 2 >= len(parts): continue
+                to, text = parts[j + 1], typo(parts[j + 2])
+                if to.startswith("https://"): out.append(f'<a href="{to}" target="_blank" rel="noopener">{text}</a>')
+                else:
+                    assert to in GUIDE_SLUGS, to
+                    out.append(f'<a href="{GUIDE_ROOT}{to}/">{text}</a>')
     return "".join(out)
 OSN = {"win": ("windows", "WINDOWS"), "mac": ("mac", "MAC"), "linux": ("linux", "LINUX")}
 def blocks_html(lines):
@@ -274,6 +240,61 @@ for name, slug, blurb in CATS:
 write("guides/index.html", page("../", "Tech guides for Windows, Mac and Linux",
       "Free how-to guides: setting up Steam and controllers, useful PC tools, privacy, email, security, backups and everyday fixes, with Windows, Mac and Linux steps.", "\n".join(idx)))
 print(len(GUIDES), "guides;", sum(g["words"] for g in GUIDES), "words;", {g["slug"]: g["words"] for g in GUIDES})
+
+# ---------- home ----------
+raw = ["".join(("\u201c" if (i % 2 == 1) else "\u201d") + seg if i else seg for i, seg in enumerate(t.split('"'))).replace("'", "\u2019") for t in tips]
+asset("tips.txt", "\n".join(raw) + "\n")
+qr = segno.make(EMAIL_QR, error="m", micro=False)
+qr_svg = qr.svg_inline(dark="#0B0620", light=None, border=4, omitsize=True).replace("<svg ", '<svg role="img" aria-label="QR code that starts an email to help@itsbroke.wtf" shape-rendering="crispEdges" ', 1)
+def cup_svg(url):
+    q=segno.make(url,error='q',micro=False)
+    m=[list(r) for r in q.matrix]; n=len(m)
+    bx,by=6,15; ox,oy=bx+4,by+4
+    d=[]
+    for y,row in enumerate(m):
+        x=0
+        while x<n:
+            if row[x]:
+                x0=x
+                while x<n and row[x]: x+=1
+                d.append(f"M{ox+x0} {oy+y}h{x-x0}v1h-{x-x0}z")
+            else: x+=1
+    body=lambda dx,dy:f"{bx+dx},{by+dy} {bx+37+dx},{by+dy} {bx+37+dx},{by+35+dy} {bx+35+dx},{by+37+dy} {bx+2+dx},{by+37+dy} {bx+dx},{by+35+dy}"
+    handle=lambda dx,dy:f'<rect x="{bx+37+dx}" y="{by+8+dy}" width="9" height="4"/><rect x="{bx+42+dx}" y="{by+8+dy}" width="4" height="20"/><rect x="{bx+37+dx}" y="{by+24+dy}" width="9" height="4"/>'
+    steam="".join(f'<rect x="{x+dx}" y="{y}" width="2" height="2"/>' for x in (14,24,34) for dx,y in ((0,9),(2,6),(0,3)))
+    return (f'<svg role="img" aria-label="Coffee cup with a QR code that opens buymeacoffee.com/subpar" shape-rendering="crispEdges" viewBox="0 0 56 60">'
+        f'<g fill="#D6257F"><polygon points="{body(2,2)}"/>{handle(2,2)}<rect x="3" y="55" width="47" height="3"/></g>'
+        f'<g class="steam" fill="#C9BFEA">{steam}</g>'
+        f'<g fill="#FFF6E0"><polygon points="{body(0,0)}"/>{handle(0,0)}</g>'
+        f'<rect x="{bx-1}" y="{by-2}" width="39" height="2" fill="#FFFFFF"/>'
+        f'<rect x="1" y="53" width="47" height="3" fill="#E9D9B4"/>'
+        f'<path fill="#2B1608" d="{"".join(d)}"/></svg>'), q
+cup, _ = cup_svg(TIP_JAR)
+GUIDE_ROOT = "guides/"
+quests = []
+for chunk in re.split(r"^@ ", read("content", "quests.txt"), flags=re.M)[1:]:
+    lines = [l.strip() for l in chunk.splitlines() if l.strip()]
+    name, exe, short = [x.strip() for x in lines[0].split(" | ")]
+    blocks = []
+    for ln in lines[1:]:
+        if ln.startswith("# "): blocks.append([ln[2:], []])
+        else: blocks[-1][1].append(ln)
+    i = len(quests)
+    body = "\n".join(f'          <section class="blk"><h4>{html.escape(head)}</h4>\n{blocks_html(ls)}\n          </section>' for head, ls in blocks)
+    quests.append(f'    <li><h3><button type="button" class="q" aria-expanded="false" aria-controls="q{i}"><span aria-hidden="true">&gt; </span>{html.escape(name)}</button></h3><p>{typo(short)}</p>\n'
+                  f'      <div class="more" id="q{i}">\n        <p class="path" aria-hidden="true">C:\\QUESTS\\{exe}.EXE</p>\n        <div class="cols">\n{body}\n        </div>\n      </div></li>')
+GUIDE_ROOT = "../"
+h = read("templates", "home.html")
+for key, val in (("<!--SIZERS-->", "\n".join(f"      <li>{typo(t)}</li>" for t in sorted(tips, key=len)[-6:])),
+                 ("<!--TIP1-->", typo(tips[0])), ("<!--TIP1B-->", typo(tips[0])), ("<!--TOTAL-->", str(len(tips))),
+                 ("<!--QUESTS-->", "\n".join(quests)), ("<!--QR-->", qr_svg), ("<!--CUP-->", cup), ("<!--LIFE-->", life("")), ("<!--TOTOP-->", TOTOP),
+                 ("<!--CSP-->", csp(BOOT)), ("<!--BOOT-->", "<script>" + BOOT + "</script>" + ("\n" + NOINDEX.strip() if DRAFT else "")),
+                 ("<!--ASSETS-->", assets("", "home").replace('data-src="assets/tips.txt"', ""))):
+    assert h.count(key) == 1, key
+    h = h.replace(key, val)
+h = h.replace('data-src="assets/tips.txt"', f'data-src="assets/tips.txt?v={VER["tips.txt"]}"')
+assert " style=" not in h and "<style" not in h, "inline styles would be blocked by the content security policy"
+write("index.html", h)
 
 # ---------- terms + 404 ----------
 T = [("USING THIS SITE", ["Read it, share it, link to it. It's free.",

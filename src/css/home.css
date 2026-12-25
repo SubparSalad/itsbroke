@@ -66,7 +66,11 @@ button{font-family:inherit}
 @keyframes boot{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 .more .path{font:400 11px/1.8 var(--pixel);color:var(--oneup);overflow-wrap:anywhere}
 .more .path::after{content:"_";animation:blink 1s steps(1) infinite}
-.more h4{font:400 12px/1.6 var(--pixel);color:var(--hot);margin:18px 0 8px}
+.more h4{font:400 12px/1.6 var(--pixel);color:var(--hot);margin:0 0 8px}
+.cols{margin-top:16px}
+.blk{break-inside:avoid;margin:0 0 22px}
+.blk:last-child{margin-bottom:0}
+@media (min-width:900px){.cols{columns:2;column-gap:44px}}
 .more ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
 .more li{padding-left:2ch;text-indent:-2ch;max-width:70ch}
 .more li::before{content:"> ";color:var(--oneup)}
@@ -90,7 +94,12 @@ button{font-family:inherit}
 .timer{width:132px;height:12px;border:2px solid #3B2A72;padding:2px}
 .timer i{display:block;height:100%;width:0;background:var(--hot)}
 
-.how{display:flex;flex-direction:column;gap:26px}
+/* How to play: the same panel as the quests, in pink, with the three steps divided like a scoreboard */
+.how{border-color:var(--hot);gap:26px}
+.how .steps{gap:0}
+.how .steps li{padding:4px 0 22px;border-bottom:2px solid #3B2A72;margin-bottom:22px}
+.how .steps li:last-child{padding-bottom:4px;border-bottom:0;margin-bottom:0}
+@media (min-width:900px){.how .steps{grid-template-columns:repeat(3,1fr)}.how .steps li{padding:4px 28px;border-bottom:0;margin-bottom:0;border-left:2px solid #3B2A72}.how .steps li:first-child{padding-left:0;border-left:0}.how .steps li:last-child{padding:4px 0 4px 28px}}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px 36px}
 .steps li{display:flex;flex-direction:column;gap:10px}
 .steps .n{font:400 40px/1 var(--pixel);color:var(--hot);align-self:flex-start;animation:chase 3.6s steps(1) infinite;animation-delay:calc(var(--i)*1.2s)}

@@ -28,7 +28,7 @@
 <meta name="theme-color" content="#140B2E">
 <link rel="preload" href="assets/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/home.css?v=cfc54187">
+<link rel="stylesheet" href="assets/home.css?v=c5d33489">
 <script src="assets/home.js?v=d2de68f1" defer></script>
 </head>
 <body>
@@ -55,7 +55,7 @@
 
 <canvas class="scroller" id="scroller" height="56" aria-hidden="true"></canvas>
 
-<section class="how" id="how">
+<section class="box how" id="how">
   <h2 class="label">HOW TO PLAY</h2>
   <ol class="steps">
     <li><span class="n">1</span><h3>TELL ME THE JOB</h3><p>What it is, what&rsquo;s wrong and when you need it.</p></li>
@@ -70,55 +70,334 @@
     <li><h3><button type="button" class="q" aria-expanded="false" aria-controls="q0"><span aria-hidden="true">&gt; </span>DEVICE REPAIR</button></h3><p>Phones, consoles and computers. Cracked, dead, slow or just acting strange.</p>
       <div class="more" id="q0">
         <p class="path" aria-hidden="true">C:\QUESTS\DEVICE_REPAIR.EXE</p>
-        <h4>WHAT YOU GET</h4><ul><li>Phones: screens, batteries, charging ports, cameras and speakers.</li><li>Consoles: video ports, loud fans, disc drives and drifting controllers.</li><li>Computers: won&rsquo;t boot, runs slow, overheats or needs a new part.</li></ul>
-        <h4>COMMON BOSSES</h4><ul><li>The cracked screen.</li><li>The phone that dies at 30%.</li><li>The console that sounds like a jet.</li><li>The laptop that took a coffee bath.</li></ul>
-        <h4>BRING</h4><p>The device, its charger and the passcode. If it still turns on, back it up first.</p>
+        <div class="cols">
+          <section class="blk"><h4>WHAT YOU GET</h4>
+<ul>
+  <li>Phones: screens, batteries, charging ports, cameras and speakers.</li>
+  <li>Consoles: video ports, loud fans, disc drives and drifting controllers.</li>
+  <li>Computers: won’t boot, runs slow, overheats or needs a new part.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>COMMON BOSSES</h4>
+<ul>
+  <li>The cracked screen.</li>
+  <li>The phone that dies at 30%.</li>
+  <li>The console that sounds like a jet.</li>
+  <li>The laptop that took a coffee bath.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>WHAT&#x27;S USUALLY WRONG</h4>
+<ul>
+  <li>Phone won’t charge: pocket lint packed into the port, more often than a dead port.</li>
+  <li>Phone dies early or shuts off in the cold: a worn battery. Replacing it is the cheapest way to make an old phone feel new.</li>
+  <li>Console turns on with no picture: usually a damaged video port, not a dead console.</li>
+  <li>Controller drifts: the stick itself is worn. Cleaning buys time. A new stick fixes it.</li>
+  <li>Computer is slow at everything: very often an old spinning hard drive.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>PARTS, PLAINLY</h4>
+<ul>
+  <li>Phone screens come in grades. A budget screen costs less and is a little dimmer. A premium one matches what the phone shipped with. When there’s a choice, you get both prices.</li>
+  <li>Recent iPhones can show a notice in Settings when a part didn’t come from Apple. I’ll tell you up front when that applies.</li>
+  <li>Everything gets tested before it goes back to you.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>BRING</h4>
+<ul>
+  <li>The device and its charger.</li>
+  <li>The passcode. I need it to test the screen, cameras and speakers afterwards.</li>
+  <li>What it does and when. “Dies at 30% when it’s cold” gets fixed faster than “battery’s weird.”</li>
+  <li>A backup, if it still turns on long enough to make one.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>READ UP</h4>
+<ul>
+  <li><a href="guides/wet-phone/">My phone got wet. Now what?</a></li>
+  <li><a href="guides/loud-console/">Why your console sounds like a jet</a></li>
+  <li><a href="guides/fix-or-replace/">Fix it or replace it?</a></li>
+</ul>
+          </section>
+        </div>
       </div></li>
     <li><h3><button type="button" class="q" aria-expanded="false" aria-controls="q1"><span aria-hidden="true">&gt; </span>CUSTOM PCS</button></h3><p>Built around your budget and your games, tested before you take it home.</p>
       <div class="more" id="q1">
         <p class="path" aria-hidden="true">C:\QUESTS\CUSTOM_PC.EXE</p>
-        <h4>WHAT YOU GET</h4><ul><li>A parts list you approve before anything is ordered.</li><li>Assembly, tidy cabling, Windows and drivers.</li><li>A stress test before it goes home.</li><li>Upgrades to a PC you already own.</li></ul>
-        <h4>COMMON BOSSES</h4><ul><li>The prebuilt with a mystery power supply.</li><li>The bottleneck nobody warned you about.</li><li>The build that won&rsquo;t show a picture.</li></ul>
-        <h4>BRING</h4><p>Your budget, the games or work it has to handle, and any parts you already have.</p>
+        <div class="cols">
+          <section class="blk"><h4>WHAT YOU GET</h4>
+<ul>
+  <li>A parts list you approve before anything is ordered.</li>
+  <li>Assembly, tidy cabling, Windows and drivers.</li>
+  <li>A stress test before it goes home.</li>
+  <li>Upgrades to a PC you already own.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>COMMON BOSSES</h4>
+<ul>
+  <li>The prebuilt with a mystery power supply.</li>
+  <li>The bottleneck nobody warned you about.</li>
+  <li>The build that won’t show a picture.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>WHERE THE MONEY GOES</h4>
+<ul>
+  <li>Graphics card: decides how games look and how smoothly they run. Usually the biggest slice of a gaming budget.</li>
+  <li>Processor: matters most for strategy and simulation games, streaming and video editing.</li>
+  <li>Memory: 16 GB is the floor for gaming now. 32 GB if you keep a lot open or edit video.</li>
+  <li>Storage: a fast solid-state drive, always. Games are huge, so plan on 1 TB or more.</li>
+  <li>Power supply and cooling: the boring parts that decide how quiet it is and how long it lasts. Never the place to save thirty dollars.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>DECIDE BEFORE THE PARTS LIST</h4>
+<ul>
+  <li>Your monitor. A 1080p screen and a 4K screen need very different machines.</li>
+  <li>Whether the budget covers the monitor, keyboard, mouse and Windows too.</li>
+  <li>Size, noise and lights. Small and silent costs more than big and glowing.</li>
+  <li>Part prices move every week, so a parts list is priced the day I send it.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>BRING</h4>
+<p>Your budget, the games or work it has to handle, and any parts you already have.</p>
+          </section>
+          <section class="blk"><h4>READ UP</h4>
+<ul>
+  <li><a href="guides/check-specs/">Find out what’s inside your computer</a></li>
+  <li><a href="guides/new-computer/">The first hour with a new computer</a></li>
+</ul>
+          </section>
+        </div>
       </div></li>
     <li><h3><button type="button" class="q" aria-expanded="false" aria-controls="q2"><span aria-hidden="true">&gt; </span>HOME NETWORK</button></h3><p>Strong Wi-Fi in every room, and ads blocked on every device before they load.</p>
       <div class="more" id="q2">
         <p class="path" aria-hidden="true">C:\QUESTS\HOME_NETWORK.EXE</p>
-        <h4>WHAT YOU GET</h4><ul><li>Router placement and setup.</li><li>Mesh Wi-Fi for big or stubborn houses.</li><li>Wired lines to the TV and consoles.</li><li>A guest network for smart gadgets.</li><li>Ad blocking for the whole house.</li></ul>
-        <h4>COMMON BOSSES</h4><ul><li>The dead zone in the bedroom.</li><li>Buffering at 8 p.m.</li><li>The router from 2014.</li><li>The shop that never got signal.</li></ul>
-        <h4>BRING</h4><p>Your internet plan details and the router&rsquo;s login if you know it. A rough sketch of the house helps.</p>
+        <div class="cols">
+          <section class="blk"><h4>WHAT YOU GET</h4>
+<ul>
+  <li>Router placement and setup.</li>
+  <li>Mesh Wi-Fi for big or stubborn houses.</li>
+  <li>Wired lines to the TV and consoles.</li>
+  <li>A guest network for smart gadgets.</li>
+  <li>Ad blocking for the whole house.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>COMMON BOSSES</h4>
+<ul>
+  <li>The dead zone in the bedroom.</li>
+  <li>Buffering at 8 p.m.</li>
+  <li>The router from 2014.</li>
+  <li>The shop that never got signal.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>KNOW YOUR GEAR</h4>
+<ul>
+  <li>Modem: the box from your provider that brings internet into the house.</li>
+  <li>Router: shares that connection and makes the Wi-Fi. Often the same box as the modem.</li>
+  <li>Mesh: several Wi-Fi units working as one network.</li>
+  <li>Access point: adds Wi-Fi at the end of a cable. The right fix for a shop, garage or basement.</li>
+  <li>Ethernet: the cable. Still the fastest and steadiest connection there is.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>HOW WHOLE-HOUSE AD BLOCKING WORKS</h4>
+<ul>
+  <li>A small box on your network refuses to look up the addresses that ads and trackers come from.</li>
+  <li>It covers phones, tablets, smart TVs and consoles, with nothing installed on any of them.</li>
+  <li>It can’t remove ads that come from the same place as the video, which includes most YouTube ads. Anyone who promises otherwise is guessing.</li>
+  <li>A site that breaks can be let through in a few seconds.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>BRING</h4>
+<p>Your internet plan’s speed, the router’s login if you know it, and a rough sketch of the house with the problem rooms marked.</p>
+          </section>
+          <section class="blk"><h4>READ UP</h4>
+<ul>
+  <li><a href="guides/wifi-dead-zones/">Fix Wi-Fi dead zones before you buy anything</a></li>
+  <li><a href="guides/browser-privacy/">Make your browser stop following you</a></li>
+</ul>
+          </section>
+        </div>
       </div></li>
     <li><h3><button type="button" class="q" aria-expanded="false" aria-controls="q3"><span aria-hidden="true">&gt; </span>PRIVACY + SAFETY</button></h3><p>Accounts locked down, plus one-on-one lessons on spotting scams.</p>
       <div class="more" id="q3">
         <p class="path" aria-hidden="true">C:\QUESTS\PRIVACY_SAFETY.EXE</p>
-        <h4>WHAT YOU GET</h4><ul><li>A password manager, set up and filled in.</li><li>Two-step login on the accounts that matter.</li><li>Backups that run by themselves.</li><li>A sit-down lesson on spotting scam calls, texts and emails.</li></ul>
-        <h4>COMMON BOSSES</h4><ul><li>One password everywhere.</li><li>The pop-up with a phone number.</li><li>The gift card request.</li><li>The account that got taken over.</li></ul>
-        <h4>BRING</h4><p>The devices you use every day and a list of the accounts you care about most.</p>
+        <div class="cols">
+          <section class="blk"><h4>WHAT YOU GET</h4>
+<ul>
+  <li>A password manager, set up and filled in.</li>
+  <li>Two-step login on the accounts that matter.</li>
+  <li>Backups that run by themselves.</li>
+  <li>A sit-down lesson on spotting scam calls, texts and emails.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>COMMON BOSSES</h4>
+<ul>
+  <li>One password everywhere.</li>
+  <li>The pop-up with a phone number.</li>
+  <li>The gift card request.</li>
+  <li>The account that got taken over.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>SCAMS GOING AROUND</h4>
+<ul>
+  <li>The pop-up that says you’re infected and shows a phone number. It’s an ad. Real warnings never list a number.</li>
+  <li>The text about an unpaid toll, a held package or a locked account, with a link.</li>
+  <li>The email from “the boss” who urgently needs gift cards.</li>
+  <li>The call from a grandchild in trouble who begs you not to tell anyone. Voices can be faked now.</li>
+  <li>The invoice for something you never bought, with a number to call to cancel.</li>
+  <li>What they share: hurry, secrecy and an odd way to pay.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>WHAT A LESSON COVERS</h4>
+<ul>
+  <li>Your own devices and your own accounts, at your pace.</li>
+  <li>How to check who really sent a message before you trust it.</li>
+  <li>What to do in the first five minutes after a bad click.</li>
+  <li>The settings to change once and never think about again.</li>
+  <li>Good for parents, grandparents and anyone who’s been burned once.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>BRING</h4>
+<p>The devices you use every day and a list of the accounts you care about most.</p>
+          </section>
+          <section class="blk"><h4>READ UP</h4>
+<ul>
+  <li><a href="guides/passwords-2fa/">Passwords, passkeys and two-step login</a></li>
+  <li><a href="guides/spot-phishing/">How to spot a fake email</a></li>
+  <li><a href="guides/hacked/">I think I got hacked. What now?</a></li>
+  <li><a href="guides/backups/">Back up your computer before you need to</a></li>
+</ul>
+          </section>
+        </div>
       </div></li>
     <li><h3><button type="button" class="q" aria-expanded="false" aria-controls="q4"><span aria-hidden="true">&gt; </span>GAMING + SERVERS</button></h3><p>Minecraft servers with plugins, and every classic console in one box under the TV.</p>
       <div class="more" id="q4">
         <p class="path" aria-hidden="true">C:\QUESTS\GAME_SERVERS.EXE</p>
-        <h4>WHAT YOU GET</h4><ul><li>Minecraft servers for Java or Bedrock.</li><li>Plugins, a whitelist and automatic backups.</li><li>A retro box that plays your classic games on a modern TV.</li><li>Controllers mapped properly.</li></ul>
-        <h4>COMMON BOSSES</h4><ul><li>The server that dies when the laptop sleeps.</li><li>The world with no backup.</li><li>The old console that looks rough on a new TV.</li></ul>
-        <h4>BRING</h4><p>How many players, which version, and the games or consoles you want on the box.</p>
+        <div class="cols">
+          <section class="blk"><h4>WHAT YOU GET</h4>
+<ul>
+  <li>Minecraft servers for Java or Bedrock.</li>
+  <li>Plugins, a whitelist and automatic backups.</li>
+  <li>A retro box that plays your classic games on a modern TV.</li>
+  <li>Controllers mapped properly.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>COMMON BOSSES</h4>
+<ul>
+  <li>The server that dies when the laptop sleeps.</li>
+  <li>The world with no backup.</li>
+  <li>The old console that looks rough on a new TV.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>MINECRAFT, PLAINLY</h4>
+<ul>
+  <li>Java Edition runs on computers and has the deepest pool of plugins and mods.</li>
+  <li>Bedrock Edition is the one on consoles, phones and tablets. The two don’t play together without a bridge.</li>
+  <li>Hosted at home: no monthly fee, but it needs a computer that stays on and a decent upload speed.</li>
+  <li>Rented: a monthly fee, always on, nothing humming in your house.</li>
+  <li>A whitelist means only the players you name can join. On a kids’ server it isn’t optional.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>THE RETRO BOX</h4>
+<ul>
+  <li>One small box on the TV’s HDMI port, a couple of controllers and a menu with box art.</li>
+  <li>Save anywhere, rewind a bad jump, and old games look right on a new screen.</li>
+  <li>You bring the games. I set the box up to play what you own. I don’t supply game files.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>BRING</h4>
+<p>How many players, which edition, and the games or consoles you want on the box.</p>
+          </section>
+          <section class="blk"><h4>READ UP</h4>
+<ul>
+  <li><a href="guides/steam-setup/">Set up Steam the right way</a></li>
+  <li><a href="guides/controller-on-pc/">Use a console controller on your computer</a></li>
+</ul>
+          </section>
+        </div>
       </div></li>
     <li><h3><button type="button" class="q" aria-expanded="false" aria-controls="q5"><span aria-hidden="true">&gt; </span>AI SETUP</button></h3><p>The right AI tools picked, set up and explained so they save you time.</p>
       <div class="more" id="q5">
         <p class="path" aria-hidden="true">C:\QUESTS\AI_SETUP.EXE</p>
-        <h4>WHAT YOU GET</h4><ul><li>Tools picked to fit what you actually do.</li><li>Everything set up and signed in.</li><li>A walkthrough on your real tasks.</li><li>What never to paste into one.</li></ul>
-        <h4>COMMON BOSSES</h4><ul><li>Six subscriptions and no idea which to open.</li><li>Answers that sound right and aren&rsquo;t.</li><li>A messy process waiting to be automated.</li></ul>
-        <h4>BRING</h4><p>Two or three jobs you wish took less time.</p>
+        <div class="cols">
+          <section class="blk"><h4>WHAT YOU GET</h4>
+<ul>
+  <li>Tools picked to fit what you actually do.</li>
+  <li>Everything set up and signed in.</li>
+  <li>A walkthrough on your real tasks.</li>
+  <li>What never to paste into one.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>COMMON BOSSES</h4>
+<ul>
+  <li>Six subscriptions and no idea which to open.</li>
+  <li>Answers that sound right and aren’t.</li>
+  <li>A messy process waiting to be automated.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>WHAT IT&#x27;S GOOD AT</h4>
+<ul>
+  <li>First drafts: emails, listings, posts and the reply to that one customer.</li>
+  <li>Boiling a long document down to the part you need.</li>
+  <li>Explaining something at whatever level you ask for.</li>
+  <li>Spreadsheet formulas and cleaning up messy lists.</li>
+  <li>Getting you unstuck when the page is blank.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>WHERE IT LETS YOU DOWN</h4>
+<ul>
+  <li>It says wrong things with total confidence. Check anything that matters.</li>
+  <li>It doesn’t know your business until you tell it, and it may not know this week’s news.</li>
+  <li>Never paste in passwords, account numbers or a customer’s private details.</li>
+  <li>Free plans are fine for trying it out. Paying makes sense once it saves you an hour a week.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>BRING</h4>
+<p>Two or three jobs you wish took less time.</p>
+          </section>
+        </div>
       </div></li>
     <li><h3><button type="button" class="q" aria-expanded="false" aria-controls="q6"><span aria-hidden="true">&gt; </span>MADE TO ORDER</button></h3><p>3D prints up to 300 mm a side, hand-blown glass and house plants.</p>
       <div class="more" id="q6">
         <p class="path" aria-hidden="true">C:\QUESTS\MADE_TO_ORDER.EXE</p>
-        <h4>WHAT YOU GET</h4><ul><li>3D printed parts up to 300 mm a side, made on an enclosed Creality K1 Max.</li><li>Brackets, knobs, clips, mounts and replacements nobody sells anymore.</li><li>Hand-blown glass pieces.</li><li>House plants.</li></ul>
-        <h4>COMMON BOSSES</h4><ul><li>The broken plastic part with no part number.</li><li>The gift that has to be one of a kind.</li><li>The empty windowsill.</li></ul>
-        <h4>FIND A MODEL FIRST</h4><p>Somebody has probably already designed the thing you need. Search these, then send me the link.</p>
-        <ul><li><a href="https://www.printables.com" target="_blank" rel="noopener">Printables</a>: well-documented models, most of them free.</li><li><a href="https://makerworld.com" target="_blank" rel="noopener">MakerWorld</a>: huge and growing fast. Lots of everyday gadgets.</li><li><a href="https://www.thingiverse.com" target="_blank" rel="noopener">Thingiverse</a>: the oldest library. Good for parts for older gear.</li><li><a href="https://thangs.com" target="_blank" rel="noopener">Thangs</a>: searches many model sites at once.</li><li>Some designers don&rsquo;t allow their models to be printed for pay. I check the license before I quote.</li></ul>
-        <h4>PICK A FILAMENT</h4><p>Filament is the plastic the part is printed from. This printer is enclosed and runs hot, so it isn&rsquo;t stuck with the basic kind. Tell me where the part will live and I&rsquo;ll match it.</p>
-        <ul><li>PLA: the everyday one. Stiff, crisp detail, the most colors. Goes soft in a hot car.</li><li>PETG: tougher, with a little give. Handles water and weather better than PLA.</li><li>ABS and ASA: for heat. ASA also holds up to sun, so it&rsquo;s the outdoor pick.</li><li>TPU: rubbery. Bumpers, gaskets, feet and grips.</li><li>Nylon and carbon-fiber blends: the strongest and stiffest. For parts that carry a load.</li><li>Not every material is on hand every day. Ask, and I&rsquo;ll tell you what&rsquo;s loaded and what needs ordering.</li></ul>
-        <h4>BRING</h4><p>A link to a model, a model file, or a photo with measurements. For glass and plants, just tell me what you have in mind.</p>
+        <div class="cols">
+          <section class="blk"><h4>WHAT YOU GET</h4>
+<ul>
+  <li>3D printed parts up to 300 mm a side, made on an enclosed Creality K1 Max.</li>
+  <li>Brackets, knobs, clips, mounts and replacements nobody sells anymore.</li>
+  <li>Hand-blown glass pieces.</li>
+  <li>House plants.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>COMMON BOSSES</h4>
+<ul>
+  <li>The broken plastic part with no part number.</li>
+  <li>The gift that has to be one of a kind.</li>
+  <li>The empty windowsill.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>FIND A MODEL FIRST</h4>
+<p>Somebody has probably already designed the thing you need. Search these, then send me the link.</p>
+<ul>
+  <li><a href="https://www.printables.com" target="_blank" rel="noopener">Printables</a>: well-documented models, most of them free.</li>
+  <li><a href="https://makerworld.com" target="_blank" rel="noopener">MakerWorld</a>: huge and growing fast. Lots of everyday gadgets.</li>
+  <li><a href="https://www.thingiverse.com" target="_blank" rel="noopener">Thingiverse</a>: the oldest library. Good for parts for older gear.</li>
+  <li><a href="https://thangs.com" target="_blank" rel="noopener">Thangs</a>: searches many model sites at once.</li>
+  <li>Some designers don’t allow their models to be printed for pay. I check the license before I quote.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>PICK A FILAMENT</h4>
+<p>Filament is the plastic the part is printed from. This printer is enclosed and runs hot, so it isn’t stuck with the basic kind. Tell me where the part will live and I’ll match it.</p>
+<ul>
+  <li>PLA: the everyday one. Stiff, crisp detail, the most colors. Goes soft in a hot car.</li>
+  <li>PETG: tougher, with a little give. Handles water and weather better than PLA.</li>
+  <li>ABS and ASA: for heat. ASA also holds up to sun, so it’s the outdoor pick.</li>
+  <li>TPU: rubbery. Bumpers, gaskets, feet and grips.</li>
+  <li>Nylon and carbon-fiber blends: the strongest and stiffest. For parts that carry a load.</li>
+  <li>Not every material is on hand every day. Ask, and I’ll tell you what’s loaded and what needs ordering.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>BRING</h4>
+<p>A link to a model, a model file, or a photo with measurements. For glass and plants, just tell me what you have in mind.</p>
+          </section>
+        </div>
       </div></li>
     <li class="secret"><h3><span aria-hidden="true">&gt; </span>SECRET LEVEL</h3><p>Not on the list? <a href="#continue">Ask anyway.</a></p></li>
   </ul>

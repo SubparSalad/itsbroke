@@ -1,0 +1,195 @@
+@ DEVICE REPAIR | DEVICE_REPAIR | Phones, consoles and computers. Cracked, dead, slow or just acting strange.
+# WHAT YOU GET
+- Phones: screens, batteries, charging ports, cameras and speakers.
+- Consoles: video ports, loud fans, disc drives and drifting controllers.
+- Computers: won't boot, runs slow, overheats or needs a new part.
+# COMMON BOSSES
+- The cracked screen.
+- The phone that dies at 30%.
+- The console that sounds like a jet.
+- The laptop that took a coffee bath.
+# WHAT'S USUALLY WRONG
+- Phone won't charge: pocket lint packed into the port, more often than a dead port.
+- Phone dies early or shuts off in the cold: a worn battery. Replacing it is the cheapest way to make an old phone feel new.
+- Console turns on with no picture: usually a damaged video port, not a dead console.
+- Controller drifts: the stick itself is worn. Cleaning buys time. A new stick fixes it.
+- Computer is slow at everything: very often an old spinning hard drive.
+# PARTS, PLAINLY
+- Phone screens come in grades. A budget screen costs less and is a little dimmer. A premium one matches what the phone shipped with. When there's a choice, you get both prices.
+- Recent iPhones can show a notice in Settings when a part didn't come from Apple. I'll tell you up front when that applies.
+- Everything gets tested before it goes back to you.
+# BRING
+- The device and its charger.
+- The passcode. I need it to test the screen, cameras and speakers afterwards.
+- What it does and when. "Dies at 30% when it's cold" gets fixed faster than "battery's weird."
+- A backup, if it still turns on long enough to make one.
+# READ UP
+- [[wet-phone|My phone got wet. Now what?]]
+- [[loud-console|Why your console sounds like a jet]]
+- [[fix-or-replace|Fix it or replace it?]]
+
+@ CUSTOM PCS | CUSTOM_PC | Built around your budget and your games, tested before you take it home.
+# WHAT YOU GET
+- A parts list you approve before anything is ordered.
+- Assembly, tidy cabling, Windows and drivers.
+- A stress test before it goes home.
+- Upgrades to a PC you already own.
+# COMMON BOSSES
+- The prebuilt with a mystery power supply.
+- The bottleneck nobody warned you about.
+- The build that won't show a picture.
+# WHERE THE MONEY GOES
+- Graphics card: decides how games look and how smoothly they run. Usually the biggest slice of a gaming budget.
+- Processor: matters most for strategy and simulation games, streaming and video editing.
+- Memory: 16 GB is the floor for gaming now. 32 GB if you keep a lot open or edit video.
+- Storage: a fast solid-state drive, always. Games are huge, so plan on 1 TB or more.
+- Power supply and cooling: the boring parts that decide how quiet it is and how long it lasts. Never the place to save thirty dollars.
+# DECIDE BEFORE THE PARTS LIST
+- Your monitor. A 1080p screen and a 4K screen need very different machines.
+- Whether the budget covers the monitor, keyboard, mouse and Windows too.
+- Size, noise and lights. Small and silent costs more than big and glowing.
+- Part prices move every week, so a parts list is priced the day I send it.
+# BRING
+Your budget, the games or work it has to handle, and any parts you already have.
+# READ UP
+- [[check-specs|Find out what's inside your computer]]
+- [[new-computer|The first hour with a new computer]]
+
+@ HOME NETWORK | HOME_NETWORK | Strong Wi-Fi in every room, and ads blocked on every device before they load.
+# WHAT YOU GET
+- Router placement and setup.
+- Mesh Wi-Fi for big or stubborn houses.
+- Wired lines to the TV and consoles.
+- A guest network for smart gadgets.
+- Ad blocking for the whole house.
+# COMMON BOSSES
+- The dead zone in the bedroom.
+- Buffering at 8 p.m.
+- The router from 2014.
+- The shop that never got signal.
+# KNOW YOUR GEAR
+- Modem: the box from your provider that brings internet into the house.
+- Router: shares that connection and makes the Wi-Fi. Often the same box as the modem.
+- Mesh: several Wi-Fi units working as one network.
+- Access point: adds Wi-Fi at the end of a cable. The right fix for a shop, garage or basement.
+- Ethernet: the cable. Still the fastest and steadiest connection there is.
+# HOW WHOLE-HOUSE AD BLOCKING WORKS
+- A small box on your network refuses to look up the addresses that ads and trackers come from.
+- It covers phones, tablets, smart TVs and consoles, with nothing installed on any of them.
+- It can't remove ads that come from the same place as the video, which includes most YouTube ads. Anyone who promises otherwise is guessing.
+- A site that breaks can be let through in a few seconds.
+# BRING
+Your internet plan's speed, the router's login if you know it, and a rough sketch of the house with the problem rooms marked.
+# READ UP
+- [[wifi-dead-zones|Fix Wi-Fi dead zones before you buy anything]]
+- [[browser-privacy|Make your browser stop following you]]
+
+@ PRIVACY + SAFETY | PRIVACY_SAFETY | Accounts locked down, plus one-on-one lessons on spotting scams.
+# WHAT YOU GET
+- A password manager, set up and filled in.
+- Two-step login on the accounts that matter.
+- Backups that run by themselves.
+- A sit-down lesson on spotting scam calls, texts and emails.
+# COMMON BOSSES
+- One password everywhere.
+- The pop-up with a phone number.
+- The gift card request.
+- The account that got taken over.
+# SCAMS GOING AROUND
+- The pop-up that says you're infected and shows a phone number. It's an ad. Real warnings never list a number.
+- The text about an unpaid toll, a held package or a locked account, with a link.
+- The email from "the boss" who urgently needs gift cards.
+- The call from a grandchild in trouble who begs you not to tell anyone. Voices can be faked now.
+- The invoice for something you never bought, with a number to call to cancel.
+- What they share: hurry, secrecy and an odd way to pay.
+# WHAT A LESSON COVERS
+- Your own devices and your own accounts, at your pace.
+- How to check who really sent a message before you trust it.
+- What to do in the first five minutes after a bad click.
+- The settings to change once and never think about again.
+- Good for parents, grandparents and anyone who's been burned once.
+# BRING
+The devices you use every day and a list of the accounts you care about most.
+# READ UP
+- [[passwords-2fa|Passwords, passkeys and two-step login]]
+- [[spot-phishing|How to spot a fake email]]
+- [[hacked|I think I got hacked. What now?]]
+- [[backups|Back up your computer before you need to]]
+
+@ GAMING + SERVERS | GAME_SERVERS | Minecraft servers with plugins, and every classic console in one box under the TV.
+# WHAT YOU GET
+- Minecraft servers for Java or Bedrock.
+- Plugins, a whitelist and automatic backups.
+- A retro box that plays your classic games on a modern TV.
+- Controllers mapped properly.
+# COMMON BOSSES
+- The server that dies when the laptop sleeps.
+- The world with no backup.
+- The old console that looks rough on a new TV.
+# MINECRAFT, PLAINLY
+- Java Edition runs on computers and has the deepest pool of plugins and mods.
+- Bedrock Edition is the one on consoles, phones and tablets. The two don't play together without a bridge.
+- Hosted at home: no monthly fee, but it needs a computer that stays on and a decent upload speed.
+- Rented: a monthly fee, always on, nothing humming in your house.
+- A whitelist means only the players you name can join. On a kids' server it isn't optional.
+# THE RETRO BOX
+- One small box on the TV's HDMI port, a couple of controllers and a menu with box art.
+- Save anywhere, rewind a bad jump, and old games look right on a new screen.
+- You bring the games. I set the box up to play what you own. I don't supply game files.
+# BRING
+How many players, which edition, and the games or consoles you want on the box.
+# READ UP
+- [[steam-setup|Set up Steam the right way]]
+- [[controller-on-pc|Use a console controller on your computer]]
+
+@ AI SETUP | AI_SETUP | The right AI tools picked, set up and explained so they save you time.
+# WHAT YOU GET
+- Tools picked to fit what you actually do.
+- Everything set up and signed in.
+- A walkthrough on your real tasks.
+- What never to paste into one.
+# COMMON BOSSES
+- Six subscriptions and no idea which to open.
+- Answers that sound right and aren't.
+- A messy process waiting to be automated.
+# WHAT IT'S GOOD AT
+- First drafts: emails, listings, posts and the reply to that one customer.
+- Boiling a long document down to the part you need.
+- Explaining something at whatever level you ask for.
+- Spreadsheet formulas and cleaning up messy lists.
+- Getting you unstuck when the page is blank.
+# WHERE IT LETS YOU DOWN
+- It says wrong things with total confidence. Check anything that matters.
+- It doesn't know your business until you tell it, and it may not know this week's news.
+- Never paste in passwords, account numbers or a customer's private details.
+- Free plans are fine for trying it out. Paying makes sense once it saves you an hour a week.
+# BRING
+Two or three jobs you wish took less time.
+
+@ MADE TO ORDER | MADE_TO_ORDER | 3D prints up to 300 mm a side, hand-blown glass and house plants.
+# WHAT YOU GET
+- 3D printed parts up to 300 mm a side, made on an enclosed Creality K1 Max.
+- Brackets, knobs, clips, mounts and replacements nobody sells anymore.
+- Hand-blown glass pieces.
+- House plants.
+# COMMON BOSSES
+- The broken plastic part with no part number.
+- The gift that has to be one of a kind.
+- The empty windowsill.
+# FIND A MODEL FIRST
+Somebody has probably already designed the thing you need. Search these, then send me the link.
+- [[https://www.printables.com|Printables]]: well-documented models, most of them free.
+- [[https://makerworld.com|MakerWorld]]: huge and growing fast. Lots of everyday gadgets.
+- [[https://www.thingiverse.com|Thingiverse]]: the oldest library. Good for parts for older gear.
+- [[https://thangs.com|Thangs]]: searches many model sites at once.
+- Some designers don't allow their models to be printed for pay. I check the license before I quote.
+# PICK A FILAMENT
+Filament is the plastic the part is printed from. This printer is enclosed and runs hot, so it isn't stuck with the basic kind. Tell me where the part will live and I'll match it.
+- PLA: the everyday one. Stiff, crisp detail, the most colors. Goes soft in a hot car.
+- PETG: tougher, with a little give. Handles water and weather better than PLA.
+- ABS and ASA: for heat. ASA also holds up to sun, so it's the outdoor pick.
+- TPU: rubbery. Bumpers, gaskets, feet and grips.
+- Nylon and carbon-fiber blends: the strongest and stiffest. For parts that carry a load.
+- Not every material is on hand every day. Ask, and I'll tell you what's loaded and what needs ordering.
+# BRING
+A link to a model, a model file, or a photo with measurements. For glass and plants, just tell me what you have in mind.
