@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Repair guides | It's Broke</title>
-<meta name="description" content="Plain-language guides: wet phones, loud consoles, Wi-Fi dead zones and whether a repair is worth it.">
+<title>Tech guides for Windows, Mac and Linux | It's Broke</title>
+<meta name="description" content="Free how-to guides: setting up Steam and controllers, useful PC tools, privacy, email, security, backups and everyday fixes, with Windows, Mac and Linux steps.">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -41,6 +41,20 @@ ul,ol{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
 .cards a:hover{color:#fff}
 .go{align-self:flex-start;font:400 14px/1.4 var(--pixel);background:var(--coin);color:var(--screen);text-decoration:none;padding:14px 20px;box-shadow:6px 6px 0 var(--shadow)}
 .go:hover{color:var(--screen);background:#FFEC85}
+h3{font-size:13px;line-height:1.8;color:var(--cyan)}
+code{font:400 .68em/1.5 ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;background:var(--ink);border:1px solid #3B2A72;padding:2px 6px;overflow-wrap:anywhere;color:#EDE8FF}
+.meta{font:400 11px/1.8 var(--pixel);color:var(--hot)}
+.jump{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline}
+.jump a,.cats a{font:400 12px/1.8 var(--pixel);text-decoration:none}
+.cats{display:flex;flex-wrap:wrap;gap:6px 22px}
+.os{display:flex;flex-direction:column;gap:22px}
+.os>div{display:flex;flex-direction:column;gap:10px;border-left:4px solid var(--cyan);padding:2px 0 2px 18px;scroll-margin-top:16px}
+.os>div:nth-child(2){border-color:var(--hot)}
+.os>div:nth-child(3){border-color:var(--oneup)}
+.os>div:nth-child(2) h3{color:var(--hot)}
+.os>div:nth-child(3) h3{color:var(--oneup)}
+section[id]{scroll-margin-top:16px}
+@media (min-width:700px){.cards.two{display:grid;grid-template-columns:1fr 1fr}}
 .foot{display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:10px;font-size:22px;color:var(--dim);border-top:2px solid #3B2A72;padding-top:22px}
 .foot nav{display:flex;flex-wrap:wrap;gap:6px 22px}
 .foot a{color:var(--dim)}
@@ -54,8 +68,65 @@ ul,ol{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
   <a class="mark" href="../">ITSBROKE.WTF</a>
   <nav aria-label="Site"><a href="../#quests">QUESTS</a><a href="../tips/">TIPS</a><a href="../guides/">GUIDES</a><a href="../#continue">CONTACT</a></nav>
 </header>
-<section><h1>GUIDES</h1><p class="lede">The long version of the questions I get most.</p></section>
-<section>
+<section><h1>GUIDES</h1><p class="lede">Plain-language how-tos for Windows, Mac and Linux. No sign-up and no fluff.</p>
+<p class="cats"><a href="#set-up">SET IT UP</a> <a href="#tools">USEFUL PC TOOLS</a> <a href="#privacy">PRIVACY</a> <a href="#email">EMAIL</a> <a href="#security">SECURITY</a> <a href="#how-to">HOW-TO</a> <a href="#fix">FIX + DECIDE</a></p></section>
+<section id="set-up">
+<h2>SET IT UP</h2>
+<p>Getting software and gear working properly the first time.</p>
+<ul class="cards">
+  <li><a href="steam-setup/">SET UP STEAM THE RIGHT WAY</a><p>Install Steam safely, lock the account, put games on the right drive, and what changes on Windows, Mac and Linux.</p></li>
+  <li><a href="controller-on-pc/">USE A CONSOLE CONTROLLER ON YOUR COMPUTER</a><p>Connect an Xbox, PlayStation or Switch Pro controller to a Windows PC, Mac or Linux machine, and fix the usual problems.</p></li>
+  <li><a href="new-computer/">THE FIRST HOUR WITH A NEW COMPUTER</a><p>What to do with a new Windows PC, Mac or Linux machine before you start using it: updates, clutter, encryption and a backup.</p></li>
+</ul>
+</section>
+<section id="tools">
+<h2>USEFUL PC TOOLS</h2>
+<p>What to install, what’s already there and what to skip.</p>
+<ul class="cards">
+  <li><a href="free-tools/">FREE TOOLS WORTH INSTALLING</a><p>A short list of free, trustworthy programs for Windows, Mac and Linux, where to get them safely and what to avoid.</p></li>
+  <li><a href="built-in-tools/">TOOLS YOUR COMPUTER ALREADY HAS</a><p>The built-in tools on Windows, Mac and Linux that answer most “what is it doing?” questions, with the shortcuts to open them.</p></li>
+  <li><a href="disk-space/">FIND WHAT&#x27;S EATING YOUR DISK SPACE</a><p>How to see what’s filling a drive on Windows, Mac or Linux, what’s safe to delete and what to leave alone.</p></li>
+</ul>
+</section>
+<section id="privacy">
+<h2>PRIVACY</h2>
+<p>Who’s watching, and the switches that make them stop.</p>
+<ul class="cards">
+  <li><a href="browser-privacy/">MAKE YOUR BROWSER STOP FOLLOWING YOU</a><p>Browser settings that cut ads and tracking: which browser to use, which blocker still works, and the switches worth flipping.</p></li>
+  <li><a href="os-privacy/">TURN DOWN THE TRACKING ON YOUR COMPUTER</a><p>The privacy settings worth changing in Windows, macOS and Linux, and the account dashboards that matter more.</p></li>
+  <li><a href="vpn-truth/">WHAT A VPN DOES AND DOESN&#x27;T DO</a><p>A plain explanation of what a VPN protects, what it can’t, who needs one and how to choose and set one up.</p></li>
+</ul>
+</section>
+<section id="email">
+<h2>EMAIL</h2>
+<p>Less junk, fewer fakes.</p>
+<ul class="cards">
+  <li><a href="inbox-control/">GET YOUR INBOX UNDER CONTROL</a><p>Cut inbox clutter with unsubscribing, filters, plus addresses and aliases, in webmail, Outlook, Apple Mail and Thunderbird.</p></li>
+  <li><a href="spot-phishing/">HOW TO SPOT A FAKE EMAIL</a><p>The signs of a phishing email, how to check who really sent it in Gmail, Outlook, Apple Mail and Thunderbird, and where to report it.</p></li>
+</ul>
+</section>
+<section id="security">
+<h2>SECURITY</h2>
+<p>Keeping accounts and files yours.</p>
+<ul class="cards">
+  <li><a href="passwords-2fa/">PASSWORDS, PASSKEYS AND TWO-STEP LOGIN</a><p>How password managers, passkeys and two-step login fit together, which accounts to fix first and how each system stores them.</p></li>
+  <li><a href="updates-encryption/">KEEP IT PATCHED AND LOCK THE DISK</a><p>How to keep Windows, macOS and Linux updated, what to do about Windows 10, and how to turn on disk encryption without locking yourself out.</p></li>
+  <li><a href="backups/">BACK UP YOUR COMPUTER BEFORE YOU NEED TO</a><p>The 3-2-1 backup rule in plain language, and the built-in backup tools on Windows, Mac and Linux.</p></li>
+  <li><a href="hacked/">I THINK I GOT HACKED. WHAT NOW?</a><p>What to do, in order, after clicking a bad link, typing a password into a fake page or letting a stranger onto your computer.</p></li>
+</ul>
+</section>
+<section id="how-to">
+<h2>HOW-TO</h2>
+<p>Everyday things nobody ever shows you.</p>
+<ul class="cards">
+  <li><a href="screenshots/">SCREENSHOTS AND SCREEN RECORDING ON ANY COMPUTER</a><p>Every shortcut for taking a screenshot or recording the screen on Windows, Mac, Linux and phones.</p></li>
+  <li><a href="check-specs/">FIND OUT WHAT&#x27;S INSIDE YOUR COMPUTER</a><p>How to find the processor, memory, storage, graphics card, model and serial number on Windows, Mac and Linux, and what the numbers mean.</p></li>
+  <li><a href="frozen-app/">CLOSE A FROZEN PROGRAM WITHOUT PULLING THE PLUG</a><p>How to force quit a stuck program on Windows, Mac and Linux, in order from gentlest to last resort, and what repeated freezing means.</p></li>
+</ul>
+</section>
+<section id="fix">
+<h2>FIX + DECIDE</h2>
+<p>When something’s already gone wrong.</p>
 <ul class="cards">
   <li><a href="wet-phone/">MY PHONE GOT WET. NOW WHAT?</a><p>What to do in the first ten minutes after a phone gets wet, and what makes it worse.</p></li>
   <li><a href="loud-console/">WHY YOUR CONSOLE SOUNDS LIKE A JET</a><p>The three reasons a PlayStation or Xbox gets loud, what you can fix yourself and when it needs opening.</p></li>
@@ -64,7 +135,7 @@ ul,ol{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
 </ul>
 </section>
 <footer class="foot">
-  <nav aria-label="Footer"><a href="../tips/">Tips</a><a href="../guides/">Guides</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../#continue">Contact</a><a href="../">Home</a></nav>
+  <nav aria-label="Footer"><a href="../terms/">Terms</a><a href="../#continue">Contact</a><a href="../">Home</a></nav>
   <p>&copy; 2026 Hooked &amp; Loaded LLC. All rights reserved. It&rsquo;s Broke is a service of Hooked &amp; Loaded LLC, North Dakota.</p>
   <p class="fine">Independent repair service. Not affiliated with or endorsed by Apple, Samsung, Sony, Microsoft, Nintendo or any other brand named on this site. Product names are trademarks of their owners.</p>
 </footer>

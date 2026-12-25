@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to spot a fake email | It's Broke</title>
+<meta name="description" content="The signs of a phishing email, how to check who really sent it in Gmail, Outlook, Apple Mail and Thunderbird, and where to report it.">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#140B2E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
+<style>
+:root{color-scheme:dark;--screen:#140B2E;--panel:#1B1040;--ink:#0B0620;--text:#F5F0FF;--dim:#C9BFEA;--coin:#FFE14D;--hot:#FF6FB5;--shadow:#D6257F;--cyan:#3DE8FF;--oneup:#7CFF6B;--pixel:"Press Start 2P","Courier New",monospace;--term:VT323,"Courier New",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--screen);color:var(--text);font:400 26px/1.3 var(--term);font-variant-ligatures:none}
+h1,h2,h3{font-family:var(--pixel);font-weight:400;margin:0}
+p{margin:0}
+a{color:var(--cyan)}
+a:hover{color:#fff}
+:focus-visible{outline:3px solid var(--coin);outline-offset:4px}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px 56px;display:flex;flex-direction:column;gap:36px}
+.hud{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding-top:26px;font:400 13px/1.6 var(--pixel)}
+.hud .mark{color:var(--coin);text-decoration:none;font-size:16px}
+.hud nav{display:flex;flex-wrap:wrap;gap:8px 24px}
+.hud nav a{text-decoration:none}
+h1{font-size:clamp(20px,4.6vw,40px);line-height:1.4;color:var(--coin);text-shadow:4px 4px 0 var(--shadow)}
+.lede{max-width:56ch}
+section{display:flex;flex-direction:column;gap:12px}
+h2{font-size:15px;line-height:1.8;color:var(--oneup)}
+ul,ol{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+.tiplist{list-style:none;padding:0;gap:0}
+.tiplist li{padding:7px 0;border-top:2px solid #2C1F5C}
+.tiplist li:first-child{border-top:0}
+.cards{list-style:none;padding:0;gap:16px}
+.cards li{border:3px solid var(--cyan);background:var(--panel);padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.cards a{font:400 14px/1.7 var(--pixel);color:var(--coin);text-decoration:none}
+.cards a:hover{color:#fff}
+.go{align-self:flex-start;font:400 14px/1.4 var(--pixel);background:var(--coin);color:var(--screen);text-decoration:none;padding:14px 20px;box-shadow:6px 6px 0 var(--shadow)}
+.go:hover{color:var(--screen);background:#FFEC85}
+h3{font-size:13px;line-height:1.8;color:var(--cyan)}
+code{font:400 .68em/1.5 ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;background:var(--ink);border:1px solid #3B2A72;padding:2px 6px;overflow-wrap:anywhere;color:#EDE8FF}
+.meta{font:400 11px/1.8 var(--pixel);color:var(--hot)}
+.jump{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline}
+.jump a,.cats a{font:400 12px/1.8 var(--pixel);text-decoration:none}
+.cats{display:flex;flex-wrap:wrap;gap:6px 22px}
+.os{display:flex;flex-direction:column;gap:22px}
+.os>div{display:flex;flex-direction:column;gap:10px;border-left:4px solid var(--cyan);padding:2px 0 2px 18px;scroll-margin-top:16px}
+.os>div:nth-child(2){border-color:var(--hot)}
+.os>div:nth-child(3){border-color:var(--oneup)}
+.os>div:nth-child(2) h3{color:var(--hot)}
+.os>div:nth-child(3) h3{color:var(--oneup)}
+section[id]{scroll-margin-top:16px}
+@media (min-width:700px){.cards.two{display:grid;grid-template-columns:1fr 1fr}}
+.foot{display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:10px;font-size:22px;color:var(--dim);border-top:2px solid #3B2A72;padding-top:22px}
+.foot nav{display:flex;flex-wrap:wrap;gap:6px 22px}
+.foot a{color:var(--dim)}
+.foot a:hover{color:#fff}
+.foot .fine{font-size:20px;max-width:72ch}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hud">
+  <a class="mark" href="../../">ITSBROKE.WTF</a>
+  <nav aria-label="Site"><a href="../../#quests">QUESTS</a><a href="../../tips/">TIPS</a><a href="../../guides/">GUIDES</a><a href="../../#continue">CONTACT</a></nav>
+</header>
+<section><p class="meta"><a href="../#email">EMAIL</a> &nbsp; UPDATED DECEMBER 2026</p><h1>HOW TO SPOT A FAKE EMAIL</h1>
+<p>Fake emails got good. The spelling is fine now and the logos are perfect. What gives them away is what they ask you to do and where the links really go.</p>
+<p class="jump">Jump to your system: <a href="#windows">WINDOWS</a> <a href="#mac">MAC</a> <a href="#linux">LINUX</a></p>
+</section>
+<section>
+<h2>THE TELLS THAT STILL WORK</h2>
+<ul>
+  <li>It wants you to act right now. Account locked, payment failed, package held, boss needs gift cards.</li>
+  <li>The sender’s name looks right but the address behind it doesn’t. Click or tap the name to see the real address.</li>
+  <li>The link text says one thing and the link goes somewhere else. Hover over it on a computer, or press and hold on a phone, and read the address before you open it.</li>
+  <li>It asks you to sign in through the link, call a number in the message or open an attachment to see a bill.</li>
+  <li>The attachment is a <code>.zip</code>, <code>.html</code> or <code>.iso</code> file, or a document that asks you to enable something.</li>
+  <li>There’s a QR code to scan. That moves you to your phone, where the address is harder to read.</li>
+</ul>
+</section>
+<section>
+<h2>THE RULE THAT BEATS ALL OF THEM</h2>
+<p>Never use the link or the phone number in the message. If your bank emails you, close the email and open the bank’s app or type its address yourself. If it was real, the alert will be waiting there.</p>
+</section>
+<section>
+<h2>READING A WEB ADDRESS</h2>
+<p>The part that matters is right before the first single slash. <code>paypal.com.secure-login.net/help</code> belongs to secure-login.net, not PayPal. <code>support.paypal.com/help</code> belongs to PayPal.</p>
+</section>
+<section>
+<h2>CHECK WHO REALLY SENT IT</h2>
+<ul>
+  <li>Gmail: open the three-dot menu on the message and choose Show original. It lists SPF, DKIM and DMARC with a pass or a fail. A fail on mail claiming to be from a big company is close to proof.</li>
+  <li>Outlook on the web: open the three-dot menu, then View, then View message source.</li>
+</ul>
+</section>
+<section>
+<h2>ON YOUR SYSTEM</h2>
+<div class="os">
+<div id="windows">
+<h3>WINDOWS</h3>
+<ul>
+  <li>Outlook shows the full address when you click the sender’s name. An “unverified” banner means the checks failed.</li>
+  <li>Use the Report button and choose phishing. That trains the filter for everyone.</li>
+  <li>Don’t open attachments just to see what they are. Preview doesn’t make a bad file safe.</li>
+</ul>
+</div>
+<div id="mac">
+<h3>MAC</h3>
+<ul>
+  <li>Apple Mail hides addresses by default. Click the small arrow beside the sender’s name to see the real one.</li>
+  <li>View, then Message, then All Headers shows the technical trail.</li>
+  <li>On an iPhone, press and hold a link to see where it goes without opening it.</li>
+</ul>
+</div>
+<div id="linux">
+<h3>LINUX</h3>
+<ul>
+  <li>Thunderbird: View, then Message Source, or <code>Ctrl + U</code>, shows everything. Look at the <code>Authentication-Results</code> line for pass or fail.</li>
+  <li>Thunderbird’s own scam warning bar catches the lazy ones. Don’t count on it for the good ones.</li>
+</ul>
+</div>
+</div>
+</section>
+<section>
+<h2>REPORT IT, THEN DELETE IT</h2>
+<ul>
+  <li>Forward phishing emails to <code>reportphishing@apwg.org</code>.</li>
+  <li>Forward scam texts to 7726. It spells SPAM and works on the major US carriers.</li>
+  <li>Lost money or gave out details? Report at <code>reportfraud.ftc.gov</code>, and call your bank using the number on the back of the card.</li>
+</ul>
+<p>If you already clicked and typed a password, read <a href="../hacked/">I think I got hacked</a> now, not later.</p>
+</section>
+<section><p><a href="../">All guides</a></p><a class="go" href="../../#continue">RATHER HAND IT OFF? START A JOB</a></section>
+<footer class="foot">
+  <nav aria-label="Footer"><a href="../../terms/">Terms</a><a href="../../#continue">Contact</a><a href="../../">Home</a></nav>
+  <p>&copy; 2026 Hooked &amp; Loaded LLC. All rights reserved. It&rsquo;s Broke is a service of Hooked &amp; Loaded LLC, North Dakota.</p>
+  <p class="fine">Independent repair service. Not affiliated with or endorsed by Apple, Samsung, Sony, Microsoft, Nintendo or any other brand named on this site. Product names are trademarks of their owners.</p>
+</footer>
+</div>
+</body>
+</html>

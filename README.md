@@ -21,7 +21,7 @@ Plain HTML, CSS and JavaScript. There is no framework, no build step and no trac
 | --- | --- |
 | `index.html` | The home page: services, pro tips, how a job works, tip jar and contact. |
 | `tips/` | All 1,000 pro tips on one page, grouped by topic. |
-| `guides/` | An index and four repair guides, one folder each. |
+| `guides/` | An index and 22 how-to guides in seven categories (setup, PC tools, privacy, email, security, how-to, repairs), one folder each. Most have separate Windows, Mac and Linux steps. |
 | `pricing/` | Draft price list. Not linked or indexed yet. |
 | `privacy/`, `terms/` | Privacy policy and website terms. |
 | `404.html` | The page visitors see for a missing address. |
@@ -49,6 +49,7 @@ A few things to know before editing the home page:
 - **QR codes** are drawn into the page, so they don't update by themselves. If the contact address or the tip jar link changes, the matching QR code has to be generated again.
 - **Ad spots** `#ad-1` and `#ad-2` are built in and switched off. Add `?ads=preview` to the address to see them.
 - **Footer** text is repeated on every page. Change it everywhere when it changes.
+- **Guides** name real products and settings, which change. Each guide shows the month it was last updated. Recheck the steps before changing that date.
 
 ## Going back to the first version
 

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turn down the tracking on your computer | It's Broke</title>
+<meta name="description" content="The privacy settings worth changing in Windows, macOS and Linux, and the account dashboards that matter more.">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#140B2E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
+<style>
+:root{color-scheme:dark;--screen:#140B2E;--panel:#1B1040;--ink:#0B0620;--text:#F5F0FF;--dim:#C9BFEA;--coin:#FFE14D;--hot:#FF6FB5;--shadow:#D6257F;--cyan:#3DE8FF;--oneup:#7CFF6B;--pixel:"Press Start 2P","Courier New",monospace;--term:VT323,"Courier New",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--screen);color:var(--text);font:400 26px/1.3 var(--term);font-variant-ligatures:none}
+h1,h2,h3{font-family:var(--pixel);font-weight:400;margin:0}
+p{margin:0}
+a{color:var(--cyan)}
+a:hover{color:#fff}
+:focus-visible{outline:3px solid var(--coin);outline-offset:4px}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px 56px;display:flex;flex-direction:column;gap:36px}
+.hud{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding-top:26px;font:400 13px/1.6 var(--pixel)}
+.hud .mark{color:var(--coin);text-decoration:none;font-size:16px}
+.hud nav{display:flex;flex-wrap:wrap;gap:8px 24px}
+.hud nav a{text-decoration:none}
+h1{font-size:clamp(20px,4.6vw,40px);line-height:1.4;color:var(--coin);text-shadow:4px 4px 0 var(--shadow)}
+.lede{max-width:56ch}
+section{display:flex;flex-direction:column;gap:12px}
+h2{font-size:15px;line-height:1.8;color:var(--oneup)}
+ul,ol{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+.tiplist{list-style:none;padding:0;gap:0}
+.tiplist li{padding:7px 0;border-top:2px solid #2C1F5C}
+.tiplist li:first-child{border-top:0}
+.cards{list-style:none;padding:0;gap:16px}
+.cards li{border:3px solid var(--cyan);background:var(--panel);padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.cards a{font:400 14px/1.7 var(--pixel);color:var(--coin);text-decoration:none}
+.cards a:hover{color:#fff}
+.go{align-self:flex-start;font:400 14px/1.4 var(--pixel);background:var(--coin);color:var(--screen);text-decoration:none;padding:14px 20px;box-shadow:6px 6px 0 var(--shadow)}
+.go:hover{color:var(--screen);background:#FFEC85}
+h3{font-size:13px;line-height:1.8;color:var(--cyan)}
+code{font:400 .68em/1.5 ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;background:var(--ink);border:1px solid #3B2A72;padding:2px 6px;overflow-wrap:anywhere;color:#EDE8FF}
+.meta{font:400 11px/1.8 var(--pixel);color:var(--hot)}
+.jump{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline}
+.jump a,.cats a{font:400 12px/1.8 var(--pixel);text-decoration:none}
+.cats{display:flex;flex-wrap:wrap;gap:6px 22px}
+.os{display:flex;flex-direction:column;gap:22px}
+.os>div{display:flex;flex-direction:column;gap:10px;border-left:4px solid var(--cyan);padding:2px 0 2px 18px;scroll-margin-top:16px}
+.os>div:nth-child(2){border-color:var(--hot)}
+.os>div:nth-child(3){border-color:var(--oneup)}
+.os>div:nth-child(2) h3{color:var(--hot)}
+.os>div:nth-child(3) h3{color:var(--oneup)}
+section[id]{scroll-margin-top:16px}
+@media (min-width:700px){.cards.two{display:grid;grid-template-columns:1fr 1fr}}
+.foot{display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:10px;font-size:22px;color:var(--dim);border-top:2px solid #3B2A72;padding-top:22px}
+.foot nav{display:flex;flex-wrap:wrap;gap:6px 22px}
+.foot a{color:var(--dim)}
+.foot a:hover{color:#fff}
+.foot .fine{font-size:20px;max-width:72ch}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hud">
+  <a class="mark" href="../../">ITSBROKE.WTF</a>
+  <nav aria-label="Site"><a href="../../#quests">QUESTS</a><a href="../../tips/">TIPS</a><a href="../../guides/">GUIDES</a><a href="../../#continue">CONTACT</a></nav>
+</header>
+<section><p class="meta"><a href="../#privacy">PRIVACY</a> &nbsp; UPDATED DECEMBER 2026</p><h1>TURN DOWN THE TRACKING ON YOUR COMPUTER</h1>
+<p>Your operating system collects usage data, shows suggestions and hands apps access to your camera, microphone and location. None of it is a scandal. All of it has a switch.</p>
+<p class="jump">Jump to your system: <a href="#windows">WINDOWS</a> <a href="#mac">MAC</a> <a href="#linux">LINUX</a></p>
+</section>
+<section>
+<h2>TEN MINUTES ON ANY SYSTEM</h2>
+<ul>
+  <li>Location: turn it off for the computer unless you use maps or weather on it.</li>
+  <li>Camera and microphone: read the list of apps that have access. Remove the ones that have no reason to.</li>
+  <li>Diagnostics: set to the minimum.</li>
+  <li>Ad personalization: off.</li>
+  <li>Screen recording and full disk access: these lists should be short and every name should make sense to you.</li>
+</ul>
+</section>
+<section>
+<h2>ON YOUR SYSTEM</h2>
+<div class="os">
+<div id="windows">
+<h3>WINDOWS</h3>
+<ul>
+  <li>Settings, then Privacy &amp; security, then General. Turn off the advertising ID and the options about showing suggested content.</li>
+  <li>Diagnostics &amp; feedback: turn off optional diagnostic data and tailored experiences.</li>
+  <li>Search permissions: turn off search history and cloud content search if you’d rather the Start menu only searched your PC.</li>
+  <li>Settings, then Personalization, then Start: turn off recommendations for tips and app promotions.</li>
+  <li>On a Copilot+ PC, look for Recall &amp; snapshots under Privacy &amp; security. It records what’s on screen so you can search it later. Decide on purpose whether you want that.</li>
+  <li>Scroll the app permissions list on the same page: Location, Camera, Microphone.</li>
+</ul>
+</div>
+<div id="mac">
+<h3>MAC</h3>
+<ul>
+  <li>System Settings, then Privacy &amp; Security. Work down the list: Location Services, Camera, Microphone, Screen &amp; System Audio Recording, Full Disk Access.</li>
+  <li>Analytics &amp; Improvements: turn off sharing analytics.</li>
+  <li>Apple Advertising: turn off personalized ads.</li>
+  <li>When an app asks for a permission out of nowhere, say no. If something breaks, you can allow it later.</li>
+</ul>
+</div>
+<div id="linux">
+<h3>LINUX</h3>
+<ul>
+  <li>Most distros collect very little. Ubuntu asks once whether to send a system report. You can change the answer under Settings, in the privacy section.</li>
+  <li>The same section controls location services, file history and how long the trash and temporary files are kept.</li>
+  <li>Flatpak apps declare their permissions. Flatseal shows and changes them.</li>
+  <li>The browser still phones home more than the system does. See <a href="../browser-privacy/">the browser guide</a>.</li>
+</ul>
+</div>
+</div>
+</section>
+<section>
+<h2>THE ACCOUNTS MATTER MORE THAN THE COMPUTER</h2>
+<p>What your Google, Microsoft and Apple accounts store is bigger than anything one computer reports. Each has a privacy dashboard where you can see and delete search history, location history and voice recordings, and set them to erase themselves after a few months. Do the accounts, then the phone, then the computer. That’s the order of what knows the most about you.</p>
+</section>
+<section><p><a href="../">All guides</a></p><a class="go" href="../../#continue">RATHER HAND IT OFF? START A JOB</a></section>
+<footer class="foot">
+  <nav aria-label="Footer"><a href="../../terms/">Terms</a><a href="../../#continue">Contact</a><a href="../../">Home</a></nav>
+  <p>&copy; 2026 Hooked &amp; Loaded LLC. All rights reserved. It&rsquo;s Broke is a service of Hooked &amp; Loaded LLC, North Dakota.</p>
+  <p class="fine">Independent repair service. Not affiliated with or endorsed by Apple, Samsung, Sony, Microsoft, Nintendo or any other brand named on this site. Product names are trademarks of their owners.</p>
+</footer>
+</div>
+</body>
+</html>

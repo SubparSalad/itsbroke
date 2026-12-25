@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use a console controller on your computer | It's Broke</title>
+<meta name="description" content="Connect an Xbox, PlayStation or Switch Pro controller to a Windows PC, Mac or Linux machine, and fix the usual problems.">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#140B2E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
+<style>
+:root{color-scheme:dark;--screen:#140B2E;--panel:#1B1040;--ink:#0B0620;--text:#F5F0FF;--dim:#C9BFEA;--coin:#FFE14D;--hot:#FF6FB5;--shadow:#D6257F;--cyan:#3DE8FF;--oneup:#7CFF6B;--pixel:"Press Start 2P","Courier New",monospace;--term:VT323,"Courier New",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--screen);color:var(--text);font:400 26px/1.3 var(--term);font-variant-ligatures:none}
+h1,h2,h3{font-family:var(--pixel);font-weight:400;margin:0}
+p{margin:0}
+a{color:var(--cyan)}
+a:hover{color:#fff}
+:focus-visible{outline:3px solid var(--coin);outline-offset:4px}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px 56px;display:flex;flex-direction:column;gap:36px}
+.hud{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding-top:26px;font:400 13px/1.6 var(--pixel)}
+.hud .mark{color:var(--coin);text-decoration:none;font-size:16px}
+.hud nav{display:flex;flex-wrap:wrap;gap:8px 24px}
+.hud nav a{text-decoration:none}
+h1{font-size:clamp(20px,4.6vw,40px);line-height:1.4;color:var(--coin);text-shadow:4px 4px 0 var(--shadow)}
+.lede{max-width:56ch}
+section{display:flex;flex-direction:column;gap:12px}
+h2{font-size:15px;line-height:1.8;color:var(--oneup)}
+ul,ol{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+.tiplist{list-style:none;padding:0;gap:0}
+.tiplist li{padding:7px 0;border-top:2px solid #2C1F5C}
+.tiplist li:first-child{border-top:0}
+.cards{list-style:none;padding:0;gap:16px}
+.cards li{border:3px solid var(--cyan);background:var(--panel);padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.cards a{font:400 14px/1.7 var(--pixel);color:var(--coin);text-decoration:none}
+.cards a:hover{color:#fff}
+.go{align-self:flex-start;font:400 14px/1.4 var(--pixel);background:var(--coin);color:var(--screen);text-decoration:none;padding:14px 20px;box-shadow:6px 6px 0 var(--shadow)}
+.go:hover{color:var(--screen);background:#FFEC85}
+h3{font-size:13px;line-height:1.8;color:var(--cyan)}
+code{font:400 .68em/1.5 ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;background:var(--ink);border:1px solid #3B2A72;padding:2px 6px;overflow-wrap:anywhere;color:#EDE8FF}
+.meta{font:400 11px/1.8 var(--pixel);color:var(--hot)}
+.jump{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline}
+.jump a,.cats a{font:400 12px/1.8 var(--pixel);text-decoration:none}
+.cats{display:flex;flex-wrap:wrap;gap:6px 22px}
+.os{display:flex;flex-direction:column;gap:22px}
+.os>div{display:flex;flex-direction:column;gap:10px;border-left:4px solid var(--cyan);padding:2px 0 2px 18px;scroll-margin-top:16px}
+.os>div:nth-child(2){border-color:var(--hot)}
+.os>div:nth-child(3){border-color:var(--oneup)}
+.os>div:nth-child(2) h3{color:var(--hot)}
+.os>div:nth-child(3) h3{color:var(--oneup)}
+section[id]{scroll-margin-top:16px}
+@media (min-width:700px){.cards.two{display:grid;grid-template-columns:1fr 1fr}}
+.foot{display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:10px;font-size:22px;color:var(--dim);border-top:2px solid #3B2A72;padding-top:22px}
+.foot nav{display:flex;flex-wrap:wrap;gap:6px 22px}
+.foot a{color:var(--dim)}
+.foot a:hover{color:#fff}
+.foot .fine{font-size:20px;max-width:72ch}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hud">
+  <a class="mark" href="../../">ITSBROKE.WTF</a>
+  <nav aria-label="Site"><a href="../../#quests">QUESTS</a><a href="../../tips/">TIPS</a><a href="../../guides/">GUIDES</a><a href="../../#continue">CONTACT</a></nav>
+</header>
+<section><p class="meta"><a href="../#set-up">SET IT UP</a> &nbsp; UPDATED DECEMBER 2026</p><h1>USE A CONSOLE CONTROLLER ON YOUR COMPUTER</h1>
+<p>The controller you already own almost certainly works on your computer. Cable first, Bluetooth second, and let Steam do the translating.</p>
+<p class="jump">Jump to your system: <a href="#windows">WINDOWS</a> <a href="#mac">MAC</a> <a href="#linux">LINUX</a></p>
+</section>
+<section>
+<h2>THE SHORT VERSION</h2>
+<ul>
+  <li>A USB cable is the most reliable connection and adds no lag. Use one that carries data. Some cables only charge.</li>
+  <li>Bluetooth works for all three big brands. Pair it like any other device.</li>
+  <li>Steam can make any of them behave like the controller a game expects. That’s Steam Input, under Settings, then Controller.</li>
+</ul>
+</section>
+<section>
+<h2>PUT IT IN PAIRING MODE</h2>
+<ul>
+  <li>Xbox: hold the small pair button on the top edge until the logo flashes fast.</li>
+  <li>PlayStation DualSense: hold Create and the PS button until the light bar flashes. On a DualShock 4 it’s Share and PS.</li>
+  <li>Switch Pro: hold the small sync button on the top edge until the lights chase.</li>
+</ul>
+</section>
+<section>
+<h2>ON YOUR SYSTEM</h2>
+<div class="os">
+<div id="windows">
+<h3>WINDOWS</h3>
+<ul>
+  <li>Xbox controllers work the moment they’re plugged in. Windows was built around them.</li>
+  <li>PlayStation and Switch controllers connect fine, but many games outside Steam only understand the Xbox layout. Launch the game through Steam, even a non-Steam game added to your library, and Steam Input translates.</li>
+  <li>To check every button and stick, press the Windows key, type <code>joy.cpl</code> and open the tester.</li>
+  <li>For lower lag than Bluetooth without a cable, Microsoft’s Xbox Wireless Adapter is the answer for Xbox pads.</li>
+</ul>
+</div>
+<div id="mac">
+<h3>MAC</h3>
+<ul>
+  <li>Pair under System Settings, then Bluetooth. Recent macOS supports Xbox, DualShock 4, DualSense and Switch Pro controllers without extra software.</li>
+  <li>System Settings has a Game Controllers section where you can remap buttons once a controller is connected.</li>
+  <li>Not every Mac game supports controllers. Steam Input fills the gaps for games in your Steam library.</li>
+</ul>
+</div>
+<div id="linux">
+<h3>LINUX</h3>
+<ul>
+  <li>Wired Xbox pads, DualSense, DualShock 4 and Switch Pro controllers are supported by the kernel on current distros. Plug in and go.</li>
+  <li>Xbox pads over Bluetooth can be fussy. The <code>xpadneo</code> driver fixes most of it. Microsoft’s wireless adapter needs the <code>xone</code> driver.</li>
+  <li>Inside Steam, turn on Steam Input for your controller type and most layout problems disappear.</li>
+</ul>
+</div>
+</div>
+</section>
+<section>
+<h2>WHEN IT ACTS UP</h2>
+<ul>
+  <li>Character walks by itself: that’s stick drift. A bigger dead zone in the game or in Steam hides mild drift. It doesn’t fix it, because the part inside the stick is wearing out.</li>
+  <li>Connects, then drops: move the Bluetooth adapter to a front USB port, away from USB 3 drives and hubs. They throw off radio noise.</li>
+  <li>Wrong button pictures on screen: the game thinks it’s an Xbox pad. Some games let you pick the icons. It’s cosmetic.</li>
+  <li>Nothing happens when plugged in: swap the cable before anything else.</li>
+</ul>
+</section>
+<section><p><a href="../">All guides</a></p><a class="go" href="../../#continue">RATHER HAND IT OFF? START A JOB</a></section>
+<footer class="foot">
+  <nav aria-label="Footer"><a href="../../terms/">Terms</a><a href="../../#continue">Contact</a><a href="../../">Home</a></nav>
+  <p>&copy; 2026 Hooked &amp; Loaded LLC. All rights reserved. It&rsquo;s Broke is a service of Hooked &amp; Loaded LLC, North Dakota.</p>
+  <p class="fine">Independent repair service. Not affiliated with or endorsed by Apple, Samsung, Sony, Microsoft, Nintendo or any other brand named on this site. Product names are trademarks of their owners.</p>
+</footer>
+</div>
+</body>
+</html>
