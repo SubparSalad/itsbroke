@@ -1,4 +1,4 @@
-@ DEVICE REPAIR | DEVICE_REPAIR | Phones, consoles and computers. Cracked, dead, slow or just acting strange.
+@ DEVICE REPAIR | DEVICE_REPAIR | Phones, consoles and PCs. Cracked, dead or acting strange.
 # WHAT YOU GET
 - Phones: screens, batteries, charging ports, cameras and speakers.
 - Consoles: video ports, loud fans, disc drives and drifting controllers.
@@ -28,7 +28,7 @@
 - [[loud-console|Why your console sounds like a jet]]
 - [[fix-or-replace|Fix it or replace it?]]
 
-@ CUSTOM PCS | CUSTOM_PC | Built around your budget and your games, tested before you take it home.
+@ CUSTOM PCS | CUSTOM_PC | Built around your budget and your games.
 # WHAT YOU GET
 - A parts list you approve before anything is ordered.
 - Assembly, tidy cabling, Windows and drivers.
@@ -54,8 +54,9 @@ Your budget, the games or work it has to handle, and any parts you already have.
 # READ UP
 - [[check-specs|Find out what's inside your computer]]
 - [[new-computer|The first hour with a new computer]]
+- [[steam-setup|Set up Steam the right way]]
 
-@ HOME NETWORK | HOME_NETWORK | Strong Wi-Fi in every room, and ads blocked on every device before they load.
+@ HOME NETWORK | HOME_NETWORK | Strong Wi-Fi in every room. Ads blocked everywhere.
 # WHAT YOU GET
 - Router placement and setup.
 - Mesh Wi-Fi for big or stubborn houses.
@@ -84,7 +85,7 @@ Your internet plan's speed, the router's login if you know it, and a rough sketc
 - [[wifi-dead-zones|Fix Wi-Fi dead zones before you buy anything]]
 - [[browser-privacy|Make your browser stop following you]]
 
-@ PRIVACY + SAFETY | PRIVACY_SAFETY | Accounts locked down, plus one-on-one lessons on spotting scams.
+@ PRIVACY + SAFETY | PRIVACY_SAFETY | Accounts locked down. Scams spotted.
 # WHAT YOU GET
 - A password manager, set up and filled in.
 - Two-step login on the accounts that matter.
@@ -116,33 +117,52 @@ The devices you use every day and a list of the accounts you care about most.
 - [[hacked|I think I got hacked. What now?]]
 - [[backups|Back up your computer before you need to]]
 
-@ GAMING + SERVERS | GAME_SERVERS | Minecraft servers with plugins, and every classic console in one box under the TV.
+@ MINECRAFT SERVERS | MC_SERVER | Your own world, always on, friends only.
 # WHAT YOU GET
-- Minecraft servers for Java or Bedrock.
-- Plugins, a whitelist and automatic backups.
-- A retro box that plays your classic games on a modern TV.
-- Controllers mapped properly.
+- A server for Java or Bedrock, set up and tested with your players.
+- Plugins picked and configured: land claims, homes, shops, minigames.
+- A whitelist, so only people you name can join.
+- Automatic backups, and a practice run at restoring one.
 # COMMON BOSSES
 - The server that dies when the laptop sleeps.
 - The world with no backup.
-- The old console that looks rough on a new TV.
-# MINECRAFT, PLAINLY
+- The update that broke every plugin at once.
+- The one friend with TNT.
+# JAVA OR BEDROCK
 - Java Edition runs on computers and has the deepest pool of plugins and mods.
-- Bedrock Edition is the one on consoles, phones and tablets. The two don't play together without a bridge.
-- Hosted at home: no monthly fee, but it needs a computer that stays on and a decent upload speed.
+- Bedrock Edition is the one on consoles, phones and tablets.
+- The two don't play together without a bridge. If your group is mixed, say so early.
+# WHERE IT LIVES
+- At home: no monthly fee, but it needs a computer that stays on and a decent upload speed.
 - Rented: a monthly fee, always on, nothing humming in your house.
-- A whitelist means only the players you name can join. On a kids' server it isn't optional.
-# THE RETRO BOX
-- One small box on the TV's HDMI port, a couple of controllers and a menu with box art.
-- Save anywhere, rewind a bad jump, and old games look right on a new screen.
-- You bring the games. I set the box up to play what you own. I don't supply game files.
+- More players, more plugins and bigger worlds all want more memory.
+- On a kids' server the whitelist isn't optional.
 # BRING
-How many players, which edition, and the games or consoles you want on the box.
+How many players, which edition, and whether you're after peaceful building or total chaos.
+
+@ RETRO GAMES | RETRO_BOX | Every classic you own in one box under the TV.
+# WHAT YOU GET
+- One small box on the TV's HDMI port, with a menu and box art.
+- Controllers mapped properly, for as many players as you have couch.
+- Save anywhere, rewind a bad jump, and a picture that looks right on a new screen.
+- Old consoles cleaned up and hooked to a modern TV, if you'd rather play the real thing.
+# COMMON BOSSES
+- The old console that looks rough on a new TV.
+- The cartridge that only works if you hold it just so.
+- The save battery that died in 2006.
+- The controller with one mushy button.
+# WHY OLD GAMES LOOK BAD ON NEW TVS
+- Old consoles drew a small picture for a tube TV. A modern set stretches it and guesses at the rest.
+- Sharp scaling keeps the pixels square. Scanline filters bring back the tube look.
+- Modern TVs add delay while they clean up the picture. Game mode turns most of that off.
+# THE RULES
+You bring the games. I set the box up to play what you own. I don't supply game files.
+# BRING
+The systems you grew up on, how many people play at once, and which TV it's going on.
 # READ UP
-- [[steam-setup|Set up Steam the right way]]
 - [[controller-on-pc|Use a console controller on your computer]]
 
-@ AI SETUP | AI_SETUP | The right AI tools picked, set up and explained so they save you time.
+@ AI SETUP | AI_SETUP | The right tools, set up and explained.
 # WHAT YOU GET
 - Tools picked to fit what you actually do.
 - Everything set up and signed in.
@@ -166,16 +186,72 @@ How many players, which edition, and the games or consoles you want on the box.
 # BRING
 Two or three jobs you wish took less time.
 
-@ MADE TO ORDER | MADE_TO_ORDER | 3D prints up to 300 mm a side, hand-blown glass and house plants.
+@ CODING | CODING | Small programs that do the boring part for you.
 # WHAT YOU GET
-- 3D printed parts up to 300 mm a side, made on an enclosed Creality K1 Max.
+- Scripts that rename, sort, convert, download or back things up by themselves.
+- Small tools built for one job: a calculator, a tracker, a label maker.
+- Spreadsheets that fill in and check themselves.
+- Chat bots for your Discord server.
+- Repairs to a script that used to work.
+- The code itself, with plain-language notes. It's yours.
+# COMMON BOSSES
+- The copy-and-paste job you do every Friday.
+- The spreadsheet only one person understands.
+- The script that broke after an update.
+- The four apps that refuse to talk to each other.
+# CHOOSE YOUR WEAPON
+You don't have to pick. This is what's under the hood.
+- [[https://www.python.org|Python]]: the workhorse. Files, data and automation.
+- JavaScript: anything that runs in a browser. With [[https://nodejs.org|Node.js]] it runs outside one too.
+- PowerShell and Bash: built into the computer already. Good for housekeeping.
+- SQL: for asking questions of a pile of records.
+- [[https://github.com|GitHub]]: keeps every version, so nothing gets lost and anything can be undone.
+# HOW A JOB RUNS
+- We agree on what "done" looks like before any code gets written.
+- The smallest useful version comes first. You try it, then it grows.
+- It's tested on a copy of your files, never the originals.
+- Passwords and keys stay out of the code.
+# OFF LIMITS
+No cheats, no spam, no spying on anyone, and nothing that breaks the rules of the site it talks to.
+# BRING
+The steps you do by hand now, in order, and a sample of the files with anything private taken out.
+
+@ WEBSITES | WEBSITES | Fast, good-looking sites. You're on one.
+# WHAT YOU GET
+- A site built for you, not a template with your name dropped in.
+- Made for phones first, because that's where people will see it.
+- Your own domain, pointed the right way, with the padlock.
+- Email at your own name.
+- Fixes for a site you already have: slow, broken, or stuck in 2014.
+# COMMON BOSSES
+- The business whose whole website is a Facebook page.
+- The domain nobody has the login for.
+- The site a nephew built, right before he moved.
+- The contact form that's been emailing nobody.
+# KNOW THE PIECES
+- Domain: your address. You rent it by the year.
+- Hosting: the computer your site lives on.
+- DNS: the signpost that connects the two, and sends your email to the right place.
+- HTTPS: the padlock. Browsers warn people away from sites without it.
+# BEFORE YOU PAY ANYONE
+- The domain should be in your name, in your account. Always.
+- Check the renewal price. The first year is the cheap one.
+- A small site doesn't need a big monthly plan.
+- Ask who can change the words later. The answer should include you.
+# BRING
+What the site has to do, three sites you like, your logo if you have one, and any logins you can find.
+# READ UP
+- [[passwords-2fa|Passwords, passkeys and two-step login]]
+
+@ 3D PRINTING | 3D_PRINT | Parts nobody sells anymore, up to 300 mm a side.
+# WHAT YOU GET
+- Parts up to 300 mm a side, made on an enclosed Creality K1 Max.
 - Brackets, knobs, clips, mounts and replacements nobody sells anymore.
-- Hand-blown glass pieces.
-- House plants.
+- Gifts, props, game pieces and organizers.
 # COMMON BOSSES
 - The broken plastic part with no part number.
-- The gift that has to be one of a kind.
-- The empty windowsill.
+- The knob that's been missing since 1998.
+- The bracket that almost fits.
 # FIND A MODEL FIRST
 Somebody has probably already designed the thing you need. Search these, then send me the link.
 - [[https://www.printables.com|Printables]]: well-documented models, most of them free.
@@ -192,4 +268,25 @@ Filament is the plastic the part is printed from. This printer is enclosed and r
 - Nylon and carbon-fiber blends: the strongest and stiffest. For parts that carry a load.
 - Not every material is on hand every day. Ask, and I'll tell you what's loaded and what needs ordering.
 # BRING
-A link to a model, a model file, or a photo with measurements. For glass and plants, just tell me what you have in mind.
+A link to a model, a model file, or a photo with measurements. For a replacement, bring the broken piece too, even if it's in three parts.
+
+@ GLASS + PLANTS | GLASS_PLANTS | Hand-blown glass and house plants. Things without a plug.
+# WHAT YOU GET
+- Hand-blown glass pieces, made one at a time.
+- House plants, potted and ready for a shelf.
+# COMMON BOSSES
+- The gift that has to be one of a kind.
+- The empty windowsill.
+- The friend who already has everything.
+# ABOUT THE GLASS
+- No two pieces match exactly. That's the point of handmade.
+- Glass hates sudden temperature changes. No freezer to hot water, and let it warm up before you wash it.
+- Wash by hand with a soft cloth.
+- Color, size and shape are worth talking through before the torch comes on.
+# KEEPING A PLANT ALIVE
+- More house plants drown than dry out. Stick a finger in the soil first.
+- Bright light near a window beats direct sun through it.
+- In a Dakota winter, keep leaves off cold glass and away from the heat vent.
+- Got pets? Some common house plants can make them sick. Look yours up on the [[https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants|ASPCA plant list]], or ask me before you choose.
+# BRING
+Who it's for, where it's going, and how much sun that spot gets.

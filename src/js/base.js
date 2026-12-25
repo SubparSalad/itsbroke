@@ -102,7 +102,6 @@ function drawEq(){
     eqx.fillRect(b*4,12-h,3,h);
   }
 }
-IB.blip=function(m){if(on)eng.voice(eng.p25,hz(m),ctx.currentTime,.05,.09,eng.out)};
 IB.level=level;
 IB.playing=function(){return on&&ctx.state==='running'};
 d.addEventListener('visibilitychange',function(){
@@ -138,6 +137,7 @@ size();if(calm)draw();else requestAnimationFrame(loop);
 /* ---------- Per-page setup: runs on first load and again after every page change ---------- */
 var wrap,rest,show,hues={};
 function setupPage(){
+  peekSoon(5000+Math.random()*4000);
   wrap=d.querySelector('.wrap');paint();
   [].forEach.call(d.querySelectorAll('.hud nav a'),function(a){
     var p=norm(a.pathname);
@@ -163,7 +163,73 @@ function setupPage(){
     if(b.getBoundingClientRect().top>innerHeight*.94){b.classList.add('rv');show.observe(b)}
   });
 }
+/* ---------- Announcements, the visitor and the cheat code ---------- */
+var toast,toastT;
+function say(msg){
+  if(!toast){toast=d.createElement('p');toast.className='toast';toast.setAttribute('role','status');d.body.appendChild(toast)}
+  clearTimeout(toastT);toast.classList.remove('on');toast.textContent=msg;void toast.offsetWidth;toast.classList.add('on');
+  toastT=setTimeout(function(){toast.classList.remove('on')},Math.max(4200,msg.length*95));
+}
+var HEAD='<svg viewBox="0 0 19 13" shape-rendering="crispEdges" aria-hidden="true"><path fill="#7CFF6B" d="M4 0h1v1H4zM14 0h1v1h-1zM5 1h1v1H5zM13 1h1v1h-1zM6 2h7v1H6zM4 3h11v1H4zM3 4h13v1H3zM2 5h15v5H2zM3 10h13v1H3zM4 11h11v1H4zM5 12h9v1H5z"/><path fill="#F5F0FF" d="M3 6h4v3H3zM12 6h4v3h-4z"/><path class="eye" fill="#0B0620" d="M4 7h2v2H4zM13 7h2v2h-2z"/><path fill="#0B0620" d="M8 11h3v1H8z"/></svg>',
+    /* His jokes are the hints for the Secret Level: the wheel first, the riddle once the wheel is right, then gloating. */
+    HINTS=[[
+      'YOU SAW NOTHING. ESPECIALLY NOT THE CHEST IN SECRET LEVEL.',
+      'HE TURNS THE WHEEL ONCE FOR EVERY DAY OF THE WEEK. SAYS IT HELPS.',
+      'JULIUS CAESAR SENT HIS MAIL LIKE THIS. THE SALAD CAME LATER.',
+      'HIS LUCKY NUMBER RHYMES WITH HEAVEN.',
+      'HE SAYS WHEN THE FIRST WORD IS JUST "I", STOP TURNING.'
+    ],[
+      'HE TRIED HIS HOUSE KEYS ON THE CHEST. WRONG KIND OF KEYS.',
+      'HE SPILLED COFFEE ON THE ANSWER ONCE. NOW THE E STICKS.',
+      'HIS CAT SLEEPS ON THE ANSWER. IT HAS SENT SEVERAL EMAILS.',
+      'HE HAS OVER A HUNDRED OF THESE KEYS AND STILL GETS LOCKED OUT.',
+      'THE ANSWER IS UNDER YOUR FINGERS. OR YOUR THUMBS, ON A PHONE.'
+    ],[
+      'YOU ROBBED HIS CHEST. HE IS NOT MAD, JUST DISAPPOINTED.',
+      'HE WANTS HIS SPACESHIP FIXED. HE HEARD YOU HAVE A DISCOUNT.'
+    ]],told=[0,0,0],
+    peek,peekT;
+IB.stage=0;
+IB.hint=function(){var h=HINTS[IB.stage];return h[told[IB.stage]++%h.length]};
+function hidePeek(){clearTimeout(peekT);if(peek&&peek.parentNode)peek.parentNode.removeChild(peek);peek=null}
+function peekSoon(ms){clearTimeout(peekT);peekT=setTimeout(peekNow,ms)}
+/* He picks a panel whose top edge is on screen right now, somewhere different each time. */
+function peekNow(){
+  if(d.hidden||busy||moving||!wrap||d.querySelector('.e404')){peekSoon(6000);return}
+  hidePeek();
+  var spots=[].filter.call(d.querySelectorAll('.wrap>.box,.wrap>.tip,.wrap>.continue,.wrap>section:not(.title):not(.jar)'),function(b){
+    var r=b.getBoundingClientRect();return parseFloat(getComputedStyle(b).borderTopWidth)>1&&r.top>70&&r.top<innerHeight-60&&!(b.classList.contains('rv')&&!b.classList.contains('in'));
+  });
+  if(!spots.length){peekSoon(3000);return}
+  var b=spots[Math.floor(Math.random()*spots.length)];
+  peek=d.createElement('button');peek.type='button';peek.className='peek up'+(calm?' calm':'');peek.tabIndex=-1;peek.setAttribute('aria-hidden','true');peek.innerHTML=HEAD;
+  peek.style.setProperty('--x',Math.round(6+Math.random()*72)+'%');
+  b.classList.add('peekhost');b.appendChild(peek);
+  var me=peek;
+  me.addEventListener('click',function(){
+    if(me.classList.contains('got'))return;
+    me.classList.remove('up');me.style.visibility='visible';me.classList.add('got');say(IB.hint());
+    setTimeout(function(){if(peek===me)hidePeek();peekSoon(20000)},calm?0:260);
+  });
+  clearTimeout(peekT);peekT=setTimeout(function(){hidePeek();peekSoon(14000+Math.random()*12000)},4700);
+}
+/* Up up down down left right left right B A. On a phone: five quick taps on the arcade cabinet's control panel. */
+var CODE='ArrowUp ArrowUp ArrowDown ArrowDown ArrowLeft ArrowRight ArrowLeft ArrowRight b a'.split(' '),keyAt=0,taps=0,tapT;
+function cheat(){var on=d.documentElement.classList.toggle('cheat');say(on?'CHEAT ACTIVATED: GREEN SCREEN MODE':'CHEAT OFF. BACK TO COLOR.');return on}
+IB.cheat=cheat;
+d.addEventListener('keydown',function(e){
+  if(e.target&&e.target.tagName==='INPUT')return;
+  var k=e.key&&e.key.length===1?e.key.toLowerCase():e.key;
+  keyAt=k===CODE[keyAt]?keyAt+1:(k===CODE[0]?(keyAt===2?2:1):0);
+  if(keyAt===CODE.length){keyAt=0;cheat()}
+});
+d.addEventListener('click',function(e){
+  if(!e.target.closest||!e.target.closest('.deck'))return;
+  clearTimeout(tapT);tapT=setTimeout(function(){taps=0},1500);
+  if(++taps===5){taps=0;cheat()}
+});
 function leavePage(){
+  hidePeek();
   if(IB.leave){try{IB.leave()}catch(e){}IB.leave=null}
   if(rest)rest.disconnect();if(show)show.disconnect();rest=show=null;
 }

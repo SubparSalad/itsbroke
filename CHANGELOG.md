@@ -8,6 +8,7 @@ Every release is kept as a branch, so any version can be browsed or downloaded a
 
 | Version | Branch |
 | --- | --- |
+| 3.2.0 draft | `backup/v3.2.0-draft` |
 | 3.1.0 draft | `backup/v3.1.0-draft` |
 | 3.0.0 | `backup/v3.0.0` |
 | 3.0 draft (snapshot) | `backup/v3.0.0-draft` |
@@ -22,6 +23,22 @@ Every release is kept as a branch, so any version can be browsed or downloaded a
 | 1.0.0 | `backup/v1.0.0` |
 
 The older `v1-backup` and `v2-backup` branches are the same as `backup/v1.1.0` and `backup/v2.5.0`.
+
+## [3.2.0] - Draft, not live
+
+### Added
+- Quest select screen: twelve tiles with their own colors and two-frame pixel sprites (`src/sprites.py`).
+- New quests: Coding and Websites. Gaming + Servers and Made to Order are each split in two.
+- Secret Level: a cipher puzzle with a prize encrypted by its answer (`src/secret.mjs`).
+- Animated TV on the home page that START A JOB repairs before the jump to CONTINUE.
+- An alien that peeks over panels and gives hints, and a cheat code for green screen mode.
+
+### Removed
+- Interface blips on buttons and tips. Music is unchanged.
+
+### Fixed
+- Sections could stay blank after a fast scroll or a jump into the middle of them.
+- Main content is now marked for screen readers.
 
 ## [3.1.0] - Draft, not live
 

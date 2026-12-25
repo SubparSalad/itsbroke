@@ -10,6 +10,8 @@ writes plain static files. Needs `pip install segno` for the QR codes. If terser
 """
 import os, re, sys, html, json, shutil, hashlib, base64, subprocess
 import segno
+sys.dont_write_bytecode = True
+import sprites
 
 SRC = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(SRC)
@@ -88,7 +90,7 @@ def page(root, title, desc, body, noindex=False):
 {assets(root, "site")}
 </head>
 <body>
-<div class="wrap">
+<div class="wrap" role="main">
 <header class="hud" id="top">
   <a class="mark" href="{root}">ITSBROKE.WTF</a>
   <nav aria-label="Site"><a href="{root}#how">HOW TO PLAY</a><a href="{root}#quests">QUESTS</a><a href="{root}tips/">TIPS</a><a href="{root}guides/">GUIDES</a><a href="{root}#continue">CONTINUE</a>{SND}</nav>
@@ -283,13 +285,30 @@ for chunk in re.split(r"^@ ", read("content", "quests.txt"), flags=re.M)[1:]:
         else: blocks[-1][1].append(ln)
     i = len(quests)
     body = "\n".join(f'          <section class="blk"><h4>{html.escape(head)}</h4>\n{blocks_html(ls)}\n          </section>' for head, ls in blocks)
-    quests.append(f'    <li><h3><button type="button" class="q" aria-expanded="false" aria-controls="q{i}"><span aria-hidden="true">&gt; </span>{html.escape(name)}</button></h3><p>{typo(short)}</p>\n'
+    quests.append(f'    <li>\n      <div class="tile"><span class="screen">{sprites.two_frame(sprites.ICONS[i])}</span><h3><button type="button" class="q" aria-expanded="false" aria-controls="q{i}">{html.escape(name)}</button></h3><p>{typo(short)}</p></div>\n'
                   f'      <div class="more" id="q{i}">\n        <p class="path" aria-hidden="true">C:\\QUESTS\\{exe}.EXE</p>\n        <div class="cols">\n{body}\n        </div>\n      </div></li>')
+# The last tile is a puzzle. secret.json holds only scrambled text: see secret.mjs.
+lock = json.loads(read("content", "secret.json"))
+quests.append(f"""    <li class="secret">
+      <div class="tile"><span class="screen">{sprites.two_frame(sprites.secret)}</span><h3><button type="button" class="q" aria-expanded="false" aria-controls="q11">SECRET LEVEL</button></h3><p>Crack the code. Open the chest.</p></div>
+      <div class="more" id="q11" data-salt="{lock['salt']}" data-iv="{lock['iv']}" data-prize="{lock['prize']}">
+        <p class="path" aria-hidden="true">C:\\QUESTS\\SECRET.EXE</p>
+        <div class="vault" id="vault">
+          <h4>MESSAGE INTERCEPTED</h4>
+          <p>Every letter has been pushed the same number of places down the alphabet. Turn the wheel until it reads like English. Then answer the riddle.</p>
+          <p class="cipher" id="cipher">{html.escape(lock['text'])}</p>
+          <div class="wheel" id="wheel" hidden><button type="button" id="turn-back" aria-label="Turn the wheel back one letter">&lt;</button><output id="turned">SHIFT 0</output><button type="button" id="turn-on" aria-label="Turn the wheel forward one letter">&gt;</button></div>
+          <div class="guess" id="guess" hidden><label for="answer">YOUR ANSWER</label><input id="answer" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" id="unlock">OPEN CHEST</button></div>
+          <button type="button" id="ask" hidden>ASK THE ALIEN</button>
+          <p class="verdict" id="verdict" role="status"></p>
+        </div>
+      </div></li>""")
+assert len(quests) == len(sprites.ICONS) == 12, "the quest grid is laid out for twelve tiles"
 GUIDE_ROOT = "../"
 h = read("templates", "home.html")
 for key, val in (("<!--SIZERS-->", "\n".join(f"      <li>{typo(t)}</li>" for t in sorted(tips, key=len)[-6:])),
                  ("<!--TIP1-->", typo(tips[0])), ("<!--TIP1B-->", typo(tips[0])), ("<!--TOTAL-->", str(len(tips))),
-                 ("<!--QUESTS-->", "\n".join(quests)), ("<!--QR-->", qr_svg), ("<!--CUP-->", cup), ("<!--LIFE-->", life("")), ("<!--TOTOP-->", TOTOP),
+                 ("<!--QUESTS-->", "\n".join(quests)), ("<!--QR-->", qr_svg), ("<!--TV-->", sprites.scene()), ("<!--CUP-->", cup), ("<!--LIFE-->", life("")), ("<!--TOTOP-->", TOTOP),
                  ("<!--CSP-->", csp(BOOT)), ("<!--BOOT-->", "<script>" + BOOT + "</script>" + ("\n" + NOINDEX.strip() if DRAFT else "")),
                  ("<!--ASSETS-->", assets("", "home").replace('data-src="assets/tips.txt"', ""))):
     assert h.count(key) == 1, key

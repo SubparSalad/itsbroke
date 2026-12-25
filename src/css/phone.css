@@ -12,7 +12,10 @@
   .hud nav a[aria-current]{background:#3B2A72}
   #eq{display:none}
   /* hero */
-  .title{padding:14px 0 0;gap:20px}
+  .title{padding:0;gap:14px}
+  .title .say{gap:16px}
+  .title{margin-top:-12px}
+  .tv{width:min(44vw,200px)}
   .title h1{font-size:clamp(24px,8.2vw,40px);line-height:1.3;max-width:11ch}
   .title .pitch{font-size:24px;line-height:1.3}
   .stage{font-size:12px}
@@ -23,13 +26,13 @@
   .how .steps li{display:grid;grid-template-columns:48px 1fr;gap:4px 8px;padding:0 0 16px;margin-bottom:16px}
   .how .steps .n{font-size:32px;grid-row:1/3;padding-top:4px}
   .how .steps h3{align-self:center}
-  .quests{gap:0}
-  .quests>li{margin:0 -16px;padding:14px 16px;gap:4px;border-top:2px solid #3B2A72}
-  .quests>li:first-child{border-top:0}
-  .quests h3{flex-basis:100%;font-size:14px}
-  .quests .q{width:100%;min-height:28px}
-  .quests>li>p{flex-basis:100%}
-  .more{margin:10px -6px 4px;padding:16px 14px;font-size:16px;line-height:1.6;border-width:2px}
+  .quests{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .tile{padding:0 10px 12px;gap:8px}
+  .tile .screen{margin:0 -10px 2px;padding:14px 0 10px}
+  .tile .icon{width:84px;height:84px}
+  .tile h3{font-size:11px}
+  .tile p{font-size:21px}
+  .more{margin:2px 0 4px;padding:16px 14px;font-size:16px;line-height:1.6;border-width:2px}
   .more .path{font-size:9px}
   .tip{padding:18px 16px;border-width:3px}
   .tips,.now{font-size:27px;line-height:1.2}
@@ -59,8 +62,8 @@
 /* Touch screens have no hover: without this, a tapped button stays stuck in its raised pose. */
 @media (hover:none){
   .start:hover:not(:active),.go:hover:not(:active){transform:none;box-shadow:6px 6px 0 #D6257F}
-  .coin:hover:not(:active),.tip button:hover:not(:active),.totop:hover:not(:active),.scanbtn:hover:not(:active),.cards li:hover,.cats a:hover{transform:none;box-shadow:none}
+  .coin:hover:not(:active),.tip button:hover:not(:active),.totop:hover:not(:active),.scanbtn:hover:not(:active),.tile:hover,.cards li:hover,.cats a:hover{transform:none;box-shadow:none}
   .tip button:hover,.scanbtn:hover{background:none;color:#FF6FB5}
 }
 @media (max-width:300px){.continue h2{font-size:20px}.title h1{font-size:21px}.continue{padding:24px 10px}}
-@media (max-width:300px){.cab{zoom:.86}}
+@media (max-width:300px){.cab{zoom:.86}.tile h3{font-size:9px}.box{padding:16px 10px}}

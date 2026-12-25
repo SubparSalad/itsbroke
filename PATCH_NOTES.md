@@ -2,6 +2,15 @@
 
 What changed, in plain language. The technical list is in [CHANGELOG.md](CHANGELOG.md).
 
+## PATCH 3.2 (draft, not live)
+
+- Pick your quest from twelve tiles, each with its own color and moving pixel art.
+- New quests: Coding and Websites. 3D printing, glass and plants, Minecraft and retro games each get room of their own.
+- The Secret Level is now a real secret. Crack it and the chest opens.
+- There's a broken TV on the home page. START A JOB fixes it.
+- Something green is living behind the panels. His jokes are worth listening to.
+- There is a cheat code. That's all we're saying.
+
 ## PATCH 3.1 (draft, not live)
 
 - Phones get their own layout: big menu keys, larger text, nothing squished.

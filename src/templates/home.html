@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="It's Broke: game over for broken tech.">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"It's Broke","legalName":"Hooked & Loaded LLC","url":"https://itsbroke.wtf/","email":"help@itsbroke.wtf","image":"https://itsbroke.wtf/og.png","description":"Phone, console and PC repair, custom PC builds, home networks, game servers and made-to-order parts.","areaServed":{"@type":"AdministrativeArea","name":"Southeast North Dakota"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"It's Broke","legalName":"Hooked & Loaded LLC","url":"https://itsbroke.wtf/","email":"help@itsbroke.wtf","image":"https://itsbroke.wtf/og.png","description":"Phone, console and PC repair, custom PC builds, home networks, game servers, websites, small programs and 3D printed parts.","areaServed":{"@type":"AdministrativeArea","name":"Southeast North Dakota"}}</script>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -27,7 +27,7 @@
 <!--ASSETS-->
 </head>
 <body>
-<div class="wrap">
+<div class="wrap" role="main">
 
 <header class="hud" id="top">
   <a class="mark" href="#top">ITSBROKE.WTF</a>
@@ -42,10 +42,13 @@
 </header>
 
 <section class="title">
+  <div class="say">
   <p class="stage">STAGE 1: YOUR PROBLEM</p>
   <h1>GAME OVER FOR BROKEN TECH</h1>
   <p class="pitch">I fix the stuff you&rsquo;ve been yelling at: phones, consoles, PCs and <span class="nb">Wi-Fi</span>. I also build custom rigs, game servers and one-off parts.</p>
   <a class="start" href="#continue">START A JOB</a>
+  </div>
+  <!--TV-->
 </section>
 
 <canvas class="scroller" id="scroller" height="56" aria-hidden="true"></canvas>
@@ -63,8 +66,8 @@
   <h2 class="label">SELECT YOUR QUEST</h2>
   <ul class="quests">
 <!--QUESTS-->
-    <li class="secret"><h3><span aria-hidden="true">&gt; </span>SECRET LEVEL</h3><p>Not on the list? <a href="#continue">Ask anyway.</a></p></li>
   </ul>
+  <p class="unlisted">Quest not on the list? <a href="#continue">Ask anyway.</a></p>
 </section>
 
 <section class="tip" data-src="assets/tips.txt" data-total="<!--TOTAL-->">
