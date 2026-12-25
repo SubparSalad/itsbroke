@@ -36,3 +36,7 @@ Two ad spots are built in and switched off: `#ad-1` between How to Play and the 
 ## Pricing page (draft)
 
 `pricing/index.html` is a draft price list, served at `/pricing/`. It is hidden from search engines and not linked from the home page. To go live: set the prices, delete the draft banner and the `robots` line, and add a link to it in the home page's top bar.
+
+## Ads (Google AdSense, not live yet)
+
+The ad spots stay switched off until Google approves the site. Still needed: the AdSense code snippet in the `<head>` of `index.html`, an `ads.txt` file in the repository root with the line AdSense gives for the account, and one ad unit per spot (`#ad-1`, `#ad-2`). `privacy/index.html` carries the disclosure Google asks for; keep it accurate if the site starts collecting anything new.
