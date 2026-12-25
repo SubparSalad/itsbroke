@@ -23,7 +23,7 @@ The page shows `help@itsbroke.wtf`, as a link and as the QR code on the arcade c
 
 ## Pro tips
 
-The 100 tips are the `<li>` items in the `#tips` list. Add or remove items and the counter follows. A tip moves on by itself 7 seconds after it finishes typing (`WAIT` in the script), and waits while the pointer is over the box.
+The 1,000 tips are in the `tip-data` block in `index.html`, one per line. Add or remove lines and the counter follows. A tip moves on by itself 7 seconds after it finishes typing (`WAIT` in the script), and waits while the pointer is over the box.
 
 ## Music and motion
 
@@ -32,3 +32,7 @@ The soundtrack is generated in the page with the Web Audio API (the `Engine` fun
 ## Ad spots
 
 Two ad spots are built in and switched off: `#ad-1` between How to Play and the Tip Jar, and `#ad-2` above the footer. Add `?ads=preview` to the address to see them. To run one, fill in its sponsor name, line and link, turn its `<div class="unit">` into an `<a class="unit" href="...">`, and delete the `hidden` attribute.
+
+## Pricing page (draft)
+
+`pricing/index.html` is a draft price list, served at `/pricing/`. It is hidden from search engines and not linked from the home page. To go live: set the prices, delete the draft banner and the `robots` line, and add a link to it in the home page's top bar.

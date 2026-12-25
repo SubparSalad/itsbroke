@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Prices | It's Broke</title>
+<meta name="description" content="Draft price list for It's Broke: phone, console and PC repair, custom builds and home network setup in southeast North Dakota.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
+<style>
+/* The item shop: same arcade world as the home page, laid out as a shop menu with prices on the right. */
+:root{
+  color-scheme:dark;
+  --screen:#140B2E; --panel:#1B1040; --ink:#0B0620; --text:#F5F0FF; --dim:#C9BFEA;
+  --coin:#FFE14D; --hot:#FF6FB5; --shadow:#D6257F; --cyan:#3DE8FF; --oneup:#7CFF6B;
+  --pixel:"Press Start 2P","Courier New",monospace; --term:VT323,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--screen);color:var(--text);font:400 26px/1.25 var(--term);position:relative;font-variant-ligatures:none}
+body::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) 3px,rgba(0,0,0,.22) 3px,rgba(0,0,0,.22) 4px)}
+h1,h2,h3{font-family:var(--pixel);font-weight:400;margin:0}
+p{margin:0}
+a{color:inherit}
+a:hover{color:#fff}
+:focus-visible{outline:3px solid var(--coin);outline-offset:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px 48px;display:flex;flex-direction:column;gap:44px}
+.hud{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding-top:26px;font:400 13px/1.6 var(--pixel)}
+.hud .mark{color:var(--coin);text-decoration:none;font-size:16px}
+.hud nav{display:flex;flex-wrap:wrap;gap:8px 26px}
+.hud nav a{color:var(--cyan);text-decoration:none}
+.draft{border:3px dashed var(--coin);padding:14px 18px;font:400 12px/1.8 var(--pixel);color:var(--coin)}
+.top{display:flex;flex-direction:column;gap:18px;padding-top:8px}
+.top h1{font-size:clamp(22px,5vw,52px);line-height:1.35;color:var(--coin);text-shadow:4px 4px 0 var(--shadow)}
+.top p{max-width:52ch}
+.shop{border:4px solid var(--cyan);background:var(--panel);padding:clamp(18px,4vw,32px);display:flex;flex-direction:column;gap:14px}
+.shop h2{font-size:clamp(16px,2.4vw,22px);line-height:1.5;color:var(--coin)}
+.items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.items li{display:grid;grid-template-columns:1fr auto;gap:4px 24px;align-items:baseline;padding:12px 0;border-top:2px solid #3B2A72}
+.items li:first-child{border-top:0}
+.items h3{font-size:13px;line-height:1.7;color:var(--cyan)}
+.items .price{font:400 14px/1.7 var(--pixel);color:var(--oneup);text-align:right;white-space:nowrap}
+.items p{grid-column:1/-1;color:var(--dim);font-size:24px;max-width:60ch}
+.rules{display:flex;flex-direction:column;gap:12px}
+.rules h2{font-size:clamp(16px,2.4vw,22px);line-height:1.5;color:var(--hot)}
+.rules ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px;max-width:60ch}
+.go{align-self:flex-start;font:400 15px/1.4 var(--pixel);background:var(--coin);color:var(--screen);text-decoration:none;padding:16px 22px;box-shadow:6px 6px 0 var(--shadow)}
+.go:hover{color:var(--screen);background:#FFEC85}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:22px;color:var(--dim)}
+@media (max-width:520px){.items li{grid-template-columns:1fr}.items .price{text-align:left}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hud">
+  <a class="mark" href="../">ITSBROKE.WTF</a>
+  <nav aria-label="Site">
+    <a href="../#quests">QUESTS</a>
+    <a href="../#continue">CONTACT</a>
+  </nav>
+</header>
+
+<p class="draft">DRAFT PRICES. NOT FINAL, NOT LINKED FROM THE HOME PAGE YET.</p>
+
+<section class="top">
+  <h1>ITEM SHOP</h1>
+  <p>What the common jobs cost. You get the exact price and the timeline before I start anything.</p>
+</section>
+
+<section class="shop">
+  <h2>PHONES</h2>
+  <ul class="items">
+    <li><h3>IPHONE SCREEN</h3><span class="price">FROM $99</span><p>Part included. Newer and Pro models cost more.</p></li>
+    <li><h3>BATTERY OR CHARGING PORT</h3><span class="price">ASK</span><p>Depends on the model. Quote is free.</p></li>
+  </ul>
+</section>
+
+<section class="shop">
+  <h2>CONSOLES + CONTROLLERS</h2>
+  <ul class="items">
+    <li><h3>PS5 HDMI PORT</h3><span class="price">$119</span><p>No picture, bent pins or a port that got yanked.</p></li>
+    <li><h3>STICK DRIFT</h3><span class="price">$45</span><p>Per controller. Drift-resistant sticks for a little more.</p></li>
+    <li><h3>DEEP CLEAN + FRESH THERMAL PASTE</h3><span class="price">$79</span><p>For the console that sounds like a jet.</p></li>
+  </ul>
+</section>
+
+<section class="shop">
+  <h2>COMPUTERS</h2>
+  <ul class="items">
+    <li><h3>DIAGNOSTIC</h3><span class="price">$25</span><p>Comes off the bill if I do the repair.</p></li>
+    <li><h3>VIRUS + MALWARE REMOVAL</h3><span class="price">$79</span><p>Cleaned, patched and checked.</p></li>
+    <li><h3>WINDOWS REINSTALL</h3><span class="price">$89</span><p>Fresh install with your files saved first.</p></li>
+    <li><h3>TUNE-UP</h3><span class="price">$59</span><p>For the PC that takes a coffee break to boot.</p></li>
+    <li><h3>PART INSTALL</h3><span class="price">$35</span><p>RAM, SSD, power supply or graphics card. Parts extra.</p></li>
+    <li><h3>CUSTOM PC BUILD</h3><span class="price">$149</span><p>Labor only: assembly, cable management, Windows and testing.</p></li>
+  </ul>
+</section>
+
+<section class="shop">
+  <h2>HOME NETWORK + EVERYTHING ELSE</h2>
+  <ul class="items">
+    <li><h3>WI-FI SETUP VISIT</h3><span class="price">$119</span><p>Router placed, secured and tested in every room. Hardware extra.</p></li>
+    <li><h3>HOURLY RATE</h3><span class="price">$60 / HOUR</span><p>Ad blocking, game servers, AI setup, lessons and anything not listed.</p></li>
+    <li><h3>3D PRINTS, GLASS, PLANTS</h3><span class="price">ASK</span><p>Made to order, quoted per piece.</p></li>
+  </ul>
+</section>
+
+<section class="rules">
+  <h2>HOUSE RULES</h2>
+  <ul>
+    <li>Prices are for the work. Parts are extra unless it says they&rsquo;re included.</li>
+    <li>You approve the cost before anything gets opened up.</li>
+  </ul>
+  <a class="go" href="../#continue">START A JOB</a>
+</section>
+
+<footer>
+  <span>Hooked &amp; Loaded LLC. Independent tech repair, builds and custom work.</span>
+  <a href="../">Back to the home page</a>
+</footer>
+
+</div>
+</body>
+</html>
