@@ -31,6 +31,10 @@ Not live. The preview is hidden from search engines and not linked from the live
 - MUSIC button and level meter in the top bar of every page.
 - Starfield behind every page, sections that scan in when first reached, screen-change transitions, and animations that pause off screen.
 - BACK TO TOP button on every page: the screen powers off where you are and powers back on at the top.
+- Links to the official site of the tools named in the guides.
+- Page slide: moving to another page scrolls the old screen off sideways and the new one in. Back slides the other way.
+- LOADING... message when a page takes more than half a second.
+- Print styles: guides print as dark text on white.
 - Warp jumps: a link to a section of the same page (menu items, START A JOB, guide categories, Jump to your system) no longer scrolls. The page rushes toward you and fades, the stars streak, and the section pulls into place and blinks. Back returns to where you were.
 - Menu lights: every top-menu and guide-category item breathes in its own randomly picked color.
 - Deeper quest pop-outs for all seven services, with two explainer blocks each and links to related guides. Text lives in `src/content/quests.txt`.
@@ -51,6 +55,10 @@ Not live. The preview is hidden from search engines and not linked from the live
 
 ### Fixed
 - Music stopped whenever a visitor opened another page.
+- No animation when opening Tips or Guides from the menu.
+- Pressing Back or Forward quickly could leave the wrong page showing, or load tips and icons from the wrong folder.
+- A page restored by the browser could come back blank.
+- Phone menu links were too small to tap comfortably.
 - Site icon was requested from the wrong address after a reload-free page change.
 
 ## [2.5.1] - 2026-12-25

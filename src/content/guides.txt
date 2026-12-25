@@ -1,7 +1,7 @@
 @ steam-setup | SET IT UP | SET UP STEAM THE RIGHT WAY | Install Steam safely, lock the account, put games on the right drive, and what changes on Windows, Mac and Linux.
 Steam takes five minutes to install and about ten more to set up properly. Most people skip the ten, and that's how accounts with a decade of games in them get stolen.
 # GET IT FROM THE RIGHT PLACE
-- Type `store.steampowered.com` into the address bar yourself and use the Install Steam button. Fake Steam pages buy search ads.
+- Go to [[https://store.steampowered.com|store.steampowered.com]] and use the Install Steam button. Don't pick it out of search results. Fake Steam pages buy ads there.
 - Steam is free. Anything that charges for the download is a scam.
 # LOCK THE ACCOUNT BEFORE YOU BUY ANYTHING
 1. Install the Steam Mobile app on your phone and sign in.
@@ -23,13 +23,13 @@ Nobody from Valve will ever ask for your Steam Guard code. Anyone who asks for i
 - Older 32-bit Mac games no longer run on current macOS, even when your library says you own them.
 - Give Steam the permissions it asks for after install, or the overlay and controllers won't work.
 [linux]
-- Ubuntu and Mint: install the `.deb` from the Steam site or the Steam package in the software app. Fedora: turn on third-party repositories, then install it from Software. Elsewhere, Flathub's Steam package runs on nearly everything.
+- Ubuntu and Mint: install the `.deb` from the Steam site or the Steam package in the software app. Fedora: turn on third-party repositories, then install it from Software. Elsewhere, [[https://flathub.org|Flathub]]'s Steam package runs on nearly everything.
 - Windows games run through a layer called Proton, and Steam now turns it on by itself for games with no Linux version.
-- Check a game on ProtonDB before you buy. Games with kernel-level anti-cheat are the usual ones that refuse to run.
+- Check a game on [[https://www.protondb.com|ProtonDB]] before you buy. Games with kernel-level anti-cheat are the usual ones that refuse to run.
 - If one game misbehaves, open its Properties, then Compatibility, and force a different Proton version.
 [end]
 # IF THE ACCOUNT GETS STOLEN ANYWAY
-Go to `help.steampowered.com` and use the account recovery steps there. Proof of an old purchase, like a card receipt or a game key, is what gets an account back. "Recovery agents" who message you offering help are the second scam.
+Go to [[https://help.steampowered.com|help.steampowered.com]] and use the account recovery steps there. Proof of an old purchase, like a card receipt or a game key, is what gets an account back. "Recovery agents" who message you offering help are the second scam.
 
 @ controller-on-pc | SET IT UP | USE A CONSOLE CONTROLLER ON YOUR COMPUTER | Connect an Xbox, PlayStation or Switch Pro controller to a Windows PC, Mac or Linux machine, and fix the usual problems.
 The controller you already own almost certainly works on your computer. Cable first, Bluetooth second, and let Steam do the translating.
@@ -52,7 +52,7 @@ The controller you already own almost certainly works on your computer. Cable fi
 - Not every Mac game supports controllers. Steam Input fills the gaps for games in your Steam library.
 [linux]
 - Wired Xbox pads, DualSense, DualShock 4 and Switch Pro controllers are supported by the kernel on current distros. Plug in and go.
-- Xbox pads over Bluetooth can be fussy. The `xpadneo` driver fixes most of it. Microsoft's wireless adapter needs the `xone` driver.
+- Xbox pads over Bluetooth can be fussy. The [[https://github.com/atar-axis/xpadneo|xpadneo]] driver fixes most of it. Microsoft's wireless adapter needs the `xone` driver.
 - Inside Steam, turn on Steam Input for your controller type and most layout problems disappear.
 [end]
 # WHEN IT ACTS UP
@@ -88,7 +88,7 @@ A new computer has been sitting in a box for months. It's out of date, half of t
 - Disk encryption is chosen when Linux is installed. If you skipped it, the clean way to get it is to reinstall before you settle in.
 - Ubuntu and Mint: `sudo ufw enable` turns the firewall on. Fedora's is on already.
 - Nvidia graphics card? Install the maker's driver from Additional Drivers on Ubuntu and Mint, or from the third-party repositories on Fedora.
-- Take a Timeshift snapshot once everything works, so a bad update can be undone.
+- Take a [[https://github.com/linuxmint/timeshift|Timeshift]] snapshot once everything works, so a bad update can be undone.
 [end]
 # ONE LAST THING
 Use it for a week before the return window closes. Dead pixels, a rattly fan and a battery that drains overnight all show up in the first few days.
@@ -100,35 +100,35 @@ Most "top 50 free programs" lists are padding. This is the short list: tools tha
 - Free tools don't update themselves as reliably as paid ones. Update them every month or two, because old archive tools and media players are a favorite way in.
 - If an installer offers a browser, a toolbar or a "system scan," you have the wrong installer.
 # GOOD ON EVERY SYSTEM
-- VLC: plays any video or audio file you throw at it.
-- Firefox: the one mainstream browser that still runs full-strength ad blocking.
-- Bitwarden or KeePassXC: a password manager. Bitwarden syncs between devices, KeePassXC keeps everything in a file you control.
-- LibreOffice: opens and saves Word, Excel and PowerPoint files for free.
-- OBS Studio: records or streams your screen.
+- [[https://www.videolan.org/vlc/|VLC]]: plays any video or audio file you throw at it.
+- [[https://www.firefox.com|Firefox]]: the one mainstream browser that still runs full-strength ad blocking.
+- [[https://bitwarden.com|Bitwarden]] or [[https://keepassxc.org|KeePassXC]]: a password manager. Bitwarden syncs between devices, KeePassXC keeps everything in a file you control.
+- [[https://www.libreoffice.org|LibreOffice]]: opens and saves Word, Excel and PowerPoint files for free.
+- [[https://obsproject.com|OBS Studio]]: records or streams your screen.
 [win]
-- PowerToys, from Microsoft: window layouts, bulk file renaming, a color picker, pulling text out of a picture and a dozen more small helpers.
-- Everything: finds any file by name instantly. Windows search will feel broken afterwards.
-- 7-Zip: opens every archive format. Update it by hand now and then.
-- WizTree: shows what's filling a drive in a few seconds.
-- ShareX: screenshots and screen recording with arrows, blur and automatic saving.
-- CrystalDiskInfo: reads a drive's health report so you get a warning before it dies.
+- [[https://learn.microsoft.com/windows/powertoys/|PowerToys]], from Microsoft: window layouts, bulk file renaming, a color picker, pulling text out of a picture and a dozen more small helpers.
+- [[https://www.voidtools.com|Everything]]: finds any file by name instantly. Windows search will feel broken afterwards.
+- [[https://www.7-zip.org|7-Zip]]: opens every archive format. Update it by hand now and then. The real site ends in .org. A copycat on 7zip.com was caught handing out malware.
+- [[https://diskanalyzer.com|WizTree]]: shows what's filling a drive in a few seconds.
+- [[https://getsharex.com|ShareX]]: screenshots and screen recording with arrows, blur and automatic saving.
+- [[https://crystalmark.info/en/software/crystaldiskinfo/|CrystalDiskInfo]]: reads a drive's health report so you get a warning before it dies.
 - Windows has its own package manager. `winget install 7zip.7zip` installs a program, and `winget upgrade --all` updates everything it knows about.
 [mac]
-- Rectangle: snap windows to halves and corners with the keyboard.
-- The Unarchiver: opens the archive formats macOS won't.
-- IINA: a modern video player that handles everything.
-- AppCleaner: removes an app along with the files it scattered around.
-- Maccy: clipboard history, so the thing you copied ten minutes ago isn't gone.
-- Stats: puts processor, memory and temperature readings in the menu bar.
-- Homebrew is the package manager most Mac tinkerers use. `brew install --cask iina` installs an app and `brew upgrade` updates them all.
+- [[https://rectangleapp.com|Rectangle]]: snap windows to halves and corners with the keyboard.
+- [[https://theunarchiver.com|The Unarchiver]]: opens the archive formats macOS won't.
+- [[https://iina.io|IINA]]: a modern video player that handles everything.
+- [[https://freemacsoft.net/appcleaner/|AppCleaner]]: removes an app along with the files it scattered around.
+- [[https://maccy.app|Maccy]]: clipboard history, so the thing you copied ten minutes ago isn't gone.
+- [[https://github.com/exelban/stats|Stats]]: puts processor, memory and temperature readings in the menu bar.
+- [[https://brew.sh|Homebrew]] is the package manager most Mac tinkerers use. `brew install --cask iina` installs an app and `brew upgrade` updates them all.
 [linux]
-- Timeshift: system snapshots, so you can roll back a bad update.
-- Flatseal: see and change what each Flatpak app is allowed to touch.
-- btop: a clear picture of what's using the processor, memory, disk and network.
-- GParted: resize and repair partitions.
-- Déjà Dup, listed as Backups: simple scheduled backups of your home folder.
-- KDE Connect, or GSConnect on GNOME: links your phone and computer for files, clipboard and notifications.
-- Install from your distro's software app first, Flathub second. Random scripts from a forum post come last, if ever.
+- [[https://github.com/linuxmint/timeshift|Timeshift]]: system snapshots, so you can roll back a bad update.
+- [[https://flathub.org/apps/com.github.tchx84.Flatseal|Flatseal]]: see and change what each Flatpak app is allowed to touch.
+- [[https://github.com/aristocratos/btop|btop]]: a clear picture of what's using the processor, memory, disk and network.
+- [[https://gparted.org|GParted]]: resize and repair partitions.
+- [[https://apps.gnome.org/DejaDup/|Déjà Dup]], listed as Backups: simple scheduled backups of your home folder.
+- [[https://kdeconnect.kde.org|KDE Connect]], or [[https://extensions.gnome.org/extension/1319/gsconnect/|GSConnect]] on GNOME: links your phone and computer for files, clipboard and notifications.
+- Install from your distro's software app first, [[https://flathub.org|Flathub]] second. Random scripts from a forum post come last, if ever.
 [end]
 # WHAT YOU DON'T NEED
 - Registry cleaners, RAM boosters and driver updaters.
@@ -188,16 +188,16 @@ A full drive makes a computer slow, breaks updates and eventually stops it from 
 - Settings, then System, then Storage shows the breakdown. Cleanup recommendations lists what's safe to remove.
 - Turn on Storage Sense on the same page and Windows clears temporary files and old Recycle Bin items by itself.
 - Search for Disk Cleanup, then choose Clean up system files. Previous Windows installations can be 20 GB or more, and it's safe to remove once the upgrade has proved itself.
-- WizTree draws the whole drive as blocks sized by how big each file is. The big ones are obvious.
+- [[https://diskanalyzer.com|WizTree]] draws the whole drive as blocks sized by how big each file is. The big ones are obvious.
 - Leave `C:\Windows`, `WinSxS` and the `Installer` folder alone. Deleting from them by hand breaks updates.
 [mac]
 - System Settings, then General, then Storage. The list at the bottom is sorted by size and each row has an info button.
 - Old iPhone and iPad backups are listed there and are often the biggest single item.
 - "System Data" is caches, snapshots and leftovers. It shrinks by itself when space runs low, and a restart often trims it.
 - In Finder, `Cmd + Shift + .` shows hidden files if you need to hunt further.
-- Skip the paid cleaner apps. A free drive-map tool like GrandPerspective shows the same thing.
+- Skip the paid cleaner apps. A free drive-map tool like [[https://grandperspectiv.sourceforge.net|GrandPerspective]] shows the same thing.
 [linux]
-- `df -h` shows how full each drive is. Disk Usage Analyzer, or `ncdu` in a terminal, shows what's doing it.
+- `df -h` shows how full each drive is. Disk Usage Analyzer, or [[https://dev.yorhel.nl/ncdu|ncdu]] in a terminal, shows what's doing it.
 - Old packages: `sudo apt autoremove && sudo apt clean` on Ubuntu and Mint, `sudo dnf autoremove` on Fedora.
 - Logs: `sudo journalctl --vacuum-time=2weeks` trims the system journal.
 - Flatpak leftovers: `flatpak uninstall --unused`.
@@ -210,10 +210,10 @@ Then the drive really is too small for what you do. Move the photo and video arc
 @ browser-privacy | PRIVACY | MAKE YOUR BROWSER STOP FOLLOWING YOU | Browser settings that cut ads and tracking: which browser to use, which blocker still works, and the switches worth flipping.
 Most tracking happens in the browser, so that's where an hour of effort pays best. You don't need to become invisible. You need to stop volunteering.
 # PICK THE BROWSER FIRST
-- Firefox still runs the full uBlock Origin extension. It's the strongest blocking you can get without touching the network.
-- Brave blocks ads and trackers out of the box with no extension.
+- [[https://www.firefox.com|Firefox]] still runs the full [[https://addons.mozilla.org/firefox/addon/ublock-origin/|uBlock Origin]] extension. It's the strongest blocking you can get without touching the network.
+- [[https://brave.com|Brave]] blocks ads and trackers out of the box with no extension.
 - Safari has solid tracking protection built in and supports content blockers.
-- Chrome no longer runs the original uBlock Origin. Its replacement there is uBlock Origin Lite, which is simpler and blocks less.
+- Chrome no longer runs the original uBlock Origin. Its replacement there is [[https://github.com/uBlockOrigin/uBOL-home|uBlock Origin Lite]], which is simpler and blocks less.
 - Edge has tracking prevention. Set it to Strict.
 # FLIP THESE SWITCHES
 1. Install one content blocker. One. Two of them slow pages down and break sites.
@@ -263,11 +263,11 @@ Your operating system collects usage data, shows suggestions and hands apps acce
 [linux]
 - Most distros collect very little. Ubuntu asks once whether to send a system report. You can change the answer under Settings, in the privacy section.
 - The same section controls location services, file history and how long the trash and temporary files are kept.
-- Flatpak apps declare their permissions. Flatseal shows and changes them.
+- Flatpak apps declare their permissions. [[https://flathub.org/apps/com.github.tchx84.Flatseal|Flatseal]] shows and changes them.
 - The browser still phones home more than the system does. See [[browser-privacy|the browser guide]].
 [end]
 # THE ACCOUNTS MATTER MORE THAN THE COMPUTER
-What your Google, Microsoft and Apple accounts store is bigger than anything one computer reports. Each has a privacy dashboard where you can see and delete search history, location history and voice recordings, and set them to erase themselves after a few months. Do the accounts, then the phone, then the computer. That's the order of what knows the most about you.
+What your [[https://myactivity.google.com|Google]], [[https://account.microsoft.com/privacy|Microsoft]] and [[https://privacy.apple.com|Apple]] accounts store is bigger than anything one computer reports. Each has a privacy dashboard where you can see and delete search history, location history and voice recordings, and set them to erase themselves after a few months. Do the accounts, then the phone, then the computer. That's the order of what knows the most about you.
 
 @ vpn-truth | PRIVACY | WHAT A VPN DOES AND DOESN'T DO | A plain explanation of what a VPN protects, what it can't, who needs one and how to choose and set one up.
 VPN ads promise that hackers can't see you. That isn't what a VPN does. It's a useful tool with a narrow job.
@@ -287,7 +287,7 @@ VPN ads promise that hackers can't see you. That isn't what a VPN does. It's a u
 - Not most people sitting at home on their own network, doing their banking on sites that are already encrypted.
 # HOW TO PICK ONE
 - Pay for it. A free VPN with no clear business model is selling something, and it's probably you.
-- Look for independent audits of the no-logs claim. Mullvad and Proton VPN are two that publish them. Proton's free tier is one of the few free ones worth trusting.
+- Look for independent audits of the no-logs claim. [[https://mullvad.net|Mullvad]] and [[https://protonvpn.com|Proton VPN]] are two that publish them. Proton's free tier is one of the few free ones worth trusting.
 - Ignore "military-grade encryption." They all use the same standards.
 - A kill switch should be on, so traffic stops if the tunnel drops.
 [win]
@@ -298,7 +298,7 @@ VPN ads promise that hackers can't see you. That isn't what a VPN does. It's a u
 - Work VPN details go under System Settings, then VPN.
 [linux]
 - Most providers ship a Linux app or a command-line tool.
-- Without one, download a WireGuard file from the provider and import it: `nmcli connection import type wireguard file name.conf`. It then shows up in the network menu like Wi-Fi.
+- Without one, download a [[https://www.wireguard.com|WireGuard]] file from the provider and import it: `nmcli connection import type wireguard file name.conf`. It then shows up in the network menu like Wi-Fi.
 [end]
 # A DIFFERENT KIND OF VPN
 There's a second use for the same technology: a private tunnel back to your own home network, so you can reach your files, cameras or game server from anywhere. That has nothing to do with the companies in the ads, and it's set up on your own router or a small computer at home.
@@ -311,7 +311,7 @@ An inbox with 14,000 unread messages isn't a personal failing. It's what happens
 - Give stores a different address from the one your bank and family use. Two addresses is the single biggest improvement.
 # ADDRESSES THAT CLEAN UP AFTER THEMSELVES
 - Plus addressing: mail to `yourname+shoes@gmail.com` lands in `yourname@gmail.com`. Gmail, Outlook.com, iCloud and Proton all do it. Now you can filter on it, and you know who leaked it.
-- Aliases go one better: a made-up address that forwards to you and can be switched off. Apple's Hide My Email, Firefox Relay, DuckDuckGo Email Protection and SimpleLogin all do this.
+- Aliases go one better: a made-up address that forwards to you and can be switched off. Apple's Hide My Email, [[https://relay.firefox.com|Firefox Relay]], [[https://duckduckgo.com/email/|DuckDuckGo Email Protection]] and [[https://simplelogin.io|SimpleLogin]] all do this.
 # LET FILTERS DO THE SORTING
 - Receipts and shipping notices: straight to a Receipts folder, marked read.
 - Newsletters: to a Reading folder you open on purpose.
@@ -330,7 +330,7 @@ An inbox with 14,000 unread messages isn't a personal failing. It's what happens
 - Mail shows an Unsubscribe banner at the top of mailing-list messages. Right-click a sender to block them.
 - With iCloud+, Hide My Email makes aliases from the Mail compose window and from Safari's sign-up forms.
 [linux]
-- Thunderbird is the usual choice. Filters are under Tools, then Message Filters, and can be run on a whole folder afterwards.
+- [[https://www.thunderbird.net|Thunderbird]] is the usual choice. Filters are under Tools, then Message Filters, and can be run on a whole folder afterwards.
 - Evolution and Geary are the lighter alternatives. For most webmail, the browser is the best client.
 [end]
 # TEN MINUTES A WEEK
@@ -367,7 +367,7 @@ The part that matters is right before the first single slash. `paypal.com.secure
 # REPORT IT, THEN DELETE IT
 - Forward phishing emails to `reportphishing@apwg.org`.
 - Forward scam texts to 7726. It spells SPAM and works on the major US carriers.
-- Lost money or gave out details? Report at `reportfraud.ftc.gov`, and call your bank using the number on the back of the card.
+- Lost money or gave out details? Report at [[https://reportfraud.ftc.gov|reportfraud.ftc.gov]], and call your bank using the number on the back of the card.
 If you already clicked and typed a password, read [[hacked|I think I got hacked]] now, not later.
 
 @ passwords-2fa | SECURITY | PASSWORDS, PASSKEYS AND TWO-STEP LOGIN | How password managers, passkeys and two-step login fit together, which accounts to fix first and how each system stores them.
@@ -378,8 +378,8 @@ Almost every stolen account comes down to one of two things: a password reused f
 - Passkeys replace the password entirely with a key stored on your device. They can't be typed into a fake site, because they only answer to the real one.
 # PICK A MANAGER
 - Built in: Apple's Passwords app, Google Password Manager in Chrome and Android, or Microsoft's in Edge. Fine if you live in one company's world.
-- Works everywhere: Bitwarden has a generous free tier. 1Password is paid and polished.
-- Kept on your own drive: KeePassXC. Nothing in the cloud, and backups are on you.
+- Works everywhere: [[https://bitwarden.com|Bitwarden]] has a generous free tier. [[https://1password.com|1Password]] is paid and polished.
+- Kept on your own drive: [[https://keepassxc.org|KeePassXC]]. Nothing in the cloud, and backups are on you.
 - The master password should be four or five random words. Write it on paper and put the paper where you keep documents.
 # FIX ACCOUNTS IN THIS ORDER
 1. Your main email. Every other account resets through it.
@@ -404,7 +404,7 @@ Almost every stolen account comes down to one of two things: a password reused f
 - The desktop's own keyring stores Wi-Fi and app passwords and unlocks when you log in. It isn't a replacement for a manager.
 [end]
 # CHECK WHAT'S ALREADY LEAKED
-Type your email address into `haveibeenpwned.com`. It lists the breaches your address appeared in. Change those passwords first, and anywhere else you used the same one.
+Type your email address into [[https://haveibeenpwned.com|haveibeenpwned.com]]. It lists the breaches your address appeared in. Change those passwords first, and anywhere else you used the same one.
 
 @ updates-encryption | SECURITY | KEEP IT PATCHED AND LOCK THE DISK | How to keep Windows, macOS and Linux updated, what to do about Windows 10, and how to turn on disk encryption without locking yourself out.
 Two settings do more for a computer's safety than any security product: updates that install, and a disk that's unreadable without your login.
@@ -431,7 +431,7 @@ Two settings do more for a computer's safety than any security product: updates 
 - Ubuntu and Mint: `sudo apt update && sudo apt full-upgrade`. Fedora: `sudo dnf upgrade --refresh`. Flatpak apps: `flatpak update`.
 - Ubuntu installs security updates by itself out of the box. Other distros may wait for you.
 - Releases expire. `lsb_release -a` shows which one you're on. Look up its end date, because an expired release gets no fixes at all.
-- Firmware: `fwupdmgr get-updates`, then `fwupdmgr update`, on hardware that supports it.
+- Firmware, through [[https://fwupd.org|fwupd]]: `fwupdmgr get-updates`, then `fwupdmgr update`, on hardware that supports it.
 - Encryption is chosen at install time. Adding it later means backing up and reinstalling.
 [end]
 # THE ONE WARNING
@@ -463,9 +463,9 @@ Drives don't give notice. Neither do thieves, spilled drinks or ransomware. The 
 - iCloud Photos and iCloud Drive are sync, not backup. Use Time Machine as well.
 - To restore one thing, open the folder it was in and enter Time Machine from the menu bar.
 [linux]
-- Déjà Dup, labeled Backups, handles your home folder on a schedule to a drive or a cloud account, encrypted.
-- Timeshift snapshots the system itself, so a broken update can be rolled back. It isn't for personal files.
-- Comfortable in a terminal? `restic` and `borg` do versioned, encrypted, deduplicated backups, and `rsync` does simple copies.
+- [[https://apps.gnome.org/DejaDup/|Déjà Dup]], labeled Backups, handles your home folder on a schedule to a drive or a cloud account, encrypted.
+- [[https://github.com/linuxmint/timeshift|Timeshift]] snapshots the system itself, so a broken update can be rolled back. It isn't for personal files.
+- Comfortable in a terminal? [[https://restic.net|restic]] and [[https://www.borgbackup.org|borg]] do versioned, encrypted, deduplicated backups, and [[https://rsync.samba.org|rsync]] does simple copies.
 [end]
 # THE OFFSITE COPY
 A cloud backup service that uploads everything in the background is the least effort. A second external drive swapped monthly with one kept at work or with family costs nothing after the first purchase. Either one covers fire, theft and the burst pipe above the desk.
@@ -490,8 +490,8 @@ Usually nothing happened. Close the tab, update the browser and run the built-in
 5. Have the computer checked and cleaned before you trust it again.
 # YOU GAVE OUT A CARD NUMBER OR YOUR SOCIAL
 - Call the bank and have the card replaced.
-- Freeze your credit at Equifax, Experian and TransUnion. It's free, takes a few minutes each and stops new accounts being opened in your name.
-- Report it at `reportfraud.ftc.gov`. For identity theft, `identitytheft.gov` builds a recovery plan.
+- Freeze your credit at [[https://www.equifax.com|Equifax]], [[https://www.experian.com|Experian]] and [[https://www.transunion.com|TransUnion]]. It's free, takes a few minutes each and stops new accounts being opened in your name.
+- Report it at [[https://reportfraud.ftc.gov|reportfraud.ftc.gov]]. For identity theft, [[https://www.identitytheft.gov|identitytheft.gov]] builds a recovery plan.
 # CHECK WHAT'S SIGNED IN
 Google, Microsoft and Apple accounts each list the devices currently signed in. Open the list, and sign out anything you don't recognize.
 [win]
@@ -533,7 +533,7 @@ A screenshot of the error beats a description of the error every time. It also b
 - GNOME, on Ubuntu and Fedora: `PrtSc` opens a tool for an area, a window or the whole screen, with a switch for recording video.
 - `Shift + PrtSc` grabs the whole screen at once. `Alt + PrtSc` grabs the active window.
 - KDE: `PrtSc` opens Spectacle, which does all of the above plus annotation.
-- Flameshot is worth installing if you mark up screenshots often. OBS Studio is the tool for longer recordings.
+- [[https://flameshot.org|Flameshot]] is worth installing if you mark up screenshots often. [[https://obsproject.com|OBS Studio]] is the tool for longer recordings.
 - Pictures save to Pictures, then Screenshots.
 [end]
 # PHONES AND TABLETS
@@ -569,7 +569,7 @@ If the problem is something that moves, like flickering, a crash or a ten-step p
 [linux]
 - Settings, then About covers the basics.
 - `lscpu` for the processor, `free -h` for memory, `lsblk` for drives.
-- `inxi -Fxz` prints one tidy report of everything, with serial numbers hidden so it's safe to share. Install `inxi` first if it's missing.
+- `inxi -Fxz` prints one tidy report of everything, with serial numbers hidden so it's safe to share. Install [[https://smxi.org/docs/inxi.htm|inxi]] first if it's missing.
 - Serial number: `sudo dmidecode -s system-serial-number`.
 - Battery: `upower -i $(upower -e | grep BAT)` shows design capacity against current capacity.
 [end]

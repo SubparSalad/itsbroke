@@ -30,7 +30,13 @@
 .landed:focus{outline:none}
 @keyframes landed{0%,40%{outline:3px solid #FFE14D;outline-offset:8px}20%,60%,100%{outline:3px solid transparent;outline-offset:8px}}
 
-/* Moving between pages: the old screen cuts out, the new one scans in. */
+/* While a page slides or warps, nothing may widen the page or show a sideways scrollbar. */
+html.moving,html.moving body{overflow-x:hidden}
+/* Slow connection: after half a second with nothing on screen, say so. */
+html.moving::after{content:"LOADING...";position:fixed;left:0;right:0;top:45%;text-align:center;font:400 16px/1.6 "Press Start 2P","Courier New",monospace;color:#FFE14D;opacity:0;animation:wait 1s steps(1) .6s infinite}
+@keyframes wait{0%{opacity:1}60%,100%{opacity:.25}}
+
+/* Moving between pages with an ordinary page load (the fallback): the old screen cuts out, the new one scans in. */
 @view-transition{navigation:auto}
 ::view-transition-old(root){animation:vt-out .14s steps(3) both}
 ::view-transition-new(root){animation:vt-in .26s steps(6) both}
@@ -54,4 +60,13 @@
   .rv{opacity:1}
   ::view-transition-old(root),::view-transition-new(root){animation:none}
 }
-@media print{.rv{opacity:1}#stars{display:none}}
+/* On paper: dark text on white, and none of the arcade furniture. */
+@media print{
+  .rv{opacity:1}
+  #stars,.hud nav,.totop,.scroller,.cats,.jump,.go,body::before{display:none!important}
+  html,body,.wrap *{background:none!important;color:#111!important;text-shadow:none!important;box-shadow:none!important;filter:none!important;animation:none!important}
+  .wrap a{text-decoration:underline}
+}
+
+/* Phones: menu links big enough for a thumb. */
+@media (max-width:600px){.hud nav a,.foot nav a,.jump a{display:inline-block;padding:10px 0}.totop{padding:14px 12px}}

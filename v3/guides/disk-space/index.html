@@ -15,8 +15,8 @@
 <meta name="theme-color" content="#140B2E">
 <link rel="preload" href="../../assets/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=c4f33b69">
-<script src="../../assets/site.js?v=dde8c7fc" defer></script>
+<link rel="stylesheet" href="../../assets/site.css?v=96e0cc7e">
+<script src="../../assets/site.js?v=ce03030c" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -57,7 +57,7 @@
   <li>Settings, then System, then Storage shows the breakdown. Cleanup recommendations lists what’s safe to remove.</li>
   <li>Turn on Storage Sense on the same page and Windows clears temporary files and old Recycle Bin items by itself.</li>
   <li>Search for Disk Cleanup, then choose Clean up system files. Previous Windows installations can be 20 GB or more, and it’s safe to remove once the upgrade has proved itself.</li>
-  <li>WizTree draws the whole drive as blocks sized by how big each file is. The big ones are obvious.</li>
+  <li><a href="https://diskanalyzer.com" target="_blank" rel="noopener">WizTree</a> draws the whole drive as blocks sized by how big each file is. The big ones are obvious.</li>
   <li>Leave <code>C:\Windows</code>, <code>WinSxS</code> and the <code>Installer</code> folder alone. Deleting from them by hand breaks updates.</li>
 </ul>
 </div>
@@ -68,13 +68,13 @@
   <li>Old iPhone and iPad backups are listed there and are often the biggest single item.</li>
   <li>“System Data” is caches, snapshots and leftovers. It shrinks by itself when space runs low, and a restart often trims it.</li>
   <li>In Finder, <code>Cmd + Shift + .</code> shows hidden files if you need to hunt further.</li>
-  <li>Skip the paid cleaner apps. A free drive-map tool like GrandPerspective shows the same thing.</li>
+  <li>Skip the paid cleaner apps. A free drive-map tool like <a href="https://grandperspectiv.sourceforge.net" target="_blank" rel="noopener">GrandPerspective</a> shows the same thing.</li>
 </ul>
 </div>
 <div id="linux">
 <h3>LINUX</h3>
 <ul>
-  <li><code>df -h</code> shows how full each drive is. Disk Usage Analyzer, or <code>ncdu</code> in a terminal, shows what’s doing it.</li>
+  <li><code>df -h</code> shows how full each drive is. Disk Usage Analyzer, or <a href="https://dev.yorhel.nl/ncdu" target="_blank" rel="noopener">ncdu</a> in a terminal, shows what’s doing it.</li>
   <li>Old packages: <code>sudo apt autoremove &amp;&amp; sudo apt clean</code> on Ubuntu and Mint, <code>sudo dnf autoremove</code> on Fedora.</li>
   <li>Logs: <code>sudo journalctl --vacuum-time=2weeks</code> trims the system journal.</li>
   <li>Flatpak leftovers: <code>flatpak uninstall --unused</code>.</li>

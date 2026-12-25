@@ -15,8 +15,8 @@
 <meta name="theme-color" content="#140B2E">
 <link rel="preload" href="../../assets/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=c4f33b69">
-<script src="../../assets/site.js?v=dde8c7fc" defer></script>
+<link rel="stylesheet" href="../../assets/site.css?v=96e0cc7e">
+<script src="../../assets/site.js?v=ce03030c" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -68,7 +68,7 @@
 <ul>
   <li>Settings, then About covers the basics.</li>
   <li><code>lscpu</code> for the processor, <code>free -h</code> for memory, <code>lsblk</code> for drives.</li>
-  <li><code>inxi -Fxz</code> prints one tidy report of everything, with serial numbers hidden so it’s safe to share. Install <code>inxi</code> first if it’s missing.</li>
+  <li><code>inxi -Fxz</code> prints one tidy report of everything, with serial numbers hidden so it’s safe to share. Install <a href="https://smxi.org/docs/inxi.htm" target="_blank" rel="noopener">inxi</a> first if it’s missing.</li>
   <li>Serial number: <code>sudo dmidecode -s system-serial-number</code>.</li>
   <li>Battery: <code>upower -i $(upower -e | grep BAT)</code> shows design capacity against current capacity.</li>
 </ul>

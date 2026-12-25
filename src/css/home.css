@@ -96,7 +96,7 @@ button{font-family:inherit}
 .how .steps li{padding:4px 0 22px;border-bottom:2px solid #3B2A72;margin-bottom:22px}
 .how .steps li:last-child{padding-bottom:4px;border-bottom:0;margin-bottom:0}
 @media (min-width:900px){.how .steps{grid-template-columns:repeat(3,1fr)}.how .steps li{padding:4px 28px;border-bottom:0;margin-bottom:0;border-left:2px solid #3B2A72}.how .steps li:first-child{padding-left:0;border-left:0}.how .steps li:last-child{padding:4px 0 4px 28px}}
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px 36px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:28px 36px}
 .steps li{display:flex;flex-direction:column;gap:10px}
 .steps .n{font:400 40px/1 var(--pixel);color:var(--hot);align-self:flex-start;animation:chase 3.6s steps(1) infinite;animation-delay:calc(var(--i)*1.2s)}
 @keyframes chase{0%{color:var(--coin);transform:translateY(-6px)}33.3%,100%{color:var(--hot);transform:none}}
@@ -173,3 +173,5 @@ a.coin:hover{background:var(--coin);color:var(--screen)}
 
 .quests>li:nth-child(1){--i:0}.quests>li:nth-child(2){--i:1}.quests>li:nth-child(3){--i:2}.quests>li:nth-child(4){--i:3}.quests>li:nth-child(5){--i:4}.quests>li:nth-child(6){--i:5}.quests>li:nth-child(7){--i:6}.quests>li:nth-child(8){--i:7}
 .steps li:nth-child(1) .n{--i:0}.steps li:nth-child(2) .n{--i:1}.steps li:nth-child(3) .n{--i:2}
+
+@media (max-width:310px){.continue{padding:16px 10px}.continue h2{font-size:15px}}

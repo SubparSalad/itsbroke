@@ -88,3 +88,5 @@ body::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
 .e404 h1{animation:raster 2.8s steps(14) infinite,flick 4s steps(1) infinite}
 @keyframes flick{0%,91%,95%,100%{opacity:1}93%,97%{opacity:.3}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+li a,p a{overflow-wrap:anywhere}
