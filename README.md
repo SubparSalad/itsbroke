@@ -13,17 +13,17 @@ The site as it stood on 2026-12-24, before the animated version, is kept in two 
 
 To go back, copy `backup/index.html` over `index.html` (and delete its `robots` line), or reset `main` to `v1-backup`.
 
-## Still to fill in
+## Tip jar
 
-- `BUY ME A COFFEE [YOUR LINK]` in the Tip Jar: swap the `<span class="coin todo">` for `<a class="coin" href="...">BUY ME A COFFEE</a>`
+The Tip Jar links to `https://buymeacoffee.com/subpar`, as a button and as the coffee-cup QR code. The cup is drawn inline in `index.html`; if the link changes, the QR code inside it has to be generated again.
 
 ## Contact address
 
-The page shows `help@itsbroke.wtf`, as a link and as a QR code. The QR code is drawn inline in `index.html` and opens `mailto:help@itsbroke.wtf?subject=It%27s%20broke`. If the address changes, the QR code has to be generated again to match.
+The page shows `help@itsbroke.wtf`, as a link and as the QR code on the arcade cabinet's screen. The QR code is drawn inline in `index.html` and opens `mailto:help@itsbroke.wtf?subject=It%27s%20broke`. If the address changes, the QR code has to be generated again to match.
 
 ## Pro tips
 
-The 100 tips are the `<li>` items in the `#tips` list. Add or remove items and the counter follows.
+The 100 tips are the `<li>` items in the `#tips` list. Add or remove items and the counter follows. A tip moves on by itself 7 seconds after it finishes typing (`WAIT` in the script), and waits while the pointer is over the box.
 
 ## Music and motion
 

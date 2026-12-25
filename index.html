@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>It's Broke | Tech repair in southeast North Dakota</title>
-<meta name="description" content="Tech repair, custom PCs, home networks, game servers and made-to-order parts in southeast North Dakota (701). One player. No extra lives needed.">
+<meta name="description" content="Phone, console and PC repair, custom builds, home networks and game servers in southeast North Dakota (701). If it's broke, email help@itsbroke.wtf.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
@@ -69,7 +69,7 @@ button{font-family:inherit}
   .title h1{background:repeating-linear-gradient(to bottom,#FFE14D 0 16px,#FFC53D 16px 24px,#FF9A4D 24px 32px,#FF6FB5 32px 40px,#FF9A4D 40px 48px,#FFC53D 48px 56px);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(clamp(2px,.45vw,4px) clamp(2px,.45vw,4px) 0 var(--shadow));animation:raster 1.4s steps(7) infinite}
 }
 @keyframes raster{to{background-position:0 56px}}
-.title .pitch{max-width:44ch;font-size:clamp(26px,4vw,30px)}
+.title .pitch{max-width:48ch;font-size:clamp(26px,4vw,30px);text-wrap:balance}
 .start{font:400 16px/1.4 var(--pixel);background:var(--coin);color:var(--screen);text-decoration:none;padding:18px 26px;box-shadow:6px 6px 0 var(--shadow);transition:transform .08s steps(2),box-shadow .08s steps(2)}
 .start:hover{color:var(--screen);background:#FFEC85}
 .start:active{transform:translate(6px,6px);box-shadow:0 0 0 var(--shadow)}
@@ -78,7 +78,7 @@ button{font-family:inherit}
 <section class="title">
   <p class="stage">STAGE 1: YOUR PROBLEM</p>
   <h1>GAME OVER FOR BROKEN TECH</h1>
-  <p class="pitch">Repairs, custom PCs, home networks, game servers and made-to-order parts. One player. No extra lives needed.</p>
+  <p class="pitch">I fix the stuff you&rsquo;ve been yelling at: phones, consoles, PCs and Wi-Fi. I also build custom rigs, game servers and one-off parts.</p>
   <a class="start" href="#continue">START A JOB</a>
 </section>
 
@@ -123,6 +123,9 @@ button{font-family:inherit}
 .now::after{content:"";display:inline-block;width:.45em;height:.8em;margin-left:6px;vertical-align:-.06em;background:var(--oneup);animation:blink 1s steps(1) infinite}
 .tip button{font:400 13px/1.4 var(--pixel);background:none;color:var(--hot);border:3px solid var(--hot);padding:12px 16px;cursor:pointer}
 .tip button:hover{background:var(--hot);color:var(--ink)}
+.tiprow{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}
+.timer{width:132px;height:12px;border:2px solid #3B2A72;padding:2px}
+.timer i{display:block;height:100%;width:0;background:var(--hot)}
 </style>
 <section class="tip">
   <h2 id="tip-count">PRO TIP</h2>
@@ -232,7 +235,10 @@ button{font-family:inherit}
     <p class="now" id="tip-now" aria-hidden="true" hidden></p>
   </div>
   <p class="sr" id="tip-live" aria-live="polite">Rice is for dinner. It does not fix wet phones.</p>
-  <button type="button" id="tip-next" hidden>NEXT TIP</button>
+  <div class="tiprow">
+    <button type="button" id="tip-next" hidden>NEXT TIP</button>
+    <div class="timer" id="tip-timer" aria-hidden="true" hidden><i id="tip-bar"></i></div>
+  </div>
 </section>
 
 <style>
@@ -273,20 +279,36 @@ button{font-family:inherit}
 </aside>
 
 <style>
-.jar{display:flex;flex-direction:column;gap:10px}
+.jar{display:grid;grid-template-columns:1fr;justify-items:center;align-items:center;text-align:center;gap:32px}
+.jar .say{display:flex;flex-direction:column;align-items:center;gap:16px}
 .jar .label{color:var(--oneup);display:flex;align-items:center;gap:14px}
-.jar p{max-width:56ch}
+.jar p{max-width:40ch}
 .coinpix{width:22px;height:22px;flex:none;background:var(--coin);box-shadow:inset -4px -4px 0 #C99A1E,inset 4px 4px 0 #FFF3A6;clip-path:polygon(27% 0,73% 0,100% 27%,100% 73%,73% 100%,27% 100%,0 73%,0 27%);animation:spin 1s steps(5) infinite alternate}
 @keyframes spin{to{transform:scaleX(.12)}}
-.coin{align-self:flex-start;margin-top:6px;font:400 13px/1.4 var(--pixel);color:var(--coin);border:3px solid var(--coin);padding:12px 16px;text-decoration:none}
+.coin{font:400 13px/1.4 var(--pixel);color:var(--coin);border:3px solid var(--coin);padding:12px 16px;text-decoration:none}
 a.coin:hover{background:var(--coin);color:var(--screen)}
-.coin.todo{border-style:dashed}
+.cup{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;position:relative;z-index:3}
+.cup svg{display:block;width:280px;height:300px;max-width:100%}
+.cup figcaption{font:400 12px/1.7 var(--pixel);color:var(--coin)}
+.cup .steam rect{animation:steam 2.4s steps(6) infinite}
+.cup .steam rect:nth-child(3n+2){animation-delay:-.8s}
+.cup .steam rect:nth-child(3n){animation-delay:-1.6s}
+@keyframes steam{0%{transform:translateY(3px);opacity:0}30%{opacity:.9}100%{transform:translateY(-5px);opacity:0}}
+@media (min-width:820px){
+  .jar{grid-template-columns:1fr auto;justify-items:start;text-align:left;gap:48px}
+  .jar .say{align-items:flex-start}
+}
 </style>
 <section class="jar">
-  <h2 class="label"><span class="coinpix" aria-hidden="true"></span>TIP JAR</h2>
-  <p>The 100 tips up there are free. This jar is for the other kind.</p>
-  <p>It&rsquo;s a donation, never a bill. Paid jobs get a real quote first.</p>
-  <span class="coin todo">BUY ME A COFFEE [YOUR LINK]</span>
+  <div class="say">
+    <h2 class="label"><span class="coinpix" aria-hidden="true"></span>TIP JAR</h2>
+    <p>A 100% optional donation. It doesn&rsquo;t buy a repair. It buys the caffeine that does the repair.</p>
+    <a class="coin" href="https://buymeacoffee.com/subpar" target="_blank" rel="noopener">BUY ME A COFFEE</a>
+  </div>
+  <figure class="cup">
+    <svg role="img" aria-label="Coffee cup with a QR code that opens buymeacoffee.com/subpar" shape-rendering="crispEdges" viewBox="0 0 56 60"><g fill="#D6257F"><polygon points="8,17 45,17 45,52 43,54 10,54 8,52"/><rect x="45" y="25" width="9" height="4"/><rect x="50" y="25" width="4" height="20"/><rect x="45" y="41" width="9" height="4"/><rect x="3" y="55" width="47" height="3"/></g><g class="steam" fill="#C9BFEA"><rect x="14" y="9" width="2" height="2"/><rect x="16" y="6" width="2" height="2"/><rect x="14" y="3" width="2" height="2"/><rect x="24" y="9" width="2" height="2"/><rect x="26" y="6" width="2" height="2"/><rect x="24" y="3" width="2" height="2"/><rect x="34" y="9" width="2" height="2"/><rect x="36" y="6" width="2" height="2"/><rect x="34" y="3" width="2" height="2"/></g><g fill="#FFF6E0"><polygon points="6,15 43,15 43,50 41,52 8,52 6,50"/><rect x="43" y="23" width="9" height="4"/><rect x="48" y="23" width="4" height="20"/><rect x="43" y="39" width="9" height="4"/></g><rect x="5" y="13" width="39" height="2" fill="#FFFFFF"/><rect x="1" y="53" width="47" height="3" fill="#E9D9B4"/><path fill="#2B1608" d="M10 19h7v1h-7zM19 19h1v1h-1zM22 19h3v1h-3zM28 19h1v1h-1zM32 19h7v1h-7zM10 20h1v1h-1zM16 20h1v1h-1zM18 20h3v1h-3zM23 20h1v1h-1zM28 20h2v1h-2zM32 20h1v1h-1zM38 20h1v1h-1zM10 21h1v1h-1zM12 21h3v1h-3zM16 21h1v1h-1zM20 21h4v1h-4zM29 21h2v1h-2zM32 21h1v1h-1zM34 21h3v1h-3zM38 21h1v1h-1zM10 22h1v1h-1zM12 22h3v1h-3zM16 22h1v1h-1zM18 22h2v1h-2zM24 22h1v1h-1zM26 22h2v1h-2zM32 22h1v1h-1zM34 22h3v1h-3zM38 22h1v1h-1zM10 23h1v1h-1zM12 23h3v1h-3zM16 23h1v1h-1zM18 23h4v1h-4zM23 23h1v1h-1zM25 23h1v1h-1zM27 23h3v1h-3zM32 23h1v1h-1zM34 23h3v1h-3zM38 23h1v1h-1zM10 24h1v1h-1zM16 24h1v1h-1zM19 24h3v1h-3zM24 24h1v1h-1zM26 24h1v1h-1zM28 24h1v1h-1zM30 24h1v1h-1zM32 24h1v1h-1zM38 24h1v1h-1zM10 25h7v1h-7zM18 25h1v1h-1zM20 25h1v1h-1zM22 25h1v1h-1zM24 25h1v1h-1zM26 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM32 25h7v1h-7zM18 26h1v1h-1zM21 26h2v1h-2zM26 26h1v1h-1zM28 26h2v1h-2zM11 27h1v1h-1zM13 27h4v1h-4zM18 27h3v1h-3zM23 27h2v1h-2zM26 27h2v1h-2zM29 27h4v1h-4zM34 27h2v1h-2zM37 27h1v1h-1zM12 28h1v1h-1zM14 28h2v1h-2zM17 28h1v1h-1zM22 28h2v1h-2zM27 28h1v1h-1zM29 28h1v1h-1zM33 28h5v1h-5zM10 29h2v1h-2zM13 29h4v1h-4zM18 29h3v1h-3zM23 29h1v1h-1zM26 29h2v1h-2zM31 29h2v1h-2zM10 30h4v1h-4zM20 30h1v1h-1zM22 30h6v1h-6zM29 30h1v1h-1zM33 30h3v1h-3zM38 30h1v1h-1zM13 31h1v1h-1zM15 31h3v1h-3zM21 31h1v1h-1zM23 31h3v1h-3zM29 31h1v1h-1zM31 31h2v1h-2zM35 31h1v1h-1zM37 31h1v1h-1zM12 32h1v1h-1zM17 32h1v1h-1zM19 32h2v1h-2zM24 32h3v1h-3zM28 32h1v1h-1zM32 32h1v1h-1zM34 32h1v1h-1zM36 32h1v1h-1zM38 32h1v1h-1zM10 33h2v1h-2zM14 33h1v1h-1zM16 33h3v1h-3zM20 33h1v1h-1zM22 33h3v1h-3zM26 33h1v1h-1zM28 33h2v1h-2zM33 33h1v1h-1zM35 33h1v1h-1zM38 33h1v1h-1zM10 34h2v1h-2zM13 34h1v1h-1zM15 34h1v1h-1zM17 34h1v1h-1zM19 34h2v1h-2zM22 34h1v1h-1zM26 34h1v1h-1zM28 34h4v1h-4zM34 34h3v1h-3zM10 35h1v1h-1zM12 35h2v1h-2zM16 35h1v1h-1zM18 35h2v1h-2zM23 35h2v1h-2zM33 35h1v1h-1zM35 35h1v1h-1zM10 36h2v1h-2zM18 36h1v1h-1zM20 36h3v1h-3zM24 36h1v1h-1zM26 36h5v1h-5zM34 36h2v1h-2zM10 37h3v1h-3zM16 37h1v1h-1zM18 37h2v1h-2zM23 37h5v1h-5zM29 37h1v1h-1zM33 37h1v1h-1zM36 37h1v1h-1zM38 37h1v1h-1zM10 38h6v1h-6zM17 38h2v1h-2zM20 38h1v1h-1zM23 38h2v1h-2zM31 38h3v1h-3zM36 38h3v1h-3zM10 39h2v1h-2zM13 39h1v1h-1zM16 39h2v1h-2zM19 39h1v1h-1zM21 39h3v1h-3zM25 39h3v1h-3zM30 39h7v1h-7zM18 40h2v1h-2zM21 40h1v1h-1zM23 40h1v1h-1zM25 40h1v1h-1zM28 40h1v1h-1zM30 40h1v1h-1zM34 40h3v1h-3zM10 41h7v1h-7zM21 41h1v1h-1zM24 41h7v1h-7zM32 41h1v1h-1zM34 41h1v1h-1zM36 41h1v1h-1zM10 42h1v1h-1zM16 42h1v1h-1zM18 42h1v1h-1zM20 42h2v1h-2zM24 42h4v1h-4zM29 42h2v1h-2zM34 42h2v1h-2zM37 42h1v1h-1zM10 43h1v1h-1zM12 43h3v1h-3zM16 43h1v1h-1zM18 43h3v1h-3zM22 43h2v1h-2zM25 43h2v1h-2zM29 43h6v1h-6zM10 44h1v1h-1zM12 44h3v1h-3zM16 44h1v1h-1zM18 44h1v1h-1zM20 44h5v1h-5zM33 44h1v1h-1zM36 44h2v1h-2zM10 45h1v1h-1zM12 45h3v1h-3zM16 45h1v1h-1zM19 45h1v1h-1zM22 45h5v1h-5zM28 45h1v1h-1zM30 45h2v1h-2zM33 45h2v1h-2zM37 45h2v1h-2zM10 46h1v1h-1zM16 46h1v1h-1zM18 46h1v1h-1zM20 46h1v1h-1zM22 46h2v1h-2zM25 46h2v1h-2zM31 46h1v1h-1zM34 46h1v1h-1zM36 46h1v1h-1zM38 46h1v1h-1zM10 47h7v1h-7zM20 47h1v1h-1zM22 47h1v1h-1zM25 47h1v1h-1zM30 47h1v1h-1zM33 47h2v1h-2z"/></svg>
+    <figcaption>SCAN TO TIP</figcaption>
+  </figure>
 </section>
 
 <style>
@@ -300,9 +322,26 @@ a.coin:hover{background:var(--coin);color:var(--screen)}
 .continue .email a:hover{color:#fff}
 .continue .base{display:flex;flex-direction:column;align-items:inherit;gap:4px}
 .continue .world{font:400 12px/1.7 var(--pixel);color:var(--hot)}
-.scan{margin:0;display:flex;flex-direction:column;align-items:center;gap:16px;position:relative;z-index:3}
-.scan svg{display:block;width:204px;height:204px;background:#F5F0FF;box-shadow:6px 6px 0 var(--shadow)}
-.scan figcaption{font:400 12px/1.7 var(--pixel);color:var(--coin)}
+.cab{margin:0;width:257px;display:flex;flex-direction:column;align-items:stretch;position:relative;z-index:3;filter:drop-shadow(6px 6px 0 var(--shadow))}
+.cab figcaption{background:var(--coin);color:var(--ink);font:400 11px/1.4 var(--pixel);text-align:center;padding:12px 4px;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%,0 8px);animation:lamp 2.6s steps(1) infinite}
+@keyframes lamp{0%,44%,52%,100%{background:var(--coin)}46%,50%{background:#FFF6B8}}
+.cab .head{background:#2A1A5E;border-left:4px solid var(--cyan);border-right:4px solid var(--cyan);padding:12px}
+.cab .bezel{background:var(--ink);padding:10px}
+.cab .bezel svg{display:block;width:205px;height:205px;background:#F5F0FF}
+.cab .deck{margin:0 -10px;height:46px;background:var(--hot);clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 100%,0 100%);display:flex;align-items:center;justify-content:center;gap:16px;padding-right:6px}
+.cab .stick{width:6px;height:22px;background:var(--ink);position:relative;margin-right:22px;transform-origin:50% 100%;animation:waggle 1.8s steps(1) infinite}
+.cab .stick::before{content:"";position:absolute;left:-6px;top:-10px;width:18px;height:18px;background:var(--coin);clip-path:polygon(27% 0,73% 0,100% 27%,100% 73%,73% 100%,27% 100%,0 73%,0 27%)}
+@keyframes waggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-16deg)}50%{transform:rotate(0)}75%{transform:rotate(16deg)}}
+.cab .btn{width:16px;height:16px;background:var(--ink);clip-path:polygon(27% 0,73% 0,100% 27%,100% 73%,73% 100%,27% 100%,0 73%,0 27%);animation:press 1.8s steps(1) infinite}
+.cab .btn:nth-of-type(3){animation-delay:.6s}
+.cab .btn:nth-of-type(4){animation-delay:1.2s}
+@keyframes press{0%{background:var(--oneup)}33%,100%{background:var(--ink)}}
+.cab .front{background:#2A1A5E;border-left:4px solid var(--cyan);border-right:4px solid var(--cyan);height:76px;display:flex;align-items:center;justify-content:center}
+.cab .door{background:var(--ink);padding:10px 14px;display:flex;gap:12px}
+.cab .slot{width:14px;height:26px;background:var(--shadow);animation:slot 1.2s steps(1) infinite}
+.cab .slot+.slot{animation-delay:.6s}
+@keyframes slot{0%{background:var(--coin)}50%,100%{background:var(--shadow)}}
+.cab .kick{height:14px;background:var(--ink);border-left:4px solid var(--cyan);border-right:4px solid var(--cyan);border-bottom:4px solid var(--cyan)}
 @media (min-width:820px){
   .continue{grid-template-columns:1fr auto;justify-items:start;text-align:left;gap:48px}
   .continue .say{align-items:flex-start}
@@ -316,9 +355,12 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;fo
     <p class="email"><a href="mailto:help@itsbroke.wtf?subject=It%27s%20broke">help@itsbroke.wtf</a></p>
     <p class="base"><span class="world">WORLD 7-01</span>Home base: southeast North Dakota, the 701.</p>
   </div>
-  <figure class="scan">
-    <svg role="img" aria-label="QR code that starts an email to help@itsbroke.wtf" shape-rendering="crispEdges" viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#0b0620" d="M4 4.5h7m1 0h1m1 0h1m2 0h1m2 0h2m1 0h2m1 0h2m2 0h7m-33 1h1m5 0h1m1 0h3m2 0h1m4 0h1m1 0h5m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m1 0h1m2 0h3m2 0h1m5 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m5 0h1m1 0h1m2 0h2m1 0h3m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h3m2 0h1m2 0h1m2 0h1m3 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m6 0h2m2 0h4m5 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h5m4 0h2m1 0h1m-21 1h1m1 0h2m1 0h3m4 0h1m1 0h1m1 0h4m1 0h1m4 0h1m2 0h1m1 0h2m-33 1h1m1 0h1m4 0h1m1 0h1m6 0h1m2 0h1m2 0h2m2 0h1m3 0h1m-31 1h3m1 0h3m1 0h4m2 0h1m2 0h1m3 0h1m1 0h1m2 0h1m1 0h1m2 0h2m-28 1h1m1 0h1m4 0h5m1 0h3m5 0h1m2 0h1m-30 1h3m1 0h3m1 0h1m2 0h1m3 0h1m2 0h1m3 0h1m5 0h1m2 0h2m-30 1h1m1 0h1m3 0h3m1 0h1m2 0h3m5 0h1m2 0h1m1 0h2m-30 1h1m4 0h4m1 0h1m1 0h4m1 0h1m2 0h2m2 0h3m1 0h1m-25 1h1m1 0h2m1 0h1m1 0h2m2 0h1m1 0h7m4 0h3m-28 1h1m1 0h1m2 0h1m1 0h3m1 0h1m2 0h6m1 0h4m1 0h2m-32 1h1m2 0h1m4 0h4m2 0h2m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m-32 1h1m2 0h1m1 0h4m2 0h1m1 0h4m2 0h3m1 0h2m2 0h3m-30 1h2m1 0h1m2 0h1m2 0h5m1 0h1m2 0h2m1 0h2m1 0h4m3 0h1m-29 1h3m1 0h1m2 0h1m2 0h1m3 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m-31 1h1m1 0h4m2 0h4m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h3m1 0h2m1 0h1m-31 1h1m3 0h1m1 0h2m1 0h1m4 0h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h2m1 0h2m-32 1h4m4 0h3m4 0h1m2 0h1m2 0h1m5 0h1m3 0h1m-33 1h1m1 0h1m2 0h3m2 0h1m2 0h1m1 0h4m3 0h1m1 0h5m2 0h2m-25 1h5m2 0h5m2 0h1m1 0h1m3 0h1m1 0h2m-32 1h7m1 0h1m1 0h1m2 0h1m5 0h2m1 0h3m1 0h1m1 0h1m-29 1h1m5 0h1m1 0h4m7 0h3m1 0h2m3 0h5m-33 1h1m1 0h3m1 0h1m3 0h1m1 0h2m3 0h1m1 0h2m2 0h6m1 0h1m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m3 0h4m1 0h1m6 0h1m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h2m7 0h1m1 0h1m3 0h1m2 0h1m2 0h2m-31 1h1m5 0h1m3 0h2m2 0h6m4 0h1m1 0h1m2 0h1m2 0h1m-33 1h7m1 0h1m1 0h1m1 0h4m1 0h2m2 0h1m3 0h6"/></svg>
+  <figure class="cab">
     <figcaption>SCAN TO EMAIL ME</figcaption>
+    <div class="head"><div class="bezel"><svg role="img" aria-label="QR code that starts an email to help@itsbroke.wtf" shape-rendering="crispEdges" viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#0b0620" d="M4 4.5h7m1 0h1m1 0h1m2 0h1m2 0h2m1 0h2m1 0h2m2 0h7m-33 1h1m5 0h1m1 0h3m2 0h1m4 0h1m1 0h5m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m1 0h1m2 0h3m2 0h1m5 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m5 0h1m1 0h1m2 0h2m1 0h3m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h3m2 0h1m2 0h1m2 0h1m3 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m6 0h2m2 0h4m5 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h5m4 0h2m1 0h1m-21 1h1m1 0h2m1 0h3m4 0h1m1 0h1m1 0h4m1 0h1m4 0h1m2 0h1m1 0h2m-33 1h1m1 0h1m4 0h1m1 0h1m6 0h1m2 0h1m2 0h2m2 0h1m3 0h1m-31 1h3m1 0h3m1 0h4m2 0h1m2 0h1m3 0h1m1 0h1m2 0h1m1 0h1m2 0h2m-28 1h1m1 0h1m4 0h5m1 0h3m5 0h1m2 0h1m-30 1h3m1 0h3m1 0h1m2 0h1m3 0h1m2 0h1m3 0h1m5 0h1m2 0h2m-30 1h1m1 0h1m3 0h3m1 0h1m2 0h3m5 0h1m2 0h1m1 0h2m-30 1h1m4 0h4m1 0h1m1 0h4m1 0h1m2 0h2m2 0h3m1 0h1m-25 1h1m1 0h2m1 0h1m1 0h2m2 0h1m1 0h7m4 0h3m-28 1h1m1 0h1m2 0h1m1 0h3m1 0h1m2 0h6m1 0h4m1 0h2m-32 1h1m2 0h1m4 0h4m2 0h2m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m-32 1h1m2 0h1m1 0h4m2 0h1m1 0h4m2 0h3m1 0h2m2 0h3m-30 1h2m1 0h1m2 0h1m2 0h5m1 0h1m2 0h2m1 0h2m1 0h4m3 0h1m-29 1h3m1 0h1m2 0h1m2 0h1m3 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m-31 1h1m1 0h4m2 0h4m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h3m1 0h2m1 0h1m-31 1h1m3 0h1m1 0h2m1 0h1m4 0h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h2m1 0h2m-32 1h4m4 0h3m4 0h1m2 0h1m2 0h1m5 0h1m3 0h1m-33 1h1m1 0h1m2 0h3m2 0h1m2 0h1m1 0h4m3 0h1m1 0h5m2 0h2m-25 1h5m2 0h5m2 0h1m1 0h1m3 0h1m1 0h2m-32 1h7m1 0h1m1 0h1m2 0h1m5 0h2m1 0h3m1 0h1m1 0h1m-29 1h1m5 0h1m1 0h4m7 0h3m1 0h2m3 0h5m-33 1h1m1 0h3m1 0h1m3 0h1m1 0h2m3 0h1m1 0h2m2 0h6m1 0h1m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m3 0h4m1 0h1m6 0h1m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h2m7 0h1m1 0h1m3 0h1m2 0h1m2 0h2m-31 1h1m5 0h1m3 0h2m2 0h6m4 0h1m1 0h1m2 0h1m2 0h1m-33 1h7m1 0h1m1 0h1m1 0h4m1 0h2m2 0h1m3 0h6"/></svg></div></div>
+    <div class="deck" aria-hidden="true"><span class="stick"></span><span class="btn"></span><span class="btn"></span><span class="btn"></span></div>
+    <div class="front" aria-hidden="true"><div class="door"><span class="slot"></span><span class="slot"></span></div></div>
+    <div class="kick" aria-hidden="true"></div>
   </figure>
 </section>
 
@@ -437,27 +479,41 @@ if(AC){
   });
 }
 
-/* ---------- Pro tips: typed out one at a time ---------- */
+/* ---------- Pro tips: typed out, moving on by themselves; NEXT TIP still works ---------- */
 var items=[].slice.call(document.querySelectorAll('#tips li')),tips=items.map(function(li){return li.textContent}),
-    now=$('tip-now'),count=$('tip-count'),live=$('tip-live'),nextBtn=$('tip-next'),ti=0,typing=null;
-function showTip(instant){
-  clearInterval(typing);typing=null;
+    tipEl=document.querySelector('.tip'),now=$('tip-now'),count=$('tip-count'),live=$('tip-live'),nextBtn=$('tip-next'),bar=$('tip-bar'),
+    ti=0,typing=null,WAIT=7000,remain=WAIT,hover=false,tipSeen=true;
+function showTip(instant,manual){
+  clearInterval(typing);typing=null;remain=WAIT;bar.style.width='0';
   var text=tips[ti],n=0;
-  count.textContent='PRO TIP '+(ti+1)+' OF '+tips.length;live.textContent=text;
+  count.textContent='PRO TIP '+(ti+1)+' OF '+tips.length;
+  if(manual)live.textContent=text;
   if(instant||calm){now.textContent=text;return}
   now.textContent='';
   typing=setInterval(function(){
     n++;now.textContent=text.slice(0,n);
-    if(n%3===0)blip(84);
+    if(manual&&n%3===0)blip(84);
     if(n>=text.length){clearInterval(typing);typing=null}
   },22);
 }
+function keyFocus(){try{return nextBtn.matches(':focus-visible')}catch(e){return false}}
 items.forEach(function(li){li.classList.remove('on')});
-now.hidden=false;nextBtn.hidden=false;showTip(true);
+now.hidden=false;nextBtn.hidden=false;showTip(true,false);
 nextBtn.addEventListener('click',function(){
   if(typing){clearInterval(typing);typing=null;now.textContent=tips[ti];return}
-  ti=(ti+1)%tips.length;blip(72);showTip(false);
+  ti=(ti+1)%tips.length;blip(72);showTip(false,true);
 });
+if(!calm){
+  $('tip-timer').hidden=false;
+  tipEl.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')hover=true});
+  tipEl.addEventListener('pointerleave',function(){hover=false});
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){tipSeen=e[0].isIntersecting},{threshold:.5}).observe(tipEl);
+  setInterval(function(){
+    if(typing||hover||!tipSeen||document.hidden||keyFocus())return;
+    remain-=100;bar.style.width=Math.round((1-remain/WAIT)*12)/12*100+'%';
+    if(remain<=0){ti=(ti+1)%tips.length;showTip(false,false)}
+  },100);
+}
 
 /* ---------- Continue countdown ---------- */
 var cnt=$('count'),cv=9;
