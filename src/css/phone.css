@@ -1,0 +1,66 @@
+.nb{white-space:nowrap}
+/* Phones. Loaded last, so it has the final say on both kinds of page. */
+@media (max-width:640px){
+  body{font-size:23px;line-height:1.35}
+  .wrap{padding:0 16px 36px;gap:32px}
+  /* top bar: the name on its own line, then six equal keys */
+  .hud{flex-direction:column;align-items:stretch;gap:14px;padding-top:20px}
+  .hud .mark{font-size:20px;text-align:center}
+  .hud nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .hud nav a,#snd{display:flex;align-items:center;justify-content:center;min-height:44px;padding:4px;font:400 10px/1.4 var(--pixel);text-align:center;background:var(--panel);border:2px solid currentColor}
+  .hud nav a::after{display:none}
+  .hud nav a[aria-current]{background:#3B2A72}
+  #eq{display:none}
+  /* hero */
+  .title{padding:14px 0 0;gap:20px}
+  .title h1{font-size:clamp(24px,8.2vw,40px);line-height:1.3;max-width:11ch}
+  .title .pitch{font-size:24px;line-height:1.3}
+  .stage{font-size:12px}
+  .start{font-size:15px;padding:18px 24px}
+  /* panels */
+  .label{font-size:20px}
+  .box{padding:20px 16px;gap:18px;border-width:3px}
+  .how .steps li{display:grid;grid-template-columns:48px 1fr;gap:4px 8px;padding:0 0 16px;margin-bottom:16px}
+  .how .steps .n{font-size:32px;grid-row:1/3;padding-top:4px}
+  .how .steps h3{align-self:center}
+  .quests{gap:0}
+  .quests>li{margin:0 -16px;padding:14px 16px;gap:4px;border-top:2px solid #3B2A72}
+  .quests>li:first-child{border-top:0}
+  .quests h3{flex-basis:100%;font-size:14px}
+  .quests .q{width:100%;min-height:28px}
+  .quests>li>p{flex-basis:100%}
+  .more{margin:10px -6px 4px;padding:16px 14px;font-size:16px;line-height:1.6;border-width:2px}
+  .more .path{font-size:9px}
+  .tip{padding:18px 16px;border-width:3px}
+  .tips,.now{font-size:27px;line-height:1.2}
+  .jar{gap:24px}
+  .continue{padding:28px 16px;gap:28px;border-width:3px}
+  .continue h2{font-size:26px}
+  .continue .email{font-size:clamp(30px,9.4vw,44px);overflow-wrap:normal;white-space:nowrap}
+  /* inner pages */
+  h1{font-size:clamp(22px,6.6vw,34px)}
+  .wrap>section:not(:first-of-type):not(:has(>.cards)):not(.shop){padding:18px 16px;border-width:3px}
+  .wrap>section>h2{font-size:15px}
+  .cats a:last-child:nth-child(odd){grid-column:1/-1}
+  .jump{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .jump>:first-child{margin-top:4px}
+  .jump a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:4px;font-size:11px;border:2px solid currentColor;background:var(--panel)}
+  .cards li{padding:16px 14px}
+  .cards p,.items p{font-size:22px}
+  .os>div{border-left-width:3px;padding-left:12px}
+  ul,ol{padding-left:1.1em}
+  .quests,.steps,.more ul,.tips,.cards,.tiplist,.items{padding-left:0}
+  .foot{font-size:20px}
+  .footrow{flex-direction:column-reverse;align-items:stretch;gap:14px}
+  .footrow nav{justify-content:center}
+  .totop{justify-content:center;min-height:44px}
+  .foot p{text-align:center}
+}
+/* Touch screens have no hover: without this, a tapped button stays stuck in its raised pose. */
+@media (hover:none){
+  .start:hover:not(:active),.go:hover:not(:active){transform:none;box-shadow:6px 6px 0 #D6257F}
+  .coin:hover:not(:active),.tip button:hover:not(:active),.totop:hover:not(:active),.scanbtn:hover:not(:active),.cards li:hover,.cats a:hover{transform:none;box-shadow:none}
+  .tip button:hover,.scanbtn:hover{background:none;color:#FF6FB5}
+}
+@media (max-width:300px){.continue h2{font-size:20px}.title h1{font-size:21px}.continue{padding:24px 10px}}
+@media (max-width:300px){.cab{zoom:.86}}

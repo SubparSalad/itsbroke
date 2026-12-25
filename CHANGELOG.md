@@ -8,6 +8,7 @@ Every release is kept as a branch, so any version can be browsed or downloaded a
 
 | Version | Branch |
 | --- | --- |
+| 3.1.0 draft | `backup/v3.1.0-draft` |
 | 3.0.0 | `backup/v3.0.0` |
 | 3.0 draft (snapshot) | `backup/v3.0.0-draft` |
 | 2.5.1 | `backup/v2.5.1` |
@@ -21,6 +22,20 @@ Every release is kept as a branch, so any version can be browsed or downloaded a
 | 1.0.0 | `backup/v1.0.0` |
 
 The older `v1-backup` and `v2-backup` branches are the same as `backup/v1.1.0` and `backup/v2.5.0`.
+
+## [3.1.0] - Draft, not live
+
+### Added
+- `src/css/phone.css`: a layout made for phones, used by every page.
+- Reading progress bar, title power-on, and quest windows that print open and roll shut.
+
+### Changed
+- One menu, page width, panel style and button behavior across all pages. The menu stays in place while page content slides.
+
+### Fixed
+- Stars no longer reshuffle when a phone's address bar hides or shows.
+- Tapped buttons no longer stay raised on touch screens.
+- Home page no longer runs wide on 280 px screens.
 
 ## [3.0.0] - 2026-12-25
 

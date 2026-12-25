@@ -6,12 +6,8 @@ p{margin:0}
 a{color:var(--cyan)}
 a:hover{color:#fff}
 :focus-visible{outline:3px solid var(--coin);outline-offset:4px}
-.wrap{max-width:860px;margin:0 auto;padding:0 24px 56px;display:flex;flex-direction:column;gap:36px}
-.hud{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding-top:26px;font:400 13px/1.6 var(--pixel)}
-.hud .mark{color:var(--coin);text-decoration:none;font-size:16px}
-.hud nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
-.hud nav a{text-decoration:none}
-h1{font-size:clamp(20px,4.6vw,40px);line-height:1.4;color:var(--coin);text-shadow:4px 4px 0 var(--shadow)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px 48px;display:flex;flex-direction:column;gap:36px}
+h1{font-size:clamp(20px,4.6vw,46px);line-height:1.4;color:var(--coin);text-shadow:4px 4px 0 var(--shadow)}
 .lede{max-width:56ch}
 section{display:flex;flex-direction:column;gap:12px}
 h2{font-size:15px;line-height:1.8;color:var(--oneup)}
@@ -63,13 +59,25 @@ section[id]{scroll-margin-top:16px}
 .rules h2{color:var(--hot)}
 @media (max-width:520px){.items li{grid-template-columns:1fr}.items .price{text-align:left}}
 
+/* ---------- panels: inner pages are built from the same bordered boxes as the home page ---------- */
+.wrap>section:first-of-type{padding:clamp(12px,3vw,32px) 0 4px;gap:16px;animation:crt .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes crt{0%{transform:scale(.3,.006);filter:brightness(5)}35%{transform:scale(1,.006);filter:brightness(5)}100%{transform:none;filter:none}}
+.wrap>section:not(:first-of-type):not(:has(>.cards)):not(.shop){border:4px solid #4A3790;background:var(--panel);padding:clamp(18px,4vw,32px);transition:border-color .12s steps(3)}
+.wrap>section:not(:first-of-type):not(:has(>.cards)):not(.shop):hover{border-color:var(--cyan)}
+.wrap>section>h2{font-size:clamp(14px,2vw,18px);line-height:1.6;color:var(--coin)}
+.wrap>section:has(>.cards)>h2{color:var(--oneup)}
+.wrap p,.wrap li{max-width:76ch}
+.wrap .tiplist li,.wrap .cards li,.wrap .items li{max-width:none}
+.wrap>section.more-help.more-help{border-color:var(--coin);gap:16px}
+.more-help h2::after{content:" 9";color:var(--hot);animation:blink 1s steps(1) infinite}
+@media (min-width:860px){.cards{display:grid;grid-template-columns:1fr 1fr}}
+.cards a::before{content:"> ";color:var(--hot)}
+.cards li:hover a::before{animation:blink .5s steps(1) infinite}
+
 /* ---------- motion: small, stepped, and mostly in answer to the pointer ---------- */
 html{scroll-behavior:smooth}
 body{position:relative}
 body::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) 3px,rgba(0,0,0,.18) 3px,rgba(0,0,0,.18) 4px)}
-.hud .mark::after{content:"_";color:var(--hot);animation:blink 1s steps(1) infinite}
-.hud nav a{transition:color .1s steps(2)}
-.hud nav a:hover{color:var(--coin)}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){
   h1{background:repeating-linear-gradient(to bottom,#FFE14D 0 16px,#FFC53D 16px 24px,#FF9A4D 24px 32px,#FF6FB5 32px 40px,#FF9A4D 40px 48px,#FFC53D 48px 56px);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(clamp(2px,.45vw,4px) clamp(2px,.45vw,4px) 0 var(--shadow));animation:raster 2.8s steps(14) infinite}
 }
@@ -104,3 +112,5 @@ body::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 li a,p a{overflow-wrap:anywhere}
+
+@media (max-width:640px){.jump>span{grid-column:1/-1}}

@@ -41,8 +41,8 @@ VER = {}
 def asset(name, text):
     write("assets/" + name, text)
     VER[name] = hashlib.sha256(text.encode()).hexdigest()[:8]
-asset("home.css", min_css(read("css", "base.css") + read("css", "home.css")))
-asset("site.css", min_css(read("css", "base.css") + read("css", "site.css")))
+asset("home.css", min_css(read("css", "base.css") + read("css", "home.css") + read("css", "phone.css")))
+asset("site.css", min_css(read("css", "base.css") + read("css", "site.css") + read("css", "phone.css")))
 asset("site.js", min_js(read("js", "base.js")))     # every page
 asset("home.js", min_js(read("js", "home.js")))     # the home page only, loaded after site.js
 
@@ -91,7 +91,7 @@ def page(root, title, desc, body, noindex=False):
 <div class="wrap">
 <header class="hud" id="top">
   <a class="mark" href="{root}">ITSBROKE.WTF</a>
-  <nav aria-label="Site"><a href="{root}#quests">QUESTS</a><a href="{root}tips/">TIPS</a><a href="{root}guides/">GUIDES</a><a href="{root}#continue">CONTACT</a>{SND}</nav>
+  <nav aria-label="Site"><a href="{root}#how">HOW TO PLAY</a><a href="{root}#quests">QUESTS</a><a href="{root}tips/">TIPS</a><a href="{root}guides/">GUIDES</a><a href="{root}#continue">CONTINUE</a>{SND}</nav>
 </header>
 {body}
 {footer(root)}
@@ -131,7 +131,7 @@ for k, (start, name) in enumerate(starts):
     end = starts[k + 1][0] if k + 1 < len(starts) else len(tips)
     items = "\n".join(f"    <li>{typo(t)}</li>" for t in tips[start:end])
     body.append(f'<section>\n  <h2>{html.escape(name)}</h2>\n  <ul class="tiplist">\n{items}\n  </ul>\n</section>')
-body.append('<section><a class="go" href="../#continue">STILL BROKE? START A JOB</a></section>')
+body.append('<section class="more-help"><h2>CONTINUE?</h2><p>Still broke? Tell me what it&rsquo;s doing.</p><a class="go" href="../#continue">START A JOB</a></section>')
 write("tips/index.html", page("../", "1,000 pro tips for phones, PCs, Wi-Fi and consoles",
       "A thousand short, blunt tech tips: wet phones, slow PCs, Wi-Fi dead zones, scams, consoles, backups, 3D printing and more.", "\n".join(body)))
 
@@ -217,7 +217,7 @@ for gd in GUIDES:
     out = [f'<section><p class="meta"><a href="../#{catslug}">{html.escape(gd["cat"])}</a><span>{CHECKED}</span></p><h1>{html.escape(gd["title"])}</h1>']
     intro = blocks_html(gd["parts"][0][1])
     out.append(intro)
-    if gd["os"]: out.append('<p class="jump">Jump to your system: <a href="#windows">WINDOWS</a> <a href="#mac">MAC</a> <a href="#linux">LINUX</a></p>')
+    if gd["os"]: out.append('<p class="jump"><span>Jump to your system:</span> <a href="#windows">WINDOWS</a> <a href="#mac">MAC</a> <a href="#linux">LINUX</a></p>')
     out.append("</section>")
     words = len(re.sub(r"<[^>]+>", " ", intro).split())
     for head, lines in gd["parts"][1:]:
@@ -230,7 +230,7 @@ for gd in GUIDES:
         else:
             b = blocks_html(lines); words += len(re.sub(r"<[^>]+>", " ", b).split())
             out.append(f"<section>\n<h2>{html.escape(head)}</h2>\n{b}\n</section>")
-    out.append('<section><a class="go" href="../../#continue">RATHER HAND IT OFF? START A JOB</a></section>')
+    out.append('<section class="more-help"><h2>CONTINUE?</h2><p>Rather hand it off? That&rsquo;s what I&rsquo;m here for.</p><a class="go" href="../../#continue">START A JOB</a></section>')
     gd["words"] = words
     write(f'guides/{gd["slug"]}/index.html', page("../../", sentence(gd["title"]), gd["desc"], "\n".join(out)))
 G = [(gd["slug"],) for gd in GUIDES]

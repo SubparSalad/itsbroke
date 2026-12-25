@@ -116,8 +116,9 @@ var warp=0,sc=d.createElement('canvas'),sx=sc.getContext('2d'),SW=0,SH=0,stars=[
 sc.id='stars';sc.setAttribute('aria-hidden','true');d.body.insertBefore(sc,d.body.firstChild);
 function size(){
   var w=Math.ceil(innerWidth/3),h=Math.ceil(innerHeight/3);
-  if(w===SW&&h===SH)return;
-  SW=sc.width=w;SH=sc.height=h;stars=[];
+  if(w===SW&&h<=SH)return;      /* a phone's address bar sliding away changes the height: leave the stars alone */
+  h=Math.max(h,Math.ceil((window.screen&&w===Math.ceil(screen.width/3)?screen.height:0)/3));
+  SW=sc.width=w;SH=sc.height=h;sc.style.width=w*3+'px';sc.style.height=h*3+'px';stars=[];
   for(var i=0;i<Math.round(w*h/1300);i++)stars.push({x:Math.random()*w,y:Math.random()*h,z:1+(i%3)});
 }
 function draw(){
@@ -138,6 +139,10 @@ size();if(calm)draw();else requestAnimationFrame(loop);
 var wrap,rest,show,hues={};
 function setupPage(){
   wrap=d.querySelector('.wrap');paint();
+  [].forEach.call(d.querySelectorAll('.hud nav a'),function(a){
+    var p=norm(a.pathname);
+    if(!a.hash&&norm(location.pathname).indexOf(p)===0)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  });
   /* Menu lights: every menu item breathes in its own randomly picked colour, kept for the visit. */
   if(!calm)[].forEach.call(d.querySelectorAll('.hud nav a,.cats a'),function(a){
     var k=a.textContent,h=hues[k]||(hues[k]=[Math.floor(Math.random()*360),(3.2+Math.random()*2.6).toFixed(2),(-Math.random()*6).toFixed(2)]);
@@ -221,10 +226,15 @@ function warpTo(dest,hash){
 var soft=!!(window.fetch&&window.DOMParser&&window.URL&&window.Promise&&history.pushState),here=norm(location.pathname),moving=false,
     idx=(history.state&&history.state.i)||0;      /* this page's place in the visit, so Back and Forward slide the right way */
 /* The head's links (icon, fonts, stylesheet) are written relative to the first page. Pin them to full addresses so they still point at the right files once the address changes. */
-[].forEach.call(d.querySelectorAll('head link[href]'),function(l){l.href=l.href});
+[].forEach.call(d.querySelectorAll('head link[href],.hud a[href]'),function(l){l.href=l.classList.contains('mark')?l.href.split('#')[0]:l.href});
 try{history.replaceState(history.state,'',location.href)}catch(e){soft=false}
 function norm(p){return p.replace(/index\.html$/,'')}
 function abs(doc,sel,attr,base){var n=doc.querySelector(sel);return n?new URL(n.getAttribute(attr),base).href:''}
+function slideAll(w,frames,opt,done){
+  var parts=[].filter.call(w.children,function(e){return !e.classList.contains('hud')&&e.getClientRects().length}),last;
+  parts.forEach(function(e){last=e.animate(frames,opt)});
+  if(last)last.onfinish=done;else done();
+}
 function go(href,push,y,back){
   if(moving||busy)return;moving=true;
   var u=new URL(href,location.href),dir=back?1:-1,old=wrap,slide=!calm&&old&&old.animate,fresh=null,
@@ -232,7 +242,7 @@ function go(href,push,y,back){
   /* The old screen scrolls off (left going forward, right going back) while the next page is fetched. */
   d.documentElement.classList.add('moving');
   var out=slide?new Promise(function(done){
-    old.animate([{transform:'none'},{transform:'translateX('+dir*110+'vw)'}],{duration:220,easing:'steps(8)',fill:'forwards'}).onfinish=done;
+    slideAll(old,[{transform:'none'},{transform:'translateX('+dir*110+'vw)'}],{duration:240,easing:'steps(9)',fill:'forwards'},done);
   }):Promise.resolve();
   var page=fetch(u.href).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(text){
     var doc=new DOMParser().parseFromString(text,'text/html'),nw=doc.querySelector('.wrap'),
@@ -259,6 +269,9 @@ function go(href,push,y,back){
       });
     });
     var next=d.importNode(got.nw,true);
+    /* the top bar is the same everywhere, so the one already on screen stays */
+    var bar=old.querySelector('.hud'),spare=next.querySelector('.hud');
+    if(bar&&spare)next.replaceChild(bar,spare);
     old.parentNode.replaceChild(next,old);
     [].forEach.call(d.querySelectorAll('script[data-page]'),function(s){s.parentNode.removeChild(s)});
     var t=u.hash&&d.getElementById(decodeURIComponent(u.hash.slice(1)));
@@ -267,7 +280,7 @@ function go(href,push,y,back){
     if(got.homejs){var s=d.createElement('script');s.src=got.homejs;s.setAttribute('data-page','');d.head.appendChild(s)}
     function done(){d.documentElement.classList.remove('moving');moving=false;catchUp()}
     /* ...and the new screen scrolls in from the other side. */
-    if(slide&&next.animate)next.animate([{transform:'translateX('+(-dir*110)+'vw)'},{transform:'none'}],{duration:280,easing:'steps(10)'}).onfinish=done;
+    if(slide)slideAll(next,[{transform:'translateX('+(-dir*110)+'vw)'},{transform:'none'}],{duration:300,easing:'steps(11)'},done);
     else done();
   }).catch(function(){location.href=u.href});
 }
@@ -276,7 +289,7 @@ function catchUp(){if(soft&&!moving&&!busy&&norm(location.pathname)!==here)go(lo
 /* The browser can bring back a page frozen halfway through leaving. Put its content back on screen. */
 addEventListener('pageshow',function(e){
   if(!e.persisted)return;
-  if(wrap&&wrap.getAnimations)wrap.getAnimations().forEach(function(x){x.cancel()});
+  if(wrap&&wrap.getAnimations)wrap.getAnimations({subtree:true}).filter(function(x){return !x.animationName}).forEach(function(x){x.cancel()});
   d.documentElement.classList.remove('moving');moving=busy=false;
 });
 d.addEventListener('click',function(e){

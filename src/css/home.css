@@ -9,7 +9,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--screen);color:var(--text);font:400 26px/1.25 var(--term);position:relative;font-variant-ligatures:none}
-body::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) 3px,rgba(0,0,0,.22) 3px,rgba(0,0,0,.22) 4px)}
+body::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) 3px,rgba(0,0,0,.18) 3px,rgba(0,0,0,.18) 4px)}
 h1,h2,h3{font-family:var(--pixel);font-weight:400;margin:0}
 p{margin:0}
 a{color:inherit}
@@ -21,11 +21,6 @@ button{font-family:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
-.hud{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding-top:26px;font:400 13px/1.6 var(--pixel)}
-.hud .mark{color:var(--coin);text-decoration:none;font-size:16px}
-.hud nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px}
-.hud nav a{color:var(--cyan);text-decoration:none}
-.hud nav a:hover{color:#fff}
 
 .title{display:flex;flex-direction:column;align-items:center;text-align:center;gap:28px;padding:clamp(16px,5vw,56px) 0 8px;animation:crt .6s cubic-bezier(.2,.8,.2,1) both}
 @keyframes crt{0%{transform:scale(.3,.006);filter:brightness(5)}35%{transform:scale(1,.006);filter:brightness(5)}100%{transform:none;filter:none}}
@@ -59,6 +54,12 @@ button{font-family:inherit}
 .more{flex:1 1 100%;margin:10px 0 8px;border:3px solid var(--oneup);background:var(--ink);padding:18px 22px 22px;cursor:auto;position:relative;z-index:3;font:400 17px/1.6 ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;color:#EDE8FF}
 .js .more{display:none}
 .js .more.open{display:block;animation:boot .4s steps(8) both}
+/* the window prints its blocks one after another, and rolls back up when closed */
+.js .more.open .blk{animation:print .3s steps(4) backwards}
+.js .more.open .blk:nth-child(1){animation-delay:.18s}.js .more.open .blk:nth-child(2){animation-delay:.26s}.js .more.open .blk:nth-child(3){animation-delay:.34s}.js .more.open .blk:nth-child(n+4){animation-delay:.42s}
+@keyframes print{from{opacity:0;transform:translateY(10px)}}
+.js .more.shut{display:block;pointer-events:none;animation:shut .2s steps(5) both}
+@keyframes shut{to{clip-path:inset(0 0 100% 0)}}
 @keyframes boot{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 .more .path{font:400 11px/1.8 var(--pixel);color:var(--oneup);overflow-wrap:anywhere}
 .more .path::after{content:"_";animation:blink 1s steps(1) infinite}

@@ -66,6 +66,8 @@ if(!calm){
     if(e.target.closest('.more')||e.target.closest('a'))return;
     var open=b.getAttribute('aria-expanded')!=='true';
     b.setAttribute('aria-expanded',open);m.classList.toggle('open',open);blip(open?79:67);
+    m.classList.remove('shut');
+    if(!open&&!calm){m.classList.add('shut');setTimeout(function(){m.classList.remove('shut')},200)}
   });
 });
 
@@ -93,7 +95,7 @@ watch(function(e){seen=e[0].isIntersecting},{},rc);
 function frame(t){
   var boost=level();
   if(dead)return;
-  if(seen)drawScroller(t,boost);
+  if(seen||calm)drawScroller(t,boost);
   if(!calm)requestAnimationFrame(frame);
 }
 function resize(){sizeScroller();if(calm)frame(0)}

@@ -1,8 +1,35 @@
 /* Shared by every page: fonts, the starfield, section reveals and page-to-page transitions. */
 @font-face{font-family:"Press Start 2P";src:url(fonts/press-start-2p.woff2) format("woff2");font-display:swap}
 @font-face{font-family:VT323;src:url(fonts/vt323.woff2) format("woff2");font-display:swap}
-#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1;image-rendering:pixelated;pointer-events:none}
+#stars{position:fixed;left:0;top:0;z-index:-1;image-rendering:pixelated;pointer-events:none}
 @keyframes blink{50%{opacity:0}}
+
+::selection{background:#FF6FB5;color:#140B2E}
+html{scrollbar-color:#D6257F #140B2E}
+
+/* The top bar: identical on every page, and it stays put while pages slide underneath. */
+.hud{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:26px;font:400 13px/1.6 var(--pixel);position:relative;z-index:1}
+.hud .mark{color:var(--coin);text-decoration:none;font-size:16px}
+.hud .mark:hover{color:#fff}
+.hud nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+.hud nav a{color:var(--cyan);text-decoration:none;position:relative}
+/* a cursor drops in under the item you point at, and stays under the page you're on */
+.hud nav a::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:4px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .16s steps(6)}
+.hud nav a:hover::after,.hud nav a:focus-visible::after,.hud nav a[aria-current]::after{transform:none}
+@media (max-width:600px){.hud nav a::after{bottom:3px}}
+
+/* Health bar: fills along the top as you read. Browsers without scroll timelines simply don't show it. */
+@supports (animation-timeline:scroll()){
+  html::before{content:"";position:fixed;left:0;top:0;width:100%;height:5px;z-index:5;pointer-events:none;background:repeating-linear-gradient(to right,#7CFF6B 0 14px,#140B2E 14px 17px);clip-path:inset(0 100% 0 0);animation:hp linear both;animation-timeline:scroll(root)}
+  @keyframes hp{to{clip-path:inset(0 0 0 0)}}
+}
+
+/* Every button is the same kind of button: it lifts toward you, then presses flat. */
+.start,.go,.coin,.tip button,.totop,.scanbtn{transition:transform .1s steps(2),box-shadow .1s steps(2),background-color .1s steps(2),color .1s steps(2)}
+.coin:hover,.tip button:hover,.totop:hover,.scanbtn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 #D6257F}
+.start:hover,.go:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 #D6257F}
+.start:active,.go:active{transform:translate(6px,6px);box-shadow:0 0 0 #D6257F}
+.coin:active,.tip button:active,.totop:active,.scanbtn:active{transform:translate(2px,2px);box-shadow:0 0 0 #D6257F}
 
 /* The music switch, in every page's top bar. */
 #snd{display:inline-flex;align-items:center;gap:10px;font:400 12px/1.4 var(--pixel);background:var(--ink);color:var(--hot);border:3px solid var(--hot);padding:9px 12px;cursor:pointer}
@@ -63,7 +90,7 @@ html.moving::after{content:"LOADING...";position:fixed;left:0;right:0;top:45%;te
 /* On paper: dark text on white, and none of the arcade furniture. */
 @media print{
   .rv{opacity:1}
-  #stars,.hud nav,.totop,.scroller,.cats,.jump,.go,body::before{display:none!important}
+  html::before,#stars,.hud nav,.totop,.scroller,.cats,.jump,.go,body::before{display:none!important}
   html,body,.wrap *{background:none!important;color:#111!important;text-shadow:none!important;box-shadow:none!important;filter:none!important;animation:none!important}
   .wrap a{text-decoration:underline}
 }

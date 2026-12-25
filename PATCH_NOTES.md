@@ -2,6 +2,14 @@
 
 What changed, in plain language. The technical list is in [CHANGELOG.md](CHANGELOG.md).
 
+## PATCH 3.1 (draft, not live)
+
+- Phones get their own layout: big menu keys, larger text, nothing squished.
+- Every page now shares the same menu, panels and buttons.
+- The menu stays put while pages slide past underneath it.
+- Quest windows print open line by line and roll shut.
+- A health bar at the top fills as you read.
+
 ## PATCH 3.0 "CONTINUE?" (live)
 
 **New**
