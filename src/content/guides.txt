@@ -1,0 +1,681 @@
+@ steam-setup | SET IT UP | SET UP STEAM THE RIGHT WAY | Install Steam safely, lock the account, put games on the right drive, and what changes on Windows, Mac and Linux.
+Steam takes five minutes to install and about ten more to set up properly. Most people skip the ten, and that's how accounts with a decade of games in them get stolen.
+# GET IT FROM THE RIGHT PLACE
+- Type `store.steampowered.com` into the address bar yourself and use the Install Steam button. Fake Steam pages buy search ads.
+- Steam is free. Anything that charges for the download is a scam.
+# LOCK THE ACCOUNT BEFORE YOU BUY ANYTHING
+1. Install the Steam Mobile app on your phone and sign in.
+2. Open the Steam Guard tab and choose Add authenticator.
+3. Write the recovery code on paper and keep it somewhere that isn't your phone. It's the way back in if the phone dies.
+4. Use a password you don't use anywhere else.
+Nobody from Valve will ever ask for your Steam Guard code. Anyone who asks for it, in chat or on a "vote for my team" page, is stealing the account.
+# SETTINGS WORTH FIVE MINUTES
+- Storage: add a second drive as a library folder so games don't fill the system drive. Games you play often belong on the fast drive.
+- Downloads: set a speed limit or a schedule so a 90 GB update doesn't flatten the house's internet at 7 p.m.
+- Privacy: in your profile's privacy settings, decide who can see your game list, play time and friends.
+- Family: Steam Families lets a household share games and set limits for kids' accounts.
+[win]
+- Run the installer and let it update itself. Install to the default location, then add other drives under Storage.
+- Keep your graphics driver current, from the card maker or Windows Update. It fixes more game crashes than anything else.
+- If a game won't start, right-click it, choose Properties, then Installed Files, then verify the files. It's the first thing to try.
+[mac]
+- Steam runs fine on a Mac, but many games don't. Look for the Apple logo on a store page before you buy.
+- Older 32-bit Mac games no longer run on current macOS, even when your library says you own them.
+- Give Steam the permissions it asks for after install, or the overlay and controllers won't work.
+[linux]
+- Ubuntu and Mint: install the `.deb` from the Steam site or the Steam package in the software app. Fedora: turn on third-party repositories, then install it from Software. Elsewhere, Flathub's Steam package runs on nearly everything.
+- Windows games run through a layer called Proton, and Steam now turns it on by itself for games with no Linux version.
+- Check a game on ProtonDB before you buy. Games with kernel-level anti-cheat are the usual ones that refuse to run.
+- If one game misbehaves, open its Properties, then Compatibility, and force a different Proton version.
+[end]
+# IF THE ACCOUNT GETS STOLEN ANYWAY
+Go to `help.steampowered.com` and use the account recovery steps there. Proof of an old purchase, like a card receipt or a game key, is what gets an account back. "Recovery agents" who message you offering help are the second scam.
+
+@ controller-on-pc | SET IT UP | USE A CONSOLE CONTROLLER ON YOUR COMPUTER | Connect an Xbox, PlayStation or Switch Pro controller to a Windows PC, Mac or Linux machine, and fix the usual problems.
+The controller you already own almost certainly works on your computer. Cable first, Bluetooth second, and let Steam do the translating.
+# THE SHORT VERSION
+- A USB cable is the most reliable connection and adds no lag. Use one that carries data. Some cables only charge.
+- Bluetooth works for all three big brands. Pair it like any other device.
+- Steam can make any of them behave like the controller a game expects. That's Steam Input, under Settings, then Controller.
+# PUT IT IN PAIRING MODE
+- Xbox: hold the small pair button on the top edge until the logo flashes fast.
+- PlayStation DualSense: hold Create and the PS button until the light bar flashes. On a DualShock 4 it's Share and PS.
+- Switch Pro: hold the small sync button on the top edge until the lights chase.
+[win]
+- Xbox controllers work the moment they're plugged in. Windows was built around them.
+- PlayStation and Switch controllers connect fine, but many games outside Steam only understand the Xbox layout. Launch the game through Steam, even a non-Steam game added to your library, and Steam Input translates.
+- To check every button and stick, press the Windows key, type `joy.cpl` and open the tester.
+- For lower lag than Bluetooth without a cable, Microsoft's Xbox Wireless Adapter is the answer for Xbox pads.
+[mac]
+- Pair under System Settings, then Bluetooth. Recent macOS supports Xbox, DualShock 4, DualSense and Switch Pro controllers without extra software.
+- System Settings has a Game Controllers section where you can remap buttons once a controller is connected.
+- Not every Mac game supports controllers. Steam Input fills the gaps for games in your Steam library.
+[linux]
+- Wired Xbox pads, DualSense, DualShock 4 and Switch Pro controllers are supported by the kernel on current distros. Plug in and go.
+- Xbox pads over Bluetooth can be fussy. The `xpadneo` driver fixes most of it. Microsoft's wireless adapter needs the `xone` driver.
+- Inside Steam, turn on Steam Input for your controller type and most layout problems disappear.
+[end]
+# WHEN IT ACTS UP
+- Character walks by itself: that's stick drift. A bigger dead zone in the game or in Steam hides mild drift. It doesn't fix it, because the part inside the stick is wearing out.
+- Connects, then drops: move the Bluetooth adapter to a front USB port, away from USB 3 drives and hubs. They throw off radio noise.
+- Wrong button pictures on screen: the game thinks it's an Xbox pad. Some games let you pick the icons. It's cosmetic.
+- Nothing happens when plugged in: swap the cable before anything else.
+
+@ new-computer | SET IT UP | THE FIRST HOUR WITH A NEW COMPUTER | What to do with a new Windows PC, Mac or Linux machine before you start using it: updates, clutter, encryption and a backup.
+A new computer has been sitting in a box for months. It's out of date, half of them are loaded with trial software, and nothing on it is backed up yet. An hour now saves a bad weekend later.
+# DO THESE ON ANY COMPUTER
+1. Update until it says there's nothing left. That usually takes two or three rounds and a couple of restarts.
+2. Set a real login password or PIN, and make sure the disk is encrypted. On a laptop this is what protects you if it's stolen.
+3. Start a backup before you put anything you care about on it.
+4. Install a password manager and your browser of choice, then sign in to things the slow, correct way.
+5. Write down the model and serial number and keep the receipt. You'll want them for warranty claims.
+# SKIP THESE
+- "Driver updater," "PC optimizer" and "registry cleaner" programs. At best they do nothing. At worst they're the problem.
+- A second antivirus on top of the one built in. Two of them fight each other.
+- Transferring everything from the old computer blindly. Bring your files. Reinstall programs fresh.
+[win]
+- Settings, then Windows Update, then Check for updates. Repeat until it's clean.
+- Settings, then Apps, then Installed apps. Remove the trial antivirus, the games you didn't ask for and anything with "trial" in its name. Microsoft Defender is already built in and it's enough for most people.
+- Settings, then Privacy & security, then Device encryption or BitLocker. Turn it on and check that the recovery key is saved to your Microsoft account or printed.
+- Open the Microsoft Store and update the apps there too.
+[mac]
+- System Settings, then General, then Software Update.
+- System Settings, then Privacy & Security, then FileVault. Turn it on and store the recovery key somewhere safe.
+- Turn on Find My under your Apple Account settings, so a lost Mac can be locked or erased.
+- Plug in an external drive and say yes when Time Machine offers to use it.
+[linux]
+- Ubuntu and Mint: `sudo apt update && sudo apt full-upgrade`. Fedora: `sudo dnf upgrade --refresh`. Or use the Software Updater app.
+- Disk encryption is chosen when Linux is installed. If you skipped it, the clean way to get it is to reinstall before you settle in.
+- Ubuntu and Mint: `sudo ufw enable` turns the firewall on. Fedora's is on already.
+- Nvidia graphics card? Install the maker's driver from Additional Drivers on Ubuntu and Mint, or from the third-party repositories on Fedora.
+- Take a Timeshift snapshot once everything works, so a bad update can be undone.
+[end]
+# ONE LAST THING
+Use it for a week before the return window closes. Dead pixels, a rattly fan and a battery that drains overnight all show up in the first few days.
+
+@ free-tools | USEFUL PC TOOLS | FREE TOOLS WORTH INSTALLING | A short list of free, trustworthy programs for Windows, Mac and Linux, where to get them safely and what to avoid.
+Most "top 50 free programs" lists are padding. This is the short list: tools that solve a real problem, cost nothing and don't come with a toolbar attached.
+# HOW TO INSTALL ANYTHING SAFELY
+- Get it from the maker's own site, the system's app store or a package manager. Never from a download portal with four green buttons.
+- Free tools don't update themselves as reliably as paid ones. Update them every month or two, because old archive tools and media players are a favorite way in.
+- If an installer offers a browser, a toolbar or a "system scan," you have the wrong installer.
+# GOOD ON EVERY SYSTEM
+- VLC: plays any video or audio file you throw at it.
+- Firefox: the one mainstream browser that still runs full-strength ad blocking.
+- Bitwarden or KeePassXC: a password manager. Bitwarden syncs between devices, KeePassXC keeps everything in a file you control.
+- LibreOffice: opens and saves Word, Excel and PowerPoint files for free.
+- OBS Studio: records or streams your screen.
+[win]
+- PowerToys, from Microsoft: window layouts, bulk file renaming, a color picker, pulling text out of a picture and a dozen more small helpers.
+- Everything: finds any file by name instantly. Windows search will feel broken afterwards.
+- 7-Zip: opens every archive format. Update it by hand now and then.
+- WizTree: shows what's filling a drive in a few seconds.
+- ShareX: screenshots and screen recording with arrows, blur and automatic saving.
+- CrystalDiskInfo: reads a drive's health report so you get a warning before it dies.
+- Windows has its own package manager. `winget install 7zip.7zip` installs a program, and `winget upgrade --all` updates everything it knows about.
+[mac]
+- Rectangle: snap windows to halves and corners with the keyboard.
+- The Unarchiver: opens the archive formats macOS won't.
+- IINA: a modern video player that handles everything.
+- AppCleaner: removes an app along with the files it scattered around.
+- Maccy: clipboard history, so the thing you copied ten minutes ago isn't gone.
+- Stats: puts processor, memory and temperature readings in the menu bar.
+- Homebrew is the package manager most Mac tinkerers use. `brew install --cask iina` installs an app and `brew upgrade` updates them all.
+[linux]
+- Timeshift: system snapshots, so you can roll back a bad update.
+- Flatseal: see and change what each Flatpak app is allowed to touch.
+- btop: a clear picture of what's using the processor, memory, disk and network.
+- GParted: resize and repair partitions.
+- Déjà Dup, listed as Backups: simple scheduled backups of your home folder.
+- KDE Connect, or GSConnect on GNOME: links your phone and computer for files, clipboard and notifications.
+- Install from your distro's software app first, Flathub second. Random scripts from a forum post come last, if ever.
+[end]
+# WHAT YOU DON'T NEED
+- Registry cleaners, RAM boosters and driver updaters.
+- Paid "Mac cleaner" apps. macOS manages itself.
+- A third-party antivirus on a home computer that's kept up to date. The built-in protection on Windows and Mac is good, and careful clicking does the rest.
+
+@ built-in-tools | USEFUL PC TOOLS | TOOLS YOUR COMPUTER ALREADY HAS | The built-in tools on Windows, Mac and Linux that answer most "what is it doing?" questions, with the shortcuts to open them.
+Before you install anything, look at what shipped with the computer. Every system has a task manager, a disk checker, a hardware test and a log of what went wrong. Most people never open them.
+# WHAT TO REACH FOR
+- Slow right now: the task manager. Sort by processor, then by memory, and see what's at the top.
+- Slow to start: the startup list. Turn off whatever you don't need the moment you log in.
+- Crashing: the system's log. It usually names the program or driver.
+- Acting strange after a drop or a spill: the hardware test.
+[win]
+- Task Manager: `Ctrl + Shift + Esc`. The Startup apps tab is where slow boots get fixed.
+- Clipboard history: `Win + V`. Turn it on once and it remembers the last things you copied.
+- Snipping Tool: `Win + Shift + S` for a screenshot of any area.
+- Reliability Monitor: press the Windows key and type "reliability history." It's a day-by-day chart of crashes and failed updates. This is the best-kept secret on the system.
+- Storage: Settings, then System, then Storage shows what's using the drive and can clean up safely.
+- Memory test: type "Windows Memory Diagnostic" into the Start menu. It restarts and tests the RAM.
+- File repair: open Terminal as administrator and run `sfc /scannow` to check Windows' own files.
+- Quick Assist lets someone you trust see or control your screen. Scammers love it too. Only use it when you made the call.
+[mac]
+- Activity Monitor: press `Cmd + Space` and type its name. The Memory tab's pressure graph tells you whether the Mac needs more RAM.
+- Spotlight, `Cmd + Space`, also does math, unit conversions and currency.
+- Quick Look: select a file and tap the space bar to see inside without opening it.
+- Preview signs PDFs, merges them and resizes photos. You don't need a PDF app for basics.
+- Disk Utility's First Aid checks and repairs the drive's file system.
+- Apple Diagnostics tests the hardware. On Apple silicon, hold the power button until startup options appear, then press `Cmd + D`. On an Intel Mac, hold `D` while it starts.
+- Login items: System Settings, then General, then Login Items & Extensions.
+[linux]
+- System Monitor is the task manager. In a terminal, `top` is always there.
+- Disks shows a drive's health report and can test its speed.
+- Disk Usage Analyzer draws a map of what's filling the drive.
+- `journalctl -p err -b` lists every error since the computer started. It reads better than it sounds.
+- `sudo dmesg | tail -50` shows what the kernel said most recently, which is where failing hardware complains.
+- Startup programs: search for Startup Applications on GNOME, or Autostart in KDE's settings.
+[end]
+# WHEN THE TOOLS POINT AT HARDWARE
+A failed memory test, a drive reporting bad sectors or a hardware test with an error code isn't a software problem and won't be fixed by reinstalling anything. Back up first. Then it's a parts question.
+
+@ disk-space | USEFUL PC TOOLS | FIND WHAT'S EATING YOUR DISK SPACE | How to see what's filling a drive on Windows, Mac or Linux, what's safe to delete and what to leave alone.
+A full drive makes a computer slow, breaks updates and eventually stops it from starting. The fix is rarely a bigger drive. It's usually three or four huge things you forgot about.
+# THE USUAL SUSPECTS
+- The Downloads folder. Installers, duplicates and videos from 2021.
+- Games. A single big one can run past 100 GB.
+- Phone backups stored on the computer.
+- Video: screen recordings, dash cam dumps, phone videos imported twice.
+- Leftovers from system upgrades.
+- Chat apps and browsers quietly caching years of pictures.
+# RULES BEFORE YOU DELETE
+- Look first. A map of the drive beats guessing.
+- Delete things you recognize. If you don't know what a folder is, leave it and look it up.
+- Empty the trash afterwards, or nothing was freed.
+- Keep about a tenth of the drive free. Solid-state drives slow down and wear faster when packed full.
+[win]
+- Settings, then System, then Storage shows the breakdown. Cleanup recommendations lists what's safe to remove.
+- Turn on Storage Sense on the same page and Windows clears temporary files and old Recycle Bin items by itself.
+- Search for Disk Cleanup, then choose Clean up system files. Previous Windows installations can be 20 GB or more, and it's safe to remove once the upgrade has proved itself.
+- WizTree draws the whole drive as blocks sized by how big each file is. The big ones are obvious.
+- Leave `C:\Windows`, `WinSxS` and the `Installer` folder alone. Deleting from them by hand breaks updates.
+[mac]
+- System Settings, then General, then Storage. The list at the bottom is sorted by size and each row has an info button.
+- Old iPhone and iPad backups are listed there and are often the biggest single item.
+- "System Data" is caches, snapshots and leftovers. It shrinks by itself when space runs low, and a restart often trims it.
+- In Finder, `Cmd + Shift + .` shows hidden files if you need to hunt further.
+- Skip the paid cleaner apps. A free drive-map tool like GrandPerspective shows the same thing.
+[linux]
+- `df -h` shows how full each drive is. Disk Usage Analyzer, or `ncdu` in a terminal, shows what's doing it.
+- Old packages: `sudo apt autoremove && sudo apt clean` on Ubuntu and Mint, `sudo dnf autoremove` on Fedora.
+- Logs: `sudo journalctl --vacuum-time=2weeks` trims the system journal.
+- Flatpak leftovers: `flatpak uninstall --unused`.
+- Timeshift snapshots are full of space by design. Keep a few, not thirty.
+- Containers and virtual machines grow quietly. If you use them, that's where to look next.
+[end]
+# IF IT'S STILL FULL
+Then the drive really is too small for what you do. Move the photo and video archive to an external drive, with a second copy somewhere else, or replace the internal drive with a bigger one.
+
+@ browser-privacy | PRIVACY | MAKE YOUR BROWSER STOP FOLLOWING YOU | Browser settings that cut ads and tracking: which browser to use, which blocker still works, and the switches worth flipping.
+Most tracking happens in the browser, so that's where an hour of effort pays best. You don't need to become invisible. You need to stop volunteering.
+# PICK THE BROWSER FIRST
+- Firefox still runs the full uBlock Origin extension. It's the strongest blocking you can get without touching the network.
+- Brave blocks ads and trackers out of the box with no extension.
+- Safari has solid tracking protection built in and supports content blockers.
+- Chrome no longer runs the original uBlock Origin. Its replacement there is uBlock Origin Lite, which is simpler and blocks less.
+- Edge has tracking prevention. Set it to Strict.
+# FLIP THESE SWITCHES
+1. Install one content blocker. One. Two of them slow pages down and break sites.
+2. Block third-party cookies.
+3. Stop sites from asking to send notifications. Those "your PC is infected" pop-ups in the corner are almost always a site you once clicked Allow on.
+4. Turn on HTTPS-only mode.
+5. Open the extensions list and remove anything you don't remember installing.
+6. Look through site permissions for camera, microphone and location, and clear the list.
+# WHAT PRIVATE MODE DOESN'T DO
+Private or incognito windows only stop the browser from saving history on that computer. Your internet provider, your employer and the sites themselves still see everything.
+[win]
+- Edge is the default and it's persistent. Change the default under Settings, then Apps, then Default apps.
+- In Edge: Settings, then Privacy, search, and services. Set tracking prevention to Strict and turn off personalization for ads.
+- Turn off "Show me search suggestions" style options if you don't want every keystroke sent to a search engine.
+[mac]
+- Safari: Settings, then Privacy. Keep Prevent cross-site tracking on and hide your IP address from trackers.
+- Safari's Privacy Report, in the toolbar menu, shows which trackers it stopped on each site.
+- Blockers for Safari come from the App Store, not from a website.
+[linux]
+- Firefox ships with most distros. Set Enhanced Tracking Protection to Strict under Privacy & Security.
+- Add uBlock Origin from Firefox's own add-ons site and leave the defaults alone.
+- A Snap or Flatpak browser is walled off from parts of the system. If a password manager's desktop app can't talk to it, that's why.
+[end]
+# WHERE THIS STOPS
+Everything here protects one browser on one device. Smart TVs, phone apps and game consoles ignore it completely. Blocking ads and trackers for the whole house happens at the network level, and that's a different job.
+
+@ os-privacy | PRIVACY | TURN DOWN THE TRACKING ON YOUR COMPUTER | The privacy settings worth changing in Windows, macOS and Linux, and the account dashboards that matter more.
+Your operating system collects usage data, shows suggestions and hands apps access to your camera, microphone and location. None of it is a scandal. All of it has a switch.
+# TEN MINUTES ON ANY SYSTEM
+- Location: turn it off for the computer unless you use maps or weather on it.
+- Camera and microphone: read the list of apps that have access. Remove the ones that have no reason to.
+- Diagnostics: set to the minimum.
+- Ad personalization: off.
+- Screen recording and full disk access: these lists should be short and every name should make sense to you.
+[win]
+- Settings, then Privacy & security, then General. Turn off the advertising ID and the options about showing suggested content.
+- Diagnostics & feedback: turn off optional diagnostic data and tailored experiences.
+- Search permissions: turn off search history and cloud content search if you'd rather the Start menu only searched your PC.
+- Settings, then Personalization, then Start: turn off recommendations for tips and app promotions.
+- On a Copilot+ PC, look for Recall & snapshots under Privacy & security. It records what's on screen so you can search it later. Decide on purpose whether you want that.
+- Scroll the app permissions list on the same page: Location, Camera, Microphone.
+[mac]
+- System Settings, then Privacy & Security. Work down the list: Location Services, Camera, Microphone, Screen & System Audio Recording, Full Disk Access.
+- Analytics & Improvements: turn off sharing analytics.
+- Apple Advertising: turn off personalized ads.
+- When an app asks for a permission out of nowhere, say no. If something breaks, you can allow it later.
+[linux]
+- Most distros collect very little. Ubuntu asks once whether to send a system report. You can change the answer under Settings, in the privacy section.
+- The same section controls location services, file history and how long the trash and temporary files are kept.
+- Flatpak apps declare their permissions. Flatseal shows and changes them.
+- The browser still phones home more than the system does. See [[browser-privacy|the browser guide]].
+[end]
+# THE ACCOUNTS MATTER MORE THAN THE COMPUTER
+What your Google, Microsoft and Apple accounts store is bigger than anything one computer reports. Each has a privacy dashboard where you can see and delete search history, location history and voice recordings, and set them to erase themselves after a few months. Do the accounts, then the phone, then the computer. That's the order of what knows the most about you.
+
+@ vpn-truth | PRIVACY | WHAT A VPN DOES AND DOESN'T DO | A plain explanation of what a VPN protects, what it can't, who needs one and how to choose and set one up.
+VPN ads promise that hackers can't see you. That isn't what a VPN does. It's a useful tool with a narrow job.
+# WHAT IT DOES
+- Wraps your internet traffic in an encrypted tunnel to the VPN company's server.
+- Hides which sites you visit from whoever runs the network you're on: the coffee shop, the hotel, your internet provider.
+- Makes sites see the VPN server's address and location, not yours.
+# WHAT IT DOESN'T DO
+- Make you anonymous. Log in to an account and that site knows exactly who you are.
+- Stop tracking by cookies, browser fingerprinting or the apps on your phone.
+- Block viruses, fake emails or scam sites.
+- Hide anything from the VPN company itself. You're moving your trust from your internet provider to them.
+# WHO NEEDS ONE
+- People on public or shared Wi-Fi a lot.
+- People who don't want their internet provider keeping a list of the sites they visit.
+- People who travel and need to look like they're at home.
+- Not most people sitting at home on their own network, doing their banking on sites that are already encrypted.
+# HOW TO PICK ONE
+- Pay for it. A free VPN with no clear business model is selling something, and it's probably you.
+- Look for independent audits of the no-logs claim. Mullvad and Proton VPN are two that publish them. Proton's free tier is one of the few free ones worth trusting.
+- Ignore "military-grade encryption." They all use the same standards.
+- A kill switch should be on, so traffic stops if the tunnel drops.
+[win]
+- Use the provider's own app. It handles the kill switch and updates.
+- Windows has a built-in VPN client under Settings, then Network & internet, then VPN. It's for work connections your employer gives you details for, not for consumer services.
+[mac]
+- Get the provider's app from the App Store or their site, and allow the VPN configuration when macOS asks.
+- Work VPN details go under System Settings, then VPN.
+[linux]
+- Most providers ship a Linux app or a command-line tool.
+- Without one, download a WireGuard file from the provider and import it: `nmcli connection import type wireguard file name.conf`. It then shows up in the network menu like Wi-Fi.
+[end]
+# A DIFFERENT KIND OF VPN
+There's a second use for the same technology: a private tunnel back to your own home network, so you can reach your files, cameras or game server from anywhere. That has nothing to do with the companies in the ads, and it's set up on your own router or a small computer at home.
+
+@ inbox-control | EMAIL | GET YOUR INBOX UNDER CONTROL | Cut inbox clutter with unsubscribing, filters, plus addresses and aliases, in webmail, Outlook, Apple Mail and Thunderbird.
+An inbox with 14,000 unread messages isn't a personal failing. It's what happens when every store you've ever bought from has your one address. Fix the flow and the pile stops growing.
+# STOP IT AT THE SOURCE
+- Mail from a real company you gave your address to: use the unsubscribe link. Reputable senders honor it.
+- Junk you never signed up for: mark it as spam and don't click anything in it. Clicking unsubscribe on real junk just confirms the address works.
+- Give stores a different address from the one your bank and family use. Two addresses is the single biggest improvement.
+# ADDRESSES THAT CLEAN UP AFTER THEMSELVES
+- Plus addressing: mail to `yourname+shoes@gmail.com` lands in `yourname@gmail.com`. Gmail, Outlook.com, iCloud and Proton all do it. Now you can filter on it, and you know who leaked it.
+- Aliases go one better: a made-up address that forwards to you and can be switched off. Apple's Hide My Email, Firefox Relay, DuckDuckGo Email Protection and SimpleLogin all do this.
+# LET FILTERS DO THE SORTING
+- Receipts and shipping notices: straight to a Receipts folder, marked read.
+- Newsletters: to a Reading folder you open on purpose.
+- Anything from family or your boss: starred, or flagged, or whatever your mail calls important.
+- Build the filters in your mail provider's website, not in an app. Rules set there run on the server, so they work on your phone too and keep running when the computer is off.
+# SEARCH BEATS FOLDERS
+- Archive what's done. Don't file it into forty folders. Search finds it faster.
+- Gmail: `from:amazon older_than:1y` or `has:attachment larger:10M` finds the bulk to delete.
+- Outlook: `from:amazon hasattachments:yes` does the same job.
+[win]
+- The mail app built into Windows is now Outlook. The old Mail and Calendar apps were retired.
+- In Outlook: Settings, then Mail, then Rules. Right-clicking a message and choosing to create a rule is quicker.
+- Sweep, in Outlook.com, deletes everything from one sender and can keep doing it.
+[mac]
+- Apple Mail: Mail, then Settings, then Rules. These run only while the Mac is on, so prefer rules at your provider.
+- Mail shows an Unsubscribe banner at the top of mailing-list messages. Right-click a sender to block them.
+- With iCloud+, Hide My Email makes aliases from the Mail compose window and from Safari's sign-up forms.
+[linux]
+- Thunderbird is the usual choice. Filters are under Tools, then Message Filters, and can be run on a whole folder afterwards.
+- Evolution and Geary are the lighter alternatives. For most webmail, the browser is the best client.
+[end]
+# TEN MINUTES A WEEK
+Unsubscribe from three things, check the spam folder for anything real and archive what's finished. The pile shrinks when you do a little, often.
+
+@ spot-phishing | EMAIL | HOW TO SPOT A FAKE EMAIL | The signs of a phishing email, how to check who really sent it in Gmail, Outlook, Apple Mail and Thunderbird, and where to report it.
+Fake emails got good. The spelling is fine now and the logos are perfect. What gives them away is what they ask you to do and where the links really go.
+# THE TELLS THAT STILL WORK
+- It wants you to act right now. Account locked, payment failed, package held, boss needs gift cards.
+- The sender's name looks right but the address behind it doesn't. Click or tap the name to see the real address.
+- The link text says one thing and the link goes somewhere else. Hover over it on a computer, or press and hold on a phone, and read the address before you open it.
+- It asks you to sign in through the link, call a number in the message or open an attachment to see a bill.
+- The attachment is a `.zip`, `.html` or `.iso` file, or a document that asks you to enable something.
+- There's a QR code to scan. That moves you to your phone, where the address is harder to read.
+# THE RULE THAT BEATS ALL OF THEM
+Never use the link or the phone number in the message. If your bank emails you, close the email and open the bank's app or type its address yourself. If it was real, the alert will be waiting there.
+# READING A WEB ADDRESS
+The part that matters is right before the first single slash. `paypal.com.secure-login.net/help` belongs to secure-login.net, not PayPal. `support.paypal.com/help` belongs to PayPal.
+# CHECK WHO REALLY SENT IT
+- Gmail: open the three-dot menu on the message and choose Show original. It lists SPF, DKIM and DMARC with a pass or a fail. A fail on mail claiming to be from a big company is close to proof.
+- Outlook on the web: open the three-dot menu, then View, then View message source.
+[win]
+- Outlook shows the full address when you click the sender's name. An "unverified" banner means the checks failed.
+- Use the Report button and choose phishing. That trains the filter for everyone.
+- Don't open attachments just to see what they are. Preview doesn't make a bad file safe.
+[mac]
+- Apple Mail hides addresses by default. Click the small arrow beside the sender's name to see the real one.
+- View, then Message, then All Headers shows the technical trail.
+- On an iPhone, press and hold a link to see where it goes without opening it.
+[linux]
+- Thunderbird: View, then Message Source, or `Ctrl + U`, shows everything. Look at the `Authentication-Results` line for pass or fail.
+- Thunderbird's own scam warning bar catches the lazy ones. Don't count on it for the good ones.
+[end]
+# REPORT IT, THEN DELETE IT
+- Forward phishing emails to `reportphishing@apwg.org`.
+- Forward scam texts to 7726. It spells SPAM and works on the major US carriers.
+- Lost money or gave out details? Report at `reportfraud.ftc.gov`, and call your bank using the number on the back of the card.
+If you already clicked and typed a password, read [[hacked|I think I got hacked]] now, not later.
+
+@ passwords-2fa | SECURITY | PASSWORDS, PASSKEYS AND TWO-STEP LOGIN | How password managers, passkeys and two-step login fit together, which accounts to fix first and how each system stores them.
+Almost every stolen account comes down to one of two things: a password reused from a site that got breached, or a password typed into a fake page. Three tools fix both.
+# THE THREE TOOLS
+- A password manager makes a different long password for every site and remembers them for you. You remember one.
+- Two-step login asks for a second thing, usually a code from your phone, so a stolen password isn't enough.
+- Passkeys replace the password entirely with a key stored on your device. They can't be typed into a fake site, because they only answer to the real one.
+# PICK A MANAGER
+- Built in: Apple's Passwords app, Google Password Manager in Chrome and Android, or Microsoft's in Edge. Fine if you live in one company's world.
+- Works everywhere: Bitwarden has a generous free tier. 1Password is paid and polished.
+- Kept on your own drive: KeePassXC. Nothing in the cloud, and backups are on you.
+- The master password should be four or five random words. Write it on paper and put the paper where you keep documents.
+# FIX ACCOUNTS IN THIS ORDER
+1. Your main email. Every other account resets through it.
+2. Banks and anything that holds a card.
+3. Your phone carrier account.
+4. Apple, Google or Microsoft.
+5. Everything else, one at a time, as you happen to log in.
+# TWO-STEP, RANKED
+- Best: a passkey or a hardware security key.
+- Good: a code from an authenticator app.
+- Better than nothing: a text message. Texts can be redirected by someone who talks your carrier into moving your number.
+- Save the backup codes each site gives you when you turn it on. Print them. A dead phone without backup codes locks you out too.
+- Nobody legitimate ever asks you to read a code to them.
+[win]
+- Windows Hello, the PIN, fingerprint or face login, stores passkeys. See and remove them under Settings, then Accounts, then Passkeys.
+- Edge and Chrome both offer to save passwords. Pick one place for them and turn off the offer in the other.
+[mac]
+- The Passwords app holds passwords, passkeys and verification codes, and syncs through iCloud Keychain to your iPhone.
+- Touch ID approves them. It also warns about reused and leaked passwords.
+[linux]
+- Bitwarden or KeePassXC with their browser extensions covers passwords and passkeys.
+- The desktop's own keyring stores Wi-Fi and app passwords and unlocks when you log in. It isn't a replacement for a manager.
+[end]
+# CHECK WHAT'S ALREADY LEAKED
+Type your email address into `haveibeenpwned.com`. It lists the breaches your address appeared in. Change those passwords first, and anywhere else you used the same one.
+
+@ updates-encryption | SECURITY | KEEP IT PATCHED AND LOCK THE DISK | How to keep Windows, macOS and Linux updated, what to do about Windows 10, and how to turn on disk encryption without locking yourself out.
+Two settings do more for a computer's safety than any security product: updates that install, and a disk that's unreadable without your login.
+# UPDATES
+- Most break-ins use holes that were fixed months earlier. The victim just hadn't restarted.
+- Turn on automatic updates and then restart when asked. An update that's downloaded but waiting on a restart protects nothing.
+- Browsers update themselves but need a relaunch. If there's a colored button in the corner of the toolbar, it's waiting on you.
+- Don't forget the router, the phone and the TV.
+# ENCRYPTION
+- Without it, anyone who takes the drive out of a stolen laptop can read everything on it. The login password doesn't stop that.
+- With it, the drive is scrambled until you sign in.
+- The recovery key is the only way back in if something goes wrong. Save it before you need it, in two places, and not only on the computer it unlocks.
+[win]
+- Settings, then Windows Update. Under Advanced options, turn on updates for other Microsoft products.
+- Windows 10 stopped getting regular updates in October 2025. Microsoft's extended security updates for home users now run to October 2027, and only if the PC is enrolled. After that, the PC needs Windows 11, a different system or retirement from the internet.
+- Encryption: Settings, then Privacy & security, then Device encryption. Windows Pro calls it BitLocker and gives more control.
+- Find your recovery key in your Microsoft account's device list, and print a copy. People get locked out after a motherboard repair or firmware update and never knew a key existed.
+- Programs: `winget upgrade --all` in Terminal updates most of them at once.
+[mac]
+- System Settings, then General, then Software Update. Turn on automatic updates, including security responses and system files.
+- Apple patches the current macOS and usually the two before it. A Mac stuck on something older is on borrowed time online.
+- Encryption: System Settings, then Privacy & Security, then FileVault. Choose where the recovery key lives and write it down either way.
+[linux]
+- Ubuntu and Mint: `sudo apt update && sudo apt full-upgrade`. Fedora: `sudo dnf upgrade --refresh`. Flatpak apps: `flatpak update`.
+- Ubuntu installs security updates by itself out of the box. Other distros may wait for you.
+- Releases expire. `lsb_release -a` shows which one you're on. Look up its end date, because an expired release gets no fixes at all.
+- Firmware: `fwupdmgr get-updates`, then `fwupdmgr update`, on hardware that supports it.
+- Encryption is chosen at install time. Adding it later means backing up and reinstalling.
+[end]
+# THE ONE WARNING
+Encryption does its job on thieves and on you alike. A forgotten password with no recovery key means the data is gone, and no shop can get it back. That's why the key and a backup come first.
+
+@ backups | SECURITY | BACK UP YOUR COMPUTER BEFORE YOU NEED TO | The 3-2-1 backup rule in plain language, and the built-in backup tools on Windows, Mac and Linux.
+Drives don't give notice. Neither do thieves, spilled drinks or ransomware. The only question that matters afterwards is whether there was a second copy.
+# THE RULE
+- Three copies of anything you'd cry over.
+- On two different things, like the computer and an external drive.
+- One of them somewhere else: a cloud service, or a drive at a relative's house.
+# WHAT COUNTS AND WHAT DOESN'T
+- Syncing is not backup. Delete a file in a synced folder and it's deleted everywhere within seconds.
+- A backup keeps old versions, so you can get back the file from before it was wrecked.
+- An external drive that's always plugged in gets encrypted by ransomware along with everything else. Unplug it between backups, or use something that keeps versions.
+- A backup you've never restored from is a hope. Once in a while, pull one file back out to prove it works.
+# WHAT TO BACK UP
+- Photos and videos first. They can't be replaced.
+- Documents, tax records, anything scanned.
+- Password manager export or recovery kit, and the two-step backup codes.
+- Game saves and projects that don't sync by themselves.
+- You don't need to back up programs. Those reinstall.
+[win]
+- File History copies your folders to an external drive every hour and keeps old versions. Search for it in the Start menu. It lives in Control Panel.
+- The Windows Backup app syncs your main folders and settings to OneDrive. Handy, but the free space is small and it's sync, so pair it with a drive.
+- For a copy of the whole system, drive-imaging software makes one file you can restore a dead PC from.
+[mac]
+- Time Machine: plug in an external drive, open System Settings, then General, then Time Machine, and add it. It backs up hourly when the drive is connected and keeps versions going back as far as space allows.
+- iCloud Photos and iCloud Drive are sync, not backup. Use Time Machine as well.
+- To restore one thing, open the folder it was in and enter Time Machine from the menu bar.
+[linux]
+- Déjà Dup, labeled Backups, handles your home folder on a schedule to a drive or a cloud account, encrypted.
+- Timeshift snapshots the system itself, so a broken update can be rolled back. It isn't for personal files.
+- Comfortable in a terminal? `restic` and `borg` do versioned, encrypted, deduplicated backups, and `rsync` does simple copies.
+[end]
+# THE OFFSITE COPY
+A cloud backup service that uploads everything in the background is the least effort. A second external drive swapped monthly with one kept at work or with family costs nothing after the first purchase. Either one covers fire, theft and the burst pipe above the desk.
+# THE PHONE
+Your phone probably holds more photos than your computer. Check that its cloud backup is on and isn't stuck on "storage full."
+
+@ hacked | SECURITY | I THINK I GOT HACKED. WHAT NOW? | What to do, in order, after clicking a bad link, typing a password into a fake page or letting a stranger onto your computer.
+Slow down. Most scares are smaller than they feel, and the ones that aren't are fixed by doing the right things in the right order. Work out which of these happened.
+# YOU CLICKED A LINK BUT TYPED NOTHING
+Usually nothing happened. Close the tab, update the browser and run the built-in virus scan to be sure. If a page is shouting that you have a virus and showing a phone number, it's an ad. Close the browser. Never call.
+# YOU TYPED A PASSWORD INTO A FAKE PAGE
+1. From a different device, change that password right now.
+2. In the account's security settings, sign out of all other sessions.
+3. Turn on two-step login.
+4. Check for changes: recovery email and phone, forwarding rules, mail filters, connected apps. Attackers add a forwarding rule so they keep getting your mail after you change the password.
+5. Change the password anywhere else you used the same one.
+# YOU LET SOMEONE CONTROL THE COMPUTER, OR INSTALLED WHAT THEY TOLD YOU TO
+1. Disconnect from the internet. Pull the cable or turn Wi-Fi off.
+2. Don't log in to banking on that computer until it's been checked.
+3. Call your bank on the number printed on your card and tell them what happened.
+4. From another device, change the email and banking passwords.
+5. Have the computer checked and cleaned before you trust it again.
+# YOU GAVE OUT A CARD NUMBER OR YOUR SOCIAL
+- Call the bank and have the card replaced.
+- Freeze your credit at Equifax, Experian and TransUnion. It's free, takes a few minutes each and stops new accounts being opened in your name.
+- Report it at `reportfraud.ftc.gov`. For identity theft, `identitytheft.gov` builds a recovery plan.
+# CHECK WHAT'S SIGNED IN
+Google, Microsoft and Apple accounts each list the devices currently signed in. Open the list, and sign out anything you don't recognize.
+[win]
+- Windows Security, then Virus & threat protection, then Scan options. Run the Microsoft Defender Offline scan. It restarts and checks before Windows loads.
+- Settings, then Apps, then Installed apps. Sort by date and look for remote-control tools you didn't choose, like AnyDesk, TeamViewer, ScreenConnect or UltraViewer. Uninstall them.
+- Check browser extensions and the sites allowed to send notifications.
+[mac]
+- System Settings, then General, then Login Items & Extensions. Remove what you don't recognize.
+- Search System Settings for Profiles or Device Management. An unknown profile there can redirect your traffic, so remove it.
+- Check the same remote-control app names in the Applications folder.
+[linux]
+- Attacks on desktop Linux are rarer, but stolen passwords work the same everywhere. The account steps above still apply.
+- Check browser extensions, the `~/.config/autostart` folder and `crontab -l` for anything you didn't put there.
+[end]
+# THE SCAM AFTER THE SCAM
+After a loss, people get calls and messages from "recovery services" promising to get the money or the account back for a fee. They're the same crowd. Real recovery goes through the company's own help pages and your bank, and it's free.
+
+@ screenshots | HOW-TO | SCREENSHOTS AND SCREEN RECORDING ON ANY COMPUTER | Every shortcut for taking a screenshot or recording the screen on Windows, Mac, Linux and phones.
+A screenshot of the error beats a description of the error every time. It also beats a phone photo of the monitor, which is what most people send.
+# BEFORE YOU SEND ONE
+- Crop it down to what matters.
+- Cover account numbers, addresses and other tabs with a solid box. Blur and pixelation can sometimes be reversed. A black rectangle can't.
+- For an error message, get the whole message, including any code at the bottom.
+[win]
+- `Win + Shift + S`: drag a box around anything. The picture goes to the clipboard and a notification opens it for marking up.
+- `PrtSc`: on Windows 11 this opens the same tool.
+- `Win + PrtSc`: saves the whole screen to Pictures, then Screenshots, with no questions.
+- `Alt + PrtSc`: copies only the active window.
+- Record video: open Snipping Tool and switch it from the camera to the camcorder icon. `Win + Alt + R` records the current app or game through the Game Bar.
+- `Win + V` shows clipboard history, so an earlier screenshot isn't lost when you copy something else.
+[mac]
+- `Shift + Cmd + 3`: the whole screen.
+- `Shift + Cmd + 4`: drag a box. Tap the space bar after pressing it to grab one window instead.
+- `Shift + Cmd + 5`: a toolbar with every option, including screen recording and where files get saved.
+- Add `Control` to any of them to copy to the clipboard and skip the file.
+- Files land on the Desktop unless you change that in the toolbar's Options menu.
+- Click the thumbnail that appears in the corner to crop and mark up right away.
+[linux]
+- GNOME, on Ubuntu and Fedora: `PrtSc` opens a tool for an area, a window or the whole screen, with a switch for recording video.
+- `Shift + PrtSc` grabs the whole screen at once. `Alt + PrtSc` grabs the active window.
+- KDE: `PrtSc` opens Spectacle, which does all of the above plus annotation.
+- Flameshot is worth installing if you mark up screenshots often. OBS Studio is the tool for longer recordings.
+- Pictures save to Pictures, then Screenshots.
+[end]
+# PHONES AND TABLETS
+- iPhone with Face ID: side button and volume up together. With a Home button: Home and the side or top button.
+- Android: power and volume down together.
+- Both can take a full-page capture of a long web page. Look for the option in the preview that pops up afterwards.
+- Screen recording is in Control Center on iPhone and in the quick settings panel on Android.
+# WHEN A SCREENSHOT ISN'T ENOUGH
+If the problem is something that moves, like flickering, a crash or a ten-step process that fails at step seven, record ten seconds of video. It saves three rounds of questions.
+
+@ check-specs | HOW-TO | FIND OUT WHAT'S INSIDE YOUR COMPUTER | How to find the processor, memory, storage, graphics card, model and serial number on Windows, Mac and Linux, and what the numbers mean.
+"It's a black Dell" isn't enough to answer whether a game will run, whether an upgrade fits or what a repair costs. Two minutes gets you the real answer.
+# THE FIVE THINGS WORTH KNOWING
+- Processor: the full name, like Core i5-1235U or Ryzen 5 5600. The numbers tell the age and the class.
+- Memory, or RAM: how much is installed. 8 GB is tight today, and 16 GB is comfortable.
+- Storage: how big, and whether it's a solid-state drive or an old spinning hard drive. That one difference decides whether the computer feels fast.
+- Graphics: built into the processor, or a separate card. Games care about this more than anything.
+- Model and serial number: what warranty lookups and parts searches need.
+[win]
+- Settings, then System, then About shows the processor, memory and Windows edition. Copy buttons there paste it all as text.
+- Task Manager, `Ctrl + Shift + Esc`, then Performance: click Memory to see how many slots are used, Disk to see SSD or HDD, and GPU for the graphics card.
+- Press the Windows key, type `msinfo32` and you get everything, including the exact model.
+- `dxdiag` gives a graphics and sound report that game support teams ask for.
+- Serial number: in Terminal, `Get-CimInstance Win32_BIOS | Select SerialNumber`.
+- Laptop battery health: `powercfg /batteryreport` writes a report comparing the battery's design capacity with what it holds now.
+- Will it run Windows 11? Type `tpm.msc` to see whether a TPM 2.0 chip is present, or run Microsoft's PC Health Check app.
+[mac]
+- Apple menu, then About This Mac shows the chip, memory, year and serial number.
+- Click More Info, then System Report, for every detail. Or hold `Option` and choose System Information from the Apple menu.
+- Battery: System Settings, then Battery, then Battery Health. The cycle count is in System Information under Power.
+- Storage: System Settings, then General, then Storage.
+- On Apple silicon Macs, memory and storage are part of the main board. What it shipped with is what it has for life.
+[linux]
+- Settings, then About covers the basics.
+- `lscpu` for the processor, `free -h` for memory, `lsblk` for drives.
+- `inxi -Fxz` prints one tidy report of everything, with serial numbers hidden so it's safe to share. Install `inxi` first if it's missing.
+- Serial number: `sudo dmidecode -s system-serial-number`.
+- Battery: `upower -i $(upower -e | grep BAT)` shows design capacity against current capacity.
+[end]
+# READING THE ANSWERS
+- Solid-state drive plus 16 GB of memory: the computer has years left in it, whatever its age.
+- Spinning hard drive: this is why it's slow. Nothing in the software will fix that.
+- 4 GB or 8 GB of memory with slots free: one of the cheapest upgrades there is.
+- Memory soldered to the board: what's there is what you get. Know that before you buy, not after.
+- No TPM 2.0 on a Windows PC: it can't officially move to Windows 11.
+# WHERE THE STICKER IS
+If the computer won't turn on, the model and serial are printed on the bottom of a laptop, the back of a desktop or under the stand of an all-in-one.
+
+@ frozen-app | HOW-TO | CLOSE A FROZEN PROGRAM WITHOUT PULLING THE PLUG | How to force quit a stuck program on Windows, Mac and Linux, in order from gentlest to last resort, and what repeated freezing means.
+When a program stops answering, holding the power button is the last move, not the first. It risks whatever every other program had open too. Work down the list instead.
+# FIRST, WAIT
+Give it thirty seconds. A program saving a big file or waiting on a slow drive looks exactly like a frozen one. If the drive light is busy or the fan just sped up, it's working.
+# THEN ASK YOURSELF ONE THING
+Is it one program, or everything? If the mouse still moves and other windows respond, it's one program. If nothing responds at all, skip to the last resort for your system.
+[win]
+1. `Alt + F4` asks the program to close politely.
+2. `Ctrl + Shift + Esc` opens Task Manager. Select the program and choose End task.
+3. If the screen itself is stuck, `Ctrl + Alt + Del` often still works and gets you to Task Manager.
+4. Black or scrambled screen but sound still playing? `Win + Ctrl + Shift + B` restarts the graphics driver. The screen blinks and usually comes back.
+5. Stubborn one: in Terminal, `taskkill /f /im name.exe` with the program's file name.
+6. Last resort: hold the power button for ten seconds.
+[mac]
+1. `Cmd + Q` asks nicely.
+2. `Option + Cmd + Esc` opens the Force Quit window. Pick the app and confirm.
+3. Or hold `Option`, right-click the app's Dock icon and choose Force Quit.
+4. Activity Monitor can stop things that don't have a window. Select the process and press the stop button in the toolbar.
+5. Last resort: hold the power button, which is the Touch ID button on a laptop, for about ten seconds.
+[linux]
+1. Click the window's close button and wait. GNOME and KDE both offer to force quit a window that stops answering.
+2. Open System Monitor, find the program and end it.
+3. In a terminal, `pkill name` asks it to stop and `pkill -9 name` doesn't ask.
+4. On older X11 sessions, run `xkill` and click the stuck window.
+5. Whole desktop stuck? `Ctrl + Alt + F3` switches to a text login. Sign in, stop the program from there, then `Ctrl + Alt + F2` or `F1` gets you back.
+6. Last resort: hold the power button.
+[end]
+# GETTING YOUR WORK BACK
+- Open the program again before you do anything else. Office apps, browsers and most editors offer to restore what was open.
+- Turn on autosave where there is one. Where there isn't, `Ctrl + S` or `Cmd + S` every few minutes is a habit worth having.
+# WHEN IT KEEPS HAPPENING
+One freeze is a bad day. A freeze every week is a symptom, and the pattern says which:
+- Always the same program: that program, a plugin for it or a file it chokes on. Update or reinstall it.
+- Anything, when lots is open: the computer is out of memory.
+- Anything, with long pauses and a busy drive: the drive may be failing. Back up today.
+- During games or video, with the fan roaring: heat.
+The last three are hardware, and no amount of force quitting cures them.
+
+@ wet-phone | FIX + DECIDE | MY PHONE GOT WET. NOW WHAT? | What to do in the first ten minutes after a phone gets wet, and what makes it worse.
+Water doesn't kill a phone on contact. Electricity moving through wet parts does, and so does the corrosion that sets in over the next few days. What you do in the first ten minutes decides most of it.
+# DO THIS
+1. Turn it off. If it's already off, leave it off.
+2. Unplug it. Never charge a wet phone to see if it still works.
+3. Take off the case and pull the SIM tray so air can get in.
+4. Wipe it down and stand it up with the charging port facing down.
+5. Leave it somewhere dry with moving air for at least a day before you try it.
+# SKIP THIS
+- Rice. It doesn't pull water out of a sealed phone, and the dust gets in the ports.
+- Hair dryers, ovens and the top of the wood stove. Heat warps screens and cooks batteries.
+- Shaking it or pressing buttons. Both push water further in.
+# WHEN TO GET IT LOOKED AT
+Salt water, pop, coffee and pool water leave residue that keeps eating at the board after it dries, so those need opening and cleaning quickly. The same goes for a phone that works afterwards but has a foggy camera, a muffled speaker or a battery that suddenly drains fast.
+If it does power back on, back it up straight away. Phones that survive a swim sometimes fail a week later.
+
+@ loud-console | FIX + DECIDE | WHY YOUR CONSOLE SOUNDS LIKE A JET | The three reasons a PlayStation or Xbox gets loud, what you can fix yourself and when it needs opening.
+A console fan speeds up when the inside gets hot. If yours has gotten louder over the months, it isn't getting old. It's getting clogged.
+# THE THREE USUAL CAUSES
+- Dust. Fans pull in whatever is in the room: lint, pet hair, carpet fluff. It packs into the heatsink like felt.
+- No room to breathe. A closed cabinet, a shelf tight against the wall or another console stacked on top all trap hot air.
+- Tired thermal paste. The paste between the chip and the heatsink dries out after a few years and stops passing heat along.
+# WHAT YOU CAN DO TODAY
+- Move it into open air with a few inches clear on every side.
+- With the console off and unplugged, clean the vents from the outside. Use short bursts of air.
+- Get it off the carpet and away from the heat register.
+# WHEN IT NEEDS OPENING
+If it's still loud after that, shuts itself off mid-game or shows an overheating warning, the dust is deep inside or the paste is done. That means taking it apart, cleaning the fan and heatsink properly and putting fresh paste on. Left alone, heat is what eventually kills consoles.
+
+@ wifi-dead-zones | FIX + DECIDE | FIX WI-FI DEAD ZONES BEFORE YOU BUY ANYTHING | Free fixes for weak Wi-Fi, how to tell Wi-Fi trouble from internet trouble, and when new gear is worth it.
+Most weak Wi-Fi is a placement problem, not an equipment problem. Try the free fixes first.
+# MOVE THE ROUTER
+- Middle of the house, up high, out in the open. Not the basement corner, not inside a cabinet, not behind the TV.
+- Keep it away from fish tanks, mirrors, microwaves and big metal things. Water and metal block the signal.
+- Metal buildings and thick concrete walls stop Wi-Fi almost completely. A shop or garage usually needs its own access point.
+# WORK OUT WHAT'S ACTUALLY SLOW
+Run a speed test standing next to the router, then again in the bad room. Slow in both places means the internet plan or the provider. Fast by the router and slow in the bedroom means Wi-Fi coverage.
+# WIRE WHAT DOESN'T MOVE
+TVs, consoles and desktop PCs do better on a cable. Every device you wire is one less fighting for airtime, and the buffering usually stops.
+# IF YOU DO BUY SOMETHING
+- A mesh system beats a plug-in extender. Extenders repeat a weak signal and halve its speed.
+- Put mesh units halfway to the dead spot, where the signal is still good, not in the dead spot itself.
+- A router more than about six years old is worth replacing, especially on a fast plan.
+
+@ fix-or-replace | FIX + DECIDE | FIX IT OR REPLACE IT? | A quick way to decide whether a broken phone, console or computer is worth repairing.
+Sometimes the honest answer is don't fix it. Here's how to tell before you spend anything.
+# THE HALF RULE
+If the repair costs less than about half of what a comparable replacement would, and the device still gets software updates, fixing it is usually the better deal.
+# USUALLY WORTH FIXING
+- Cracked screens and tired batteries on phones from the last few years.
+- Consoles with a bad port, a loud fan or a drifting controller.
+- Slow computers that only need a solid-state drive or more memory.
+- Anything holding photos or files you haven't backed up.
+# USUALLY NOT
+- Phones and tablets that no longer get security updates.
+- Heavy liquid damage or a bent frame, where one repair tends to lead to the next.
+- Cheap laptops whose repair costs more than the laptop did.
+# ASK FIRST
+Get a price before anyone opens it up. I'll tell you if it isn't worth fixing, and that part is free.

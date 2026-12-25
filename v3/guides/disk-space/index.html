@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find what&#x27;s eating your disk space | It's Broke</title>
+<meta name="description" content="How to see what&#x27;s filling a drive on Windows, Mac or Linux, what&#x27;s safe to delete and what to leave alone.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#140B2E">
+<link rel="preload" href="../../assets/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=8e55e4fc">
+<script src="../../assets/site.js?v=35c54938" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="hud">
+  <a class="mark" href="../../">ITSBROKE.WTF</a>
+  <nav aria-label="Site"><a href="../../#quests">QUESTS</a><a href="../../tips/">TIPS</a><a href="../../guides/">GUIDES</a><a href="../../#continue">CONTACT</a></nav>
+</header>
+<section><p class="meta"><a href="../#tools">USEFUL PC TOOLS</a> &nbsp; UPDATED DECEMBER 2026</p><h1>FIND WHAT&#x27;S EATING YOUR DISK SPACE</h1>
+<p>A full drive makes a computer slow, breaks updates and eventually stops it from starting. The fix is rarely a bigger drive. It’s usually three or four huge things you forgot about.</p>
+<p class="jump">Jump to your system: <a href="#windows">WINDOWS</a> <a href="#mac">MAC</a> <a href="#linux">LINUX</a></p>
+</section>
+<section>
+<h2>THE USUAL SUSPECTS</h2>
+<ul>
+  <li>The Downloads folder. Installers, duplicates and videos from 2021.</li>
+  <li>Games. A single big one can run past 100 GB.</li>
+  <li>Phone backups stored on the computer.</li>
+  <li>Video: screen recordings, dash cam dumps, phone videos imported twice.</li>
+  <li>Leftovers from system upgrades.</li>
+  <li>Chat apps and browsers quietly caching years of pictures.</li>
+</ul>
+</section>
+<section>
+<h2>RULES BEFORE YOU DELETE</h2>
+<ul>
+  <li>Look first. A map of the drive beats guessing.</li>
+  <li>Delete things you recognize. If you don’t know what a folder is, leave it and look it up.</li>
+  <li>Empty the trash afterwards, or nothing was freed.</li>
+  <li>Keep about a tenth of the drive free. Solid-state drives slow down and wear faster when packed full.</li>
+</ul>
+</section>
+<section>
+<h2>ON YOUR SYSTEM</h2>
+<div class="os">
+<div id="windows">
+<h3>WINDOWS</h3>
+<ul>
+  <li>Settings, then System, then Storage shows the breakdown. Cleanup recommendations lists what’s safe to remove.</li>
+  <li>Turn on Storage Sense on the same page and Windows clears temporary files and old Recycle Bin items by itself.</li>
+  <li>Search for Disk Cleanup, then choose Clean up system files. Previous Windows installations can be 20 GB or more, and it’s safe to remove once the upgrade has proved itself.</li>
+  <li>WizTree draws the whole drive as blocks sized by how big each file is. The big ones are obvious.</li>
+  <li>Leave <code>C:\Windows</code>, <code>WinSxS</code> and the <code>Installer</code> folder alone. Deleting from them by hand breaks updates.</li>
+</ul>
+</div>
+<div id="mac">
+<h3>MAC</h3>
+<ul>
+  <li>System Settings, then General, then Storage. The list at the bottom is sorted by size and each row has an info button.</li>
+  <li>Old iPhone and iPad backups are listed there and are often the biggest single item.</li>
+  <li>“System Data” is caches, snapshots and leftovers. It shrinks by itself when space runs low, and a restart often trims it.</li>
+  <li>In Finder, <code>Cmd + Shift + .</code> shows hidden files if you need to hunt further.</li>
+  <li>Skip the paid cleaner apps. A free drive-map tool like GrandPerspective shows the same thing.</li>
+</ul>
+</div>
+<div id="linux">
+<h3>LINUX</h3>
+<ul>
+  <li><code>df -h</code> shows how full each drive is. Disk Usage Analyzer, or <code>ncdu</code> in a terminal, shows what’s doing it.</li>
+  <li>Old packages: <code>sudo apt autoremove &amp;&amp; sudo apt clean</code> on Ubuntu and Mint, <code>sudo dnf autoremove</code> on Fedora.</li>
+  <li>Logs: <code>sudo journalctl --vacuum-time=2weeks</code> trims the system journal.</li>
+  <li>Flatpak leftovers: <code>flatpak uninstall --unused</code>.</li>
+  <li>Timeshift snapshots are full of space by design. Keep a few, not thirty.</li>
+  <li>Containers and virtual machines grow quietly. If you use them, that’s where to look next.</li>
+</ul>
+</div>
+</div>
+</section>
+<section>
+<h2>IF IT&#x27;S STILL FULL</h2>
+<p>Then the drive really is too small for what you do. Move the photo and video archive to an external drive, with a second copy somewhere else, or replace the internal drive with a bigger one.</p>
+</section>
+<section><p><a href="../">All guides</a></p><a class="go" href="../../#continue">RATHER HAND IT OFF? START A JOB</a></section>
+<footer class="foot">
+  <nav aria-label="Legal"><a href="../../privacy/">Privacy Policy</a><a href="../../terms/">Terms of Service</a></nav>
+  <p><img class="life" src="../../favicon.svg" alt="" width="16" height="16">&copy; 2026 Hooked &amp; Loaded LLC. All rights reserved. It&rsquo;s Broke is a service of Hooked &amp; Loaded LLC, North Dakota.</p>
+  <p class="fine">Independent repair service. Not affiliated with or endorsed by Apple, Samsung, Sony, Microsoft, Nintendo or any other brand named on this site. Product names are trademarks of their owners.</p>
+</footer>
+</div>
+</body>
+</html>

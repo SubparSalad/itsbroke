@@ -1,0 +1,29 @@
+/* Shared by every page: fonts, the starfield, section reveals and page-to-page transitions. */
+@font-face{font-family:"Press Start 2P";src:url(fonts/press-start-2p.woff2) format("woff2");font-display:swap}
+@font-face{font-family:VT323;src:url(fonts/vt323.woff2) format("woff2");font-display:swap}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1;image-rendering:pixelated;pointer-events:none}
+@keyframes blink{50%{opacity:0}}
+
+/* Sections below the fold power on once, the first time they scroll into view. */
+.rv{opacity:0}
+.rv.in{opacity:1;animation:rv .42s steps(7) backwards}
+@keyframes rv{from{opacity:1;clip-path:inset(0 0 100% 0);filter:brightness(1.7)}to{opacity:1;clip-path:inset(0 0 0 0);filter:none}}
+/* Anything off screen stops animating, so the page only moves where you're looking. */
+.off,.off *,.off *::before,.off *::after{animation-play-state:paused!important}
+
+/* Moving between pages: the old screen cuts out, the new one scans in. */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-out .14s steps(3) both}
+::view-transition-new(root){animation:vt-in .26s steps(6) both}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+
+/* The site icon, beating once a second or so beside the copyright line. */
+.life{width:.72em;height:.72em;margin-right:.4em;image-rendering:pixelated;animation:beat 1.6s steps(1) infinite}
+@keyframes beat{0%,14%,28%,100%{transform:none}7%,21%{transform:scale(1.3)}}
+
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1}
+  ::view-transition-old(root),::view-transition-new(root){animation:none}
+}
+@media print{.rv{opacity:1}#stars{display:none}}

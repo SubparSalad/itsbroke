@@ -1,0 +1,7 @@
+{
+  "name": "itsbroke",
+  "private": true,
+  "description": "Build tooling for itsbroke.wtf. The site itself is plain static files.",
+  "scripts": { "build": "python3 src/build.py", "draft": "python3 src/build.py --draft" },
+  "devDependencies": { "terser": "^5" }
+}

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find out what&#x27;s inside your computer | It's Broke</title>
+<meta name="description" content="How to find the processor, memory, storage, graphics card, model and serial number on Windows, Mac and Linux, and what the numbers mean.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#140B2E">
+<link rel="preload" href="../../assets/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=8e55e4fc">
+<script src="../../assets/site.js?v=35c54938" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="hud">
+  <a class="mark" href="../../">ITSBROKE.WTF</a>
+  <nav aria-label="Site"><a href="../../#quests">QUESTS</a><a href="../../tips/">TIPS</a><a href="../../guides/">GUIDES</a><a href="../../#continue">CONTACT</a></nav>
+</header>
+<section><p class="meta"><a href="../#how-to">HOW-TO</a> &nbsp; UPDATED DECEMBER 2026</p><h1>FIND OUT WHAT&#x27;S INSIDE YOUR COMPUTER</h1>
+<p>“It’s a black Dell” isn’t enough to answer whether a game will run, whether an upgrade fits or what a repair costs. Two minutes gets you the real answer.</p>
+<p class="jump">Jump to your system: <a href="#windows">WINDOWS</a> <a href="#mac">MAC</a> <a href="#linux">LINUX</a></p>
+</section>
+<section>
+<h2>THE FIVE THINGS WORTH KNOWING</h2>
+<ul>
+  <li>Processor: the full name, like Core i5-1235U or Ryzen 5 5600. The numbers tell the age and the class.</li>
+  <li>Memory, or RAM: how much is installed. 8 GB is tight today, and 16 GB is comfortable.</li>
+  <li>Storage: how big, and whether it’s a solid-state drive or an old spinning hard drive. That one difference decides whether the computer feels fast.</li>
+  <li>Graphics: built into the processor, or a separate card. Games care about this more than anything.</li>
+  <li>Model and serial number: what warranty lookups and parts searches need.</li>
+</ul>
+</section>
+<section>
+<h2>ON YOUR SYSTEM</h2>
+<div class="os">
+<div id="windows">
+<h3>WINDOWS</h3>
+<ul>
+  <li>Settings, then System, then About shows the processor, memory and Windows edition. Copy buttons there paste it all as text.</li>
+  <li>Task Manager, <code>Ctrl + Shift + Esc</code>, then Performance: click Memory to see how many slots are used, Disk to see SSD or HDD, and GPU for the graphics card.</li>
+  <li>Press the Windows key, type <code>msinfo32</code> and you get everything, including the exact model.</li>
+  <li><code>dxdiag</code> gives a graphics and sound report that game support teams ask for.</li>
+  <li>Serial number: in Terminal, <code>Get-CimInstance Win32_BIOS | Select SerialNumber</code>.</li>
+  <li>Laptop battery health: <code>powercfg /batteryreport</code> writes a report comparing the battery’s design capacity with what it holds now.</li>
+  <li>Will it run Windows 11? Type <code>tpm.msc</code> to see whether a TPM 2.0 chip is present, or run Microsoft’s PC Health Check app.</li>
+</ul>
+</div>
+<div id="mac">
+<h3>MAC</h3>
+<ul>
+  <li>Apple menu, then About This Mac shows the chip, memory, year and serial number.</li>
+  <li>Click More Info, then System Report, for every detail. Or hold <code>Option</code> and choose System Information from the Apple menu.</li>
+  <li>Battery: System Settings, then Battery, then Battery Health. The cycle count is in System Information under Power.</li>
+  <li>Storage: System Settings, then General, then Storage.</li>
+  <li>On Apple silicon Macs, memory and storage are part of the main board. What it shipped with is what it has for life.</li>
+</ul>
+</div>
+<div id="linux">
+<h3>LINUX</h3>
+<ul>
+  <li>Settings, then About covers the basics.</li>
+  <li><code>lscpu</code> for the processor, <code>free -h</code> for memory, <code>lsblk</code> for drives.</li>
+  <li><code>inxi -Fxz</code> prints one tidy report of everything, with serial numbers hidden so it’s safe to share. Install <code>inxi</code> first if it’s missing.</li>
+  <li>Serial number: <code>sudo dmidecode -s system-serial-number</code>.</li>
+  <li>Battery: <code>upower -i $(upower -e | grep BAT)</code> shows design capacity against current capacity.</li>
+</ul>
+</div>
+</div>
+</section>
+<section>
+<h2>READING THE ANSWERS</h2>
+<ul>
+  <li>Solid-state drive plus 16 GB of memory: the computer has years left in it, whatever its age.</li>
+  <li>Spinning hard drive: this is why it’s slow. Nothing in the software will fix that.</li>
+  <li>4 GB or 8 GB of memory with slots free: one of the cheapest upgrades there is.</li>
+  <li>Memory soldered to the board: what’s there is what you get. Know that before you buy, not after.</li>
+  <li>No TPM 2.0 on a Windows PC: it can’t officially move to Windows 11.</li>
+</ul>
+</section>
+<section>
+<h2>WHERE THE STICKER IS</h2>
+<p>If the computer won’t turn on, the model and serial are printed on the bottom of a laptop, the back of a desktop or under the stand of an all-in-one.</p>
+</section>
+<section><p><a href="../">All guides</a></p><a class="go" href="../../#continue">RATHER HAND IT OFF? START A JOB</a></section>
+<footer class="foot">
+  <nav aria-label="Legal"><a href="../../privacy/">Privacy Policy</a><a href="../../terms/">Terms of Service</a></nav>
+  <p><img class="life" src="../../favicon.svg" alt="" width="16" height="16">&copy; 2026 Hooked &amp; Loaded LLC. All rights reserved. It&rsquo;s Broke is a service of Hooked &amp; Loaded LLC, North Dakota.</p>
+  <p class="fine">Independent repair service. Not affiliated with or endorsed by Apple, Samsung, Sony, Microsoft, Nintendo or any other brand named on this site. Product names are trademarks of their owners.</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,303 @@
+#!/usr/bin/env python3
+"""Builds the It's Broke site.
+
+    python3 src/build.py            the real site, into dist/
+    python3 src/build.py --draft    a preview copy: every page marked noindex, no sitemap or robots file
+
+Reads src/content (tips, guides), src/templates (home, pricing, privacy), src/css and src/js, and
+writes plain static files. Needs `pip install segno` for the QR codes. If terser is installed
+(`npm i terser`), the scripts are minified; otherwise they are copied as they are.
+"""
+import os, re, sys, html, json, shutil, hashlib, base64, subprocess
+import segno
+
+SRC = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(SRC)
+OUT = os.path.join(ROOT, "dist")
+DRAFT = "--draft" in sys.argv
+EMAIL_QR = "mailto:help@itsbroke.wtf?subject=It%27s%20broke"
+TIP_JAR = "https://buymeacoffee.com/subpar"
+
+def read(*p): return open(os.path.join(SRC, *p), encoding="utf-8").read()
+def write(path, text):
+    full = os.path.join(OUT, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    open(full, "w", encoding="utf-8").write(text)
+
+# ---------- assets: one stylesheet and one script per kind of page ----------
+shutil.rmtree(OUT, ignore_errors=True)
+shutil.copytree(os.path.join(SRC, "static"), OUT)
+os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
+shutil.move(os.path.join(OUT, "fonts"), os.path.join(OUT, "assets", "fonts"))
+
+def min_css(s):
+    s = re.sub(r"/\*.*?\*/", "", s, flags=re.S)
+    return "".join(line.strip() for line in s.splitlines()) + "\n"
+def min_js(s):
+    terser = os.path.join(ROOT, "node_modules", ".bin", "terser")
+    if not os.path.exists(terser): return s
+    return subprocess.run([terser, "--compress", "--mangle"], input=s, capture_output=True, text=True, check=True).stdout + "\n"
+VER = {}
+def asset(name, text):
+    write("assets/" + name, text)
+    VER[name] = hashlib.sha256(text.encode()).hexdigest()[:8]
+asset("home.css", min_css(read("css", "base.css") + read("css", "home.css")))
+asset("site.css", min_css(read("css", "base.css") + read("css", "site.css")))
+asset("home.js", min_js(read("js", "base.js") + read("js", "home.js")))
+asset("site.js", min_js(read("js", "base.js")))
+
+# ---------- the pieces every page shares ----------
+BOOT = 'document.documentElement.className="js"'   # the one inline script; the policy below allows it by its hash
+def csp(inline=None):
+    script = "script-src 'self'" + (" 'sha256-" + base64.b64encode(hashlib.sha256(inline.encode()).digest()).decode() + "'" if inline else "")
+    rules = ["default-src 'none'", script, "style-src 'self'", "img-src 'self' data:", "font-src 'self'",
+             "connect-src 'self'", "manifest-src 'self'", "base-uri 'none'", "form-action 'none'"]
+    return '<meta http-equiv="Content-Security-Policy" content="' + "; ".join(rules) + '">\n<meta name="referrer" content="strict-origin-when-cross-origin">'
+def assets(root, kind):
+    return (f'<link rel="preload" href="{root}assets/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>\n'
+            f'<link rel="preload" href="{root}assets/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>\n'
+            f'<link rel="stylesheet" href="{root}assets/{kind}.css?v={VER[kind + ".css"]}">\n'
+            f'<script src="{root}assets/{kind}.js?v={VER[kind + ".js"]}" defer></script>')
+def life(root): return f'<img class="life" src="{root}favicon.svg" alt="" width="16" height="16">'
+NOINDEX = '<meta name="robots" content="noindex">\n'
+def footer(root):
+    return f"""<footer class="foot">
+  <nav aria-label="Legal"><a href="{root}privacy/">Privacy Policy</a><a href="{root}terms/">Terms of Service</a></nav>
+  <p>{life(root)}&copy; 2026 Hooked &amp; Loaded LLC. All rights reserved. It&rsquo;s Broke is a service of Hooked &amp; Loaded LLC, North Dakota.</p>
+  <p class="fine">Independent repair service. Not affiliated with or endorsed by Apple, Samsung, Sony, Microsoft, Nintendo or any other brand named on this site. Product names are trademarks of their owners.</p>
+</footer>"""
+def page(root, title, desc, body, noindex=False):
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+{csp()}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(title)} | It's Broke</title>
+<meta name="description" content="{html.escape(desc)}">
+{NOINDEX if (noindex or DRAFT) else ""}<link rel="icon" href="{root}favicon.ico" sizes="any">
+<link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{root}apple-touch-icon.png">
+<link rel="manifest" href="{root}site.webmanifest">
+<meta name="theme-color" content="#140B2E">
+{assets(root, "site")}
+</head>
+<body>
+<div class="wrap">
+<header class="hud">
+  <a class="mark" href="{root}">ITSBROKE.WTF</a>
+  <nav aria-label="Site"><a href="{root}#quests">QUESTS</a><a href="{root}tips/">TIPS</a><a href="{root}guides/">GUIDES</a><a href="{root}#continue">CONTACT</a></nav>
+</header>
+{body}
+{footer(root)}
+</div>
+</body>
+</html>
+"""
+
+def typo(s):
+    out = []; open_q = True
+    for ch in s:
+        if ch == '"': out.append("\u201c" if open_q else "\u201d"); open_q = not open_q
+        elif ch == "'": out.append("\u2019")
+        else: out.append(ch)
+    return html.escape("".join(out), quote=False)
+
+# ---------- all 1,000 tips, grouped ----------
+tips = [l.strip() for l in read("content", "tips.txt").splitlines() if l.strip()]
+marks = [
+    ("THE FIRST HUNDRED", tips[0]),
+    ("PHONES + TABLETS", "Your phone is water-resistant, like a paper towel is."),
+    ("COMPUTERS + LAPTOPS", "A PC that won't turn on: check the switch on the back first."),
+    ("WI-FI, TVS + SMART HOMES", "The router goes in the middle of the house, not the basement corner."),
+    ("SCAMS + PASSWORDS", "The IRS doesn't text. Or take gift cards."),
+    ("CONSOLES, RETRO + MINECRAFT", "A console standing on end needs its stand. Not optional."),
+    ("BACKUPS, EMAIL, PRINTERS + CABLES", "Three copies, two places, one not in your house."),
+    ("3D PRINTING", "Level the print bed. Then level it again. Then accept it."),
+    ("AI", "AI makes things up with a straight face. Check what matters."),
+    ("GLASS + PLANTS", "Glass doesn't forgive rushing. Neither do batteries."),
+    ("SHOP WISDOM", "\"It just stopped\" is step two. I need step one."),
+    ("ODDS + ENDS", "The TV isn't broken. Someone sat on the remote."),
+]
+starts = [(tips.index(first), name) for name, first in marks]
+assert starts == sorted(starts)
+body = ['<section><h1>1,000 PRO TIPS</h1><p class="lede">Every tip from the home page in one place, sorted by what broke. All free. The ones that sound like jokes are still true.</p></section>']
+for k, (start, name) in enumerate(starts):
+    end = starts[k + 1][0] if k + 1 < len(starts) else len(tips)
+    items = "\n".join(f"    <li>{typo(t)}</li>" for t in tips[start:end])
+    body.append(f'<section>\n  <h2>{html.escape(name)}</h2>\n  <ul class="tiplist">\n{items}\n  </ul>\n</section>')
+body.append('<section><a class="go" href="../#continue">STILL BROKE? START A JOB</a></section>')
+write("tips/index.html", page("../", "1,000 pro tips for phones, PCs, Wi-Fi and consoles",
+      "A thousand short, blunt tech tips: wet phones, slow PCs, Wi-Fi dead zones, scams, consoles, backups, 3D printing and more.", "\n".join(body)))
+
+
+# ---------- home ----------
+raw = ["".join(("\u201c" if (i % 2 == 1) else "\u201d") + seg if i else seg for i, seg in enumerate(t.split('"'))).replace("'", "\u2019") for t in tips]
+asset("tips.txt", "\n".join(raw) + "\n")
+qr = segno.make(EMAIL_QR, error="m", micro=False)
+qr_svg = qr.svg_inline(dark="#0B0620", light=None, border=4, omitsize=True).replace("<svg ", '<svg role="img" aria-label="QR code that starts an email to help@itsbroke.wtf" shape-rendering="crispEdges" ', 1)
+def cup_svg(url):
+    q=segno.make(url,error='q',micro=False)
+    m=[list(r) for r in q.matrix]; n=len(m)
+    bx,by=6,15; ox,oy=bx+4,by+4
+    d=[]
+    for y,row in enumerate(m):
+        x=0
+        while x<n:
+            if row[x]:
+                x0=x
+                while x<n and row[x]: x+=1
+                d.append(f"M{ox+x0} {oy+y}h{x-x0}v1h-{x-x0}z")
+            else: x+=1
+    body=lambda dx,dy:f"{bx+dx},{by+dy} {bx+37+dx},{by+dy} {bx+37+dx},{by+35+dy} {bx+35+dx},{by+37+dy} {bx+2+dx},{by+37+dy} {bx+dx},{by+35+dy}"
+    handle=lambda dx,dy:f'<rect x="{bx+37+dx}" y="{by+8+dy}" width="9" height="4"/><rect x="{bx+42+dx}" y="{by+8+dy}" width="4" height="20"/><rect x="{bx+37+dx}" y="{by+24+dy}" width="9" height="4"/>'
+    steam="".join(f'<rect x="{x+dx}" y="{y}" width="2" height="2"/>' for x in (14,24,34) for dx,y in ((0,9),(2,6),(0,3)))
+    return (f'<svg role="img" aria-label="Coffee cup with a QR code that opens buymeacoffee.com/subpar" shape-rendering="crispEdges" viewBox="0 0 56 60">'
+        f'<g fill="#D6257F"><polygon points="{body(2,2)}"/>{handle(2,2)}<rect x="3" y="55" width="47" height="3"/></g>'
+        f'<g class="steam" fill="#C9BFEA">{steam}</g>'
+        f'<g fill="#FFF6E0"><polygon points="{body(0,0)}"/>{handle(0,0)}</g>'
+        f'<rect x="{bx-1}" y="{by-2}" width="39" height="2" fill="#FFFFFF"/>'
+        f'<rect x="1" y="53" width="47" height="3" fill="#E9D9B4"/>'
+        f'<path fill="#2B1608" d="{"".join(d)}"/></svg>'), q
+cup, _ = cup_svg(TIP_JAR)
+h = read("templates", "home.html")
+for key, val in (("<!--SIZERS-->", "\n".join(f"      <li>{typo(t)}</li>" for t in sorted(tips, key=len)[-6:])),
+                 ("<!--TIP1-->", typo(tips[0])), ("<!--TIP1B-->", typo(tips[0])), ("<!--TOTAL-->", str(len(tips))),
+                 ("<!--QR-->", qr_svg), ("<!--CUP-->", cup), ("<!--LIFE-->", life("")),
+                 ("<!--CSP-->", csp(BOOT)), ("<!--BOOT-->", "<script>" + BOOT + "</script>" + ("\n" + NOINDEX.strip() if DRAFT else "")),
+                 ("<!--ASSETS-->", assets("", "home").replace('data-src="assets/tips.txt"', ""))):
+    assert h.count(key) == 1, key
+    h = h.replace(key, val)
+h = h.replace('data-src="assets/tips.txt"', f'data-src="assets/tips.txt?v={VER["tips.txt"]}"')
+assert " style=" not in h and "<style" not in h, "inline styles would be blocked by the content security policy"
+write("index.html", h)
+
+# ---------- pricing + privacy ----------
+for name in ("pricing", "privacy"):
+    t = read("templates", name + ".html")
+    meta = dict(re.findall(r"<!-- (\w+): (.*?) -->\n", t))
+    write(name + "/index.html", page("../", meta["title"], html.unescape(meta["description"]), re.sub(r"<!-- \w+: .*? -->\n", "", t).strip(), noindex=meta["noindex"] == "yes"))
+
+# ---------- guides ----------
+def inline(s):
+    """Curly quotes for prose, raw text inside `code`, and [[slug|text]] links to other guides."""
+    out = []
+    for i, seg in enumerate(s.split("`")):
+        if i % 2: out.append("<code>" + html.escape(seg, quote=False) + "</code>")
+        else:
+            parts = re.split(r"\[\[([a-z0-9-]+)\|([^\]]+)\]\]", seg)
+            for j in range(0, len(parts), 3):
+                out.append(typo(parts[j]))
+                if j + 2 < len(parts): out.append(f'<a href="../{parts[j+1]}/">{typo(parts[j+2])}</a>')
+    return "".join(out)
+OSN = {"win": ("windows", "WINDOWS"), "mac": ("mac", "MAC"), "linux": ("linux", "LINUX")}
+def blocks_html(lines):
+    out, lst = [], None
+    def close():
+        nonlocal lst
+        if lst: out.append(f"<{lst[0]}>\n" + "\n".join(f"  <li>{x}</li>" for x in lst[1]) + f"\n</{lst[0]}>")
+        lst = None
+    for ln in lines:
+        m = re.match(r"(\d+)\. (.*)", ln)
+        if ln.startswith("- ") or m:
+            kind = "ul" if ln.startswith("- ") else "ol"
+            if not lst or lst[0] != kind: close(); lst = (kind, [])
+            lst[1].append(inline(ln[2:] if kind == "ul" else m.group(2)))
+        else:
+            close(); out.append(f"<p>{inline(ln)}</p>")
+    close()
+    return "\n".join(out)
+def parse_guides(path):
+    guides, cur = [], None
+    for raw in open(path, encoding="utf-8"):
+        ln = raw.rstrip("\n").strip()
+        if not ln: continue
+        if ln.startswith("@ "):
+            slug, cat, title, desc = [x.strip() for x in ln[2:].split(" | ")]
+            cur = {"slug": slug, "cat": cat, "title": title, "desc": desc, "parts": [["", []]], "os": None, "mode": None}
+            guides.append(cur)
+        elif ln in ("[win]", "[mac]", "[linux]"):
+            if cur["os"] is None:
+                cur["os"] = {}; cur["parts"].append(["__os__", []])
+            cur["mode"] = ln[1:-1]; cur["os"][cur["mode"]] = []
+        elif ln == "[end]": cur["mode"] = None
+        elif cur["mode"]: cur["os"][cur["mode"]].append(ln)
+        elif ln.startswith("# "): cur["parts"].append([ln[2:], []])
+        else: cur["parts"][-1][1].append(ln)
+    return guides
+def sentence(t):
+    s = re.sub(r"(^|[.?!] )([a-z])", lambda m: m.group(1) + m.group(2).upper(), t.lower())
+    for a, b in (("steam", "Steam"), ("wi-fi", "Wi-Fi"), ("vpn", "VPN"), (" i ", " I ")): s = s.replace(a, b)
+    return s
+GUIDES = parse_guides(os.path.join(SRC, "content", "guides.txt"))
+CATS = [("SET IT UP", "set-up", "Getting software and gear working properly the first time."),
+        ("USEFUL PC TOOLS", "tools", "What to install, what's already there and what to skip."),
+        ("PRIVACY", "privacy", "Who's watching, and the switches that make them stop."),
+        ("EMAIL", "email", "Less junk, fewer fakes."),
+        ("SECURITY", "security", "Keeping accounts and files yours."),
+        ("HOW-TO", "how-to", "Everyday things nobody ever shows you."),
+        ("FIX + DECIDE", "fix", "When something's already gone wrong.")]
+assert {g["cat"] for g in GUIDES} == {c[0] for c in CATS}, {g["cat"] for g in GUIDES}
+assert len({g["slug"] for g in GUIDES}) == len(GUIDES)
+CHECKED = "UPDATED DECEMBER 2026"
+for gd in GUIDES:
+    assert gd["os"] is None or set(gd["os"]) == {"win", "mac", "linux"}, gd["slug"]
+    catslug = dict((c[0], c[1]) for c in CATS)[gd["cat"]]
+    out = [f'<section><p class="meta"><a href="../#{catslug}">{html.escape(gd["cat"])}</a> &nbsp; {CHECKED}</p><h1>{html.escape(gd["title"])}</h1>']
+    intro = blocks_html(gd["parts"][0][1])
+    out.append(intro)
+    if gd["os"]: out.append('<p class="jump">Jump to your system: <a href="#windows">WINDOWS</a> <a href="#mac">MAC</a> <a href="#linux">LINUX</a></p>')
+    out.append("</section>")
+    words = len(re.sub(r"<[^>]+>", " ", intro).split())
+    for head, lines in gd["parts"][1:]:
+        if head == "__os__":
+            out.append('<section>\n<h2>ON YOUR SYSTEM</h2>\n<div class="os">')
+            for k in ("win", "mac", "linux"):
+                b = blocks_html(gd["os"][k]); words += len(re.sub(r"<[^>]+>", " ", b).split())
+                out.append(f'<div id="{OSN[k][0]}">\n<h3>{OSN[k][1]}</h3>\n{b}\n</div>')
+            out.append("</div>\n</section>")
+        else:
+            b = blocks_html(lines); words += len(re.sub(r"<[^>]+>", " ", b).split())
+            out.append(f"<section>\n<h2>{html.escape(head)}</h2>\n{b}\n</section>")
+    out.append('<section><p><a href="../">All guides</a></p><a class="go" href="../../#continue">RATHER HAND IT OFF? START A JOB</a></section>')
+    gd["words"] = words
+    write(f'guides/{gd["slug"]}/index.html', page("../../", sentence(gd["title"]), gd["desc"], "\n".join(out)))
+G = [(gd["slug"],) for gd in GUIDES]
+idx = ['<section><h1>GUIDES</h1><p class="lede">Plain-language how-tos for Windows, Mac and Linux. No sign-up and no fluff.</p>\n<p class="cats">'
+       + " ".join(f'<a href="#{slug}">{html.escape(name)}</a>' for name, slug, _ in CATS) + "</p></section>"]
+for name, slug, blurb in CATS:
+    cards = "\n".join(f'  <li><a href="{gd["slug"]}/">{html.escape(gd["title"])}</a><p>{typo(gd["desc"])}</p></li>' for gd in GUIDES if gd["cat"] == name)
+    idx.append(f'<section id="{slug}">\n<h2>{html.escape(name)}</h2>\n<p>{typo(blurb)}</p>\n<ul class="cards">\n{cards}\n</ul>\n</section>')
+write("guides/index.html", page("../", "Tech guides for Windows, Mac and Linux",
+      "Free how-to guides: setting up Steam and controllers, useful PC tools, privacy, email, security, backups and everyday fixes, with Windows, Mac and Linux steps.", "\n".join(idx)))
+print(len(GUIDES), "guides;", sum(g["words"] for g in GUIDES), "words;", {g["slug"]: g["words"] for g in GUIDES})
+
+# ---------- terms + 404 ----------
+T = [("USING THIS SITE", ["Read it, share it, link to it. It's free.",
+        "The tips and guides are general information. They aren't advice about your particular device, and following them is at your own risk.",
+        "If you're not sure, ask before you open something up."]),
+     ("REPAIR WORK", ["Every job gets its own quote. The price, the timeline and any warranty are agreed with you before work starts.",
+        "This page is not that agreement. It only covers the website."]),
+     ("THE TIP JAR", ["Tips through Buy Me a Coffee are voluntary gifts, not payment for work.",
+        "They're handled on Buy Me a Coffee's site under its own terms."]),
+     ("WHO OWNS WHAT", ["The words, design, artwork and music on this site belong to Hooked & Loaded LLC. Please don't republish them wholesale without asking.",
+        "Product and company names mentioned here are trademarks of their owners. It's Broke is independent and isn't affiliated with or endorsed by any of them."]),
+     ("LINKS AND ADS", ["Links and ads that lead to other sites aren't endorsements. Those sites have their own terms and privacy policies."]),
+     ("CHANGES", ["If these terms change, the date at the top changes with them. Questions go to help@itsbroke.wtf."])]
+tb = ['<section><h1>TERMS OF SERVICE</h1><p class="lede">Last updated December 24, 2026. The short, plain version of the rules for using this website.</p></section>']
+for name, items in T:
+    tb.append(f"<section>\n<h2>{name}</h2>\n<ul>\n" + "\n".join(f"  <li>{typo(i)}</li>" for i in items) + "\n</ul>\n</section>")
+tb.append('<section>\n<h2>PRIVACY</h2>\n<p>What this site does and doesn&rsquo;t collect is on the <a href="../privacy/">privacy page</a>.</p>\n</section>')
+write("terms/index.html", page("../", "Terms of service", "Plain-language terms for using itsbroke.wtf.", "\n".join(tb)))
+write("404.html", page("/", "Page not found",  "That page doesn't exist.",
+      '<section class="e404"><h1>GAME OVER</h1><p class="lede">Error 404. That page is broke, and not the fixable kind. It either moved or never existed.</p><a class="go" href="/">CONTINUE FROM THE START</a></section>'))
+
+# ---------- sitemap + robots ----------
+urls = ["", "tips/", "guides/"] + [f"guides/{g[0]}/" for g in G] + ["privacy/", "terms/"]
+if not DRAFT:
+  write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+        "\n".join(f"  <url><loc>https://itsbroke.wtf/{u}</loc></url>" for u in urls) + "\n</urlset>\n")
+  write("robots.txt", "User-agent: *\nAllow: /\nDisallow: /backup/\n\nSitemap: https://itsbroke.wtf/sitemap.xml\n")
+if DRAFT:
+    os.remove(os.path.join(OUT, "404.html"))
+print(len(tips), "tips,", len(GUIDES), "guides,", sum(len(f) for _, _, f in os.walk(OUT)), "files in dist/", "(draft)" if DRAFT else "")
