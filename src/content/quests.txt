@@ -27,6 +27,9 @@
 - [[wet-phone|My phone got wet. Now what?]]
 - [[loud-console|Why your console sounds like a jet]]
 - [[fix-or-replace|Fix it or replace it?]]
+- [[phone-battery|Make a phone battery last]]
+- [[slow-computer|Why is my computer so slow?]]
+- [[recover-files|I deleted the wrong file]]
 
 @ CUSTOM PCS | CUSTOM_PC | Built around your budget and your games.
 # WHAT YOU GET
@@ -55,6 +58,8 @@ Your budget, the games or work it has to handle, and any parts you already have.
 - [[check-specs|Find out what's inside your computer]]
 - [[new-computer|The first hour with a new computer]]
 - [[steam-setup|Set up Steam the right way]]
+- [[windows-10|Still on Windows 10? Your options]]
+- [[slow-computer|Why is my computer so slow?]]
 
 @ HOME NETWORK | HOME_NETWORK | Strong Wi-Fi in every room. Ads blocked everywhere.
 # WHAT YOU GET
@@ -84,6 +89,8 @@ Your internet plan's speed, the router's login if you know it, and a rough sketc
 # READ UP
 - [[wifi-dead-zones|Fix Wi-Fi dead zones before you buy anything]]
 - [[browser-privacy|Make your browser stop following you]]
+- [[router-security|Lock down your router]]
+- [[printer-trouble|When the printer won't print]]
 
 @ PRIVACY + SAFETY | PRIVACY_SAFETY | Accounts locked down. Scams spotted.
 # WHAT YOU GET
@@ -116,6 +123,8 @@ The devices you use every day and a list of the accounts you care about most.
 - [[spot-phishing|How to spot a fake email]]
 - [[hacked|I think I got hacked. What now?]]
 - [[backups|Back up your computer before you need to]]
+- [[spot-ai-fakes|Spot AI fakes and cloned voices]]
+- [[new-phone|Move to a new phone]]
 
 @ MINECRAFT SERVERS | MC_SERVER | Your own world, always on, friends only.
 # WHAT YOU GET
@@ -139,6 +148,9 @@ The devices you use every day and a list of the accounts you care about most.
 - On a kids' server the whitelist isn't optional.
 # BRING
 How many players, which edition, and whether you're after peaceful building or total chaos.
+# READ UP
+- [[minecraft-server|Before you start a Minecraft server]]
+- [[game-lag|Why is my game lagging?]]
 
 @ RETRO GAMES | RETRO_BOX | Every classic you own in one box under the TV.
 # WHAT YOU GET
@@ -161,6 +173,7 @@ You bring the games. I set the box up to play what you own. I don't supply game 
 The systems you grew up on, how many people play at once, and which TV it's going on.
 # READ UP
 - [[controller-on-pc|Use a console controller on your computer]]
+- [[retro-tv|Make old consoles look right on a new TV]]
 
 @ AI SETUP | AI_SETUP | The right tools, set up and explained.
 # WHAT YOU GET
@@ -185,6 +198,9 @@ The systems you grew up on, how many people play at once, and which TV it's goin
 - Free plans are fine for trying it out. Paying makes sense once it saves you an hour a week.
 # BRING
 Two or three jobs you wish took less time.
+# READ UP
+- [[better-ai-answers|Get better answers out of AI]]
+- [[spot-ai-fakes|Spot AI fakes and cloned voices]]
 
 @ CODING | CODING | Small programs that do the boring part for you.
 # WHAT YOU GET
@@ -215,6 +231,8 @@ You don't have to pick. This is what's under the hood.
 No cheats, no spam, no spying on anyone, and nothing that breaks the rules of the site it talks to.
 # BRING
 The steps you do by hand now, in order, and a sample of the files with anything private taken out.
+# READ UP
+- [[first-script|Write your first useful script]]
 
 @ WEBSITES | WEBSITES | Fast, good-looking sites. You're on one.
 # WHAT YOU GET
@@ -242,6 +260,7 @@ The steps you do by hand now, in order, and a sample of the files with anything 
 What the site has to do, three sites you like, your logo if you have one, and any logins you can find.
 # READ UP
 - [[passwords-2fa|Passwords, passkeys and two-step login]]
+- [[own-domain|Own your web address the right way]]
 
 @ 3D PRINTING | 3D_PRINT | Parts nobody sells anymore, up to 300 mm a side.
 # WHAT YOU GET
@@ -269,6 +288,9 @@ Filament is the plastic the part is printed from. This printer is enclosed and r
 - Not every material is on hand every day. Ask, and I'll tell you what's loaded and what needs ordering.
 # BRING
 A link to a model, a model file, or a photo with measurements. For a replacement, bring the broken piece too, even if it's in three parts.
+# READ UP
+- [[pick-filament|Which 3D printing plastic do I need?]]
+- [[find-models|Find a 3D model that will print]]
 
 @ GLASS + PLANTS | GLASS_PLANTS | Hand-blown glass and house plants. Things without a plug.
 # WHAT YOU GET
@@ -290,3 +312,5 @@ A link to a model, a model file, or a photo with measurements. For a replacement
 - Got pets? Some common house plants can make them sick. Look yours up on the [[https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants|ASPCA plant list]], or ask me before you choose.
 # BRING
 Who it's for, where it's going, and how much sun that spot gets.
+# READ UP
+- [[winter-plants|Keep house plants alive through winter]]

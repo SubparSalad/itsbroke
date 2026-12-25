@@ -172,7 +172,11 @@ def blocks_html(lines):
         nonlocal lst
         if lst: out.append(f"<{lst[0]}>\n" + "\n".join(f"  <li>{x}</li>" for x in lst[1]) + f"\n</{lst[0]}>")
         lst = None
-    for ln in lines:
+    code = []
+    for ln in list(lines) + [None]:
+        if ln is not None and ln.startswith("| "): code.append(html.escape(ln[2:].rstrip(), quote=False)); continue
+        if code: close(); out.append('<pre tabindex="0"><code>' + "\n".join(code) + "</code></pre>"); code = []
+        if ln is None: break
         m = re.match(r"(\d+)\. (.*)", ln)
         if ln.startswith("- ") or m:
             kind = "ul" if ln.startswith("- ") else "ol"
@@ -185,7 +189,7 @@ def blocks_html(lines):
 def parse_guides(path):
     guides, cur = [], None
     for raw in open(path, encoding="utf-8"):
-        ln = raw.rstrip("\n").strip()
+        ln = raw.rstrip("\n") if raw.startswith("| ") else raw.strip()      # "| " starts a line of code: keep its indent
         if not ln: continue
         if ln.startswith("@ "):
             slug, cat, title, desc = [x.strip() for x in ln[2:].split(" | ")]
@@ -202,7 +206,8 @@ def parse_guides(path):
     return guides
 def sentence(t):
     s = re.sub(r"(^|[.?!] )([a-z])", lambda m: m.group(1) + m.group(2).upper(), t.lower())
-    for a, b in (("steam", "Steam"), ("wi-fi", "Wi-Fi"), ("vpn", "VPN"), (" i ", " I ")): s = s.replace(a, b)
+    for a, b in (("steam", "Steam"), ("wi-fi", "Wi-Fi"), ("vpn", "VPN"), (" i ", " I "), ("windows", "Windows"), ("minecraft", "Minecraft"), ("dakota", "Dakota"), ("3d", "3D")): s = s.replace(a, b)
+    s = re.sub(r"\b(ai|tv|pc)\b", lambda m: m.group(1).upper(), s, flags=re.I)
     return s
 GUIDES = parse_guides(os.path.join(SRC, "content", "guides.txt"))
 CATS = [("SET IT UP", "set-up", "Getting software and gear working properly the first time."),
@@ -211,7 +216,10 @@ CATS = [("SET IT UP", "set-up", "Getting software and gear working properly the 
         ("EMAIL", "email", "Less junk, fewer fakes."),
         ("SECURITY", "security", "Keeping accounts and files yours."),
         ("HOW-TO", "how-to", "Everyday things nobody ever shows you."),
-        ("FIX + DECIDE", "fix", "When something's already gone wrong.")]
+        ("FIX + DECIDE", "fix", "When something's already gone wrong."),
+        ("GAMES", "games", "Less lag, better pictures, fewer creepers in the living room."),
+        ("MAKE + GROW", "make", "Plastic, plants and things without a login."),
+        ("WEB, CODE + AI", "code", "Make the computer do some of the work.")]
 assert {g["cat"] for g in GUIDES} == {c[0] for c in CATS}, {g["cat"] for g in GUIDES}
 assert len({g["slug"] for g in GUIDES}) == len(GUIDES)
 CHECKED = "UPDATED DECEMBER 2026"
@@ -244,7 +252,7 @@ for name, slug, blurb in CATS:
     cards = "\n".join(f'  <li><a href="{gd["slug"]}/">{html.escape(gd["title"])}</a><p>{typo(gd["desc"])}</p></li>' for gd in GUIDES if gd["cat"] == name)
     idx.append(f'<section id="{slug}">\n<h2>{html.escape(name)}</h2>\n<p>{typo(blurb)}</p>\n<ul class="cards">\n{cards}\n</ul>\n</section>')
 write("guides/index.html", page("../", "Tech guides for Windows, Mac and Linux",
-      "Free how-to guides: setting up Steam and controllers, useful PC tools, privacy, email, security, backups and everyday fixes, with Windows, Mac and Linux steps.", "\n".join(idx)))
+      "Free how-to guides: slow computers, printers, phones, privacy, scams, backups, games, 3D printing, house plants, first scripts and AI, with Windows, Mac and Linux steps.", "\n".join(idx)))
 print(len(GUIDES), "guides;", sum(g["words"] for g in GUIDES), "words;", {g["slug"]: g["words"] for g in GUIDES})
 
 # ---------- home ----------

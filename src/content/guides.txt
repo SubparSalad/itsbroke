@@ -679,3 +679,523 @@ If the repair costs less than about half of what a comparable replacement would,
 - Cheap laptops whose repair costs more than the laptop did.
 # ASK FIRST
 Get a price before anyone opens it up. I'll tell you if it isn't worth fixing, and that part is free.
+
+@ new-phone | SET IT UP | MOVE TO A NEW PHONE WITHOUT LOSING ANYTHING | What to back up, what doesn't copy over by itself, and when it's safe to wipe the old iPhone or Android phone.
+Copying photos and contacts is the easy part now. What people lose is the stuff that doesn't copy: login codes, chat history and the one app that was tied to the old phone.
+# BEFORE YOU TOUCH THE NEW ONE
+1. Update the old phone and charge both past half.
+2. Run a full backup. iPhone: Settings, then your name, then iCloud, then iCloud Backup. Android: Settings, then search for "backup."
+3. Open your authenticator app and find its transfer or export option. This is the big one. Without it you can lock yourself out of everything else.
+4. Back up chat apps from inside the app. WhatsApp and Signal each have their own transfer step.
+5. Check that your photos really are in the cloud or on a computer. Look for one you took this week.
+# MAKE THE MOVE
+- iPhone to iPhone: set the two side by side and follow the prompt. Moving straight from phone to phone brings over more than restoring from the cloud.
+- Android to Android: use the copy step during setup, with a cable if you have one. Samsung's Smart Switch does more between Galaxy phones.
+- Android to iPhone: Apple's Move to iOS app. iPhone to Android: a cable and the setup screen.
+- Do it on Wi-Fi, plugged in, when you don't need either phone for a couple of hours.
+# THINGS THAT DON'T COPY
+- Bank and payment apps. You sign in again and add your cards again.
+- Some authenticator codes, if you skipped step 3.
+- eSIM service. Your carrier app or the setup screen moves it, and it only lives on one phone at a time.
+- Watches and earbuds. Unpair from the old phone, pair with the new one.
+# KEEP THE OLD PHONE FOR TWO WEEKS
+Don't wipe it the same day. Something always turns out to be missing, and the old phone is the only copy.
+# THEN WIPE IT PROPERLY
+1. iPhone: sign out of your Apple Account so Find My lets go of it, then Settings, General, Transfer or Reset iPhone, Erase All Content and Settings.
+2. Android: remove your Google account first, then factory reset. Skip that and the next owner gets locked out.
+3. Take out the SIM and any memory card.
+# READ NEXT
+- [[passwords-2fa|Passwords, passkeys and two-step login]]
+
+@ move-files | HOW-TO | MOVE FILES BETWEEN A PHONE AND A COMPUTER | The quickest ways to get photos and files between an iPhone or Android phone and a Windows PC, Mac or Linux machine.
+Emailing photos to yourself works, but it shrinks them and it's slow. There's a better way for every pairing.
+# THE ONE THAT WORKS ON EVERYTHING
+[[https://localsend.org|LocalSend]] is free, runs on every phone and computer, and sends files straight across your own Wi-Fi. No account, no cloud and no cable. Both devices have to be on the same network.
+# A CABLE FOR THE BIG JOBS
+A few hundred photos or a long video goes faster over a wire. Use the cable that came with the phone, because plenty of others only charge.
+- Android: plug in, pull down the notifications, tap the USB one and choose File transfer.
+- iPhone: plug in, unlock it, and tap Trust.
+[win]
+- Android: Quick Share for Windows sends wirelessly both ways. By cable, the phone shows up in File Explorer. Photos are in the `DCIM` folder.
+- iPhone: open the Photos app and choose Import, or install iCloud for Windows to keep them in step.
+- iPhone photos that won't open are usually HEIC files. On the phone, under Settings, Apps, Photos, set the transfer option to Automatic and they'll come across as JPEG.
+[mac]
+- iPhone: AirDrop, for anything. If the phone doesn't show up, set AirDrop to Everyone for 10 Minutes on both ends.
+- iPhone by cable: use the Photos app for pictures and Finder for everything else.
+- Android: some newer phones can send to AirDrop straight from Quick Share. For the rest, LocalSend is the least fuss. macOS doesn't open Android storage by itself.
+[linux]
+- Android by cable: it opens in your file manager like a USB drive. Photos are in `DCIM`.
+- [[https://kdeconnect.kde.org|KDE Connect]] pairs the phone with the desktop for files, the clipboard and notifications. It works outside KDE too.
+- iPhone: photos usually show up by cable once you tap Trust. LocalSend covers the rest.
+[end]
+# DON'T MOVE, COPY
+Copy the files, open a few on the other end, and only then delete the originals. A cable that wiggles loose halfway through a move can cost you both copies.
+# PUBLIC PLACES
+Turn AirDrop and Quick Share back to Contacts Only when you're done. Strangers can send you things otherwise, and some of them do.
+
+@ phone-battery | HOW-TO | MAKE A PHONE BATTERY LAST | What really drains a phone, which battery habits matter, and how to tell when the battery itself is worn out.
+Two different problems get called "bad battery." One is a phone that's working too hard. The other is a battery that's worn out. Settings fix the first and never fix the second.
+# FIND OUT WHICH ONE YOU HAVE
+- iPhone: Settings, then Battery, then Battery Health. Below 80 percent maximum capacity, it's worn.
+- Samsung: the Samsung Members app has a battery test under Diagnostics. Other Android phones: search Settings for "battery health."
+- Signs of a worn battery on any phone: it dies at 20 percent, it drops in big jumps, or it shuts off in the cold and comes back when it warms up.
+# WHAT ACTUALLY DRAINS IT
+- The screen. Turn on auto-brightness and shorten the time before it sleeps. This beats every other setting.
+- Weak signal. A phone hunting for a tower burns battery all day. On a long rural drive, airplane mode saves more than anything.
+- One greedy app. The battery page lists them in order. If something you barely use is near the top, limit it or remove it.
+- Location set to Always. Most apps only need it While Using.
+# WHAT DOESN'T HELP
+- Swiping apps closed. They have to load all over again, which costs more.
+- "Battery saver" apps from the store. They're ads with a green icon.
+- Draining it to zero "to train it." That was true of batteries from the 1990s. It wears out the ones we have now.
+# HABITS THAT MAKE IT LAST YEARS
+- Heat is the killer. Don't charge it under a pillow, on a dashboard or in the sun.
+- Living between about 20 and 80 percent is easiest on it. Turn on the 80 percent limit or optimized charging and forget about it.
+- Overnight charging is fine with that on.
+# COLD WEATHER
+Cold doesn't ruin a battery, it puts it to sleep. Keep the phone in an inside pocket. If it's frozen, let it warm up before you plug it in. Charging a frozen battery is what does the damage.
+# IF THE BACK IS LIFTING
+A screen or back panel that's bulging means the battery is swelling. Stop using it, don't charge it, don't press on it, and keep it away from anything that burns. That one needs to come out, and not with a kitchen knife.
+
+@ windows-10 | FIX + DECIDE | STILL ON WINDOWS 10? HERE ARE YOUR OPTIONS | Windows 10 support has ended, but free security updates run to October 2027. How to get them, and what to do after that.
+Regular Windows 10 support ended on October 14, 2025. Your computer didn't stop working that day, and you don't have to throw it out. You do have to pick one of these.
+# FIRST, GET THE EXTRA UPDATES
+Microsoft's Extended Security Updates cover home computers until October 12, 2027. That was stretched by a year in June 2026, so older articles have the wrong date.
+1. Open Settings, then Update & Security, then Windows Update.
+2. Install everything it offers. The computer has to be on version 22H2.
+3. Look for the enroll link on that same page and follow it.
+4. You'll need a Microsoft account. Syncing your PC settings makes it free. If you'd rather not sync, it's a one-time $30, and one sign-up covers up to 10 computers.
+Already enrolled? It carries on by itself.
+# OPTION 1: MOVE TO WINDOWS 11
+Free, if the computer qualifies. Microsoft's PC Health Check app gives you a yes or no with the reason. A common "no" is a security chip called TPM that's there but switched off, and that's a setting, not a new computer.
+# OPTION 2: PUT LINUX ON IT
+An older machine that Windows 11 turned down can run [[https://linuxmint.com|Linux Mint]] happily for years. It's free, it looks familiar, and it handles the web, email, video and documents. You can try it from a USB stick without changing anything. Check first if you depend on one particular Windows program.
+# OPTION 3: REPLACE IT
+Makes sense if it's slow as well as old. Before you do, see whether it's only slow because it still has a spinning hard drive. That's a much smaller job than a new computer.
+# WHAT NOT TO DO
+- Don't use a hacked-up installer that skips the requirements on a computer you care about. Microsoft can stop updating those whenever it likes.
+- Don't pay a pop-up that says your Windows has expired. It hasn't. That's a scam.
+- Don't start any of this without a [[backups|backup]].
+
+@ slow-computer | FIX + DECIDE | WHY IS MY COMPUTER SO SLOW? | How to find the one thing slowing down a Windows PC, Mac or Linux machine, in the right order, before you spend money.
+A slow computer nearly always has one bottleneck. Find that and fix it. Everything else is guessing.
+# START HERE
+1. Restart it. Not shut the lid, restart. If that fixes it for a day or two, a program is leaking memory and you've learned something.
+2. Is it the computer or the internet? If typing in a document is fine and only the web drags, go look at [[wifi-dead-zones|your Wi-Fi]].
+3. Check free space. Under about 10 percent free, everything suffers. [[disk-space|Here's what's safe to clear]].
+4. Look at what's busy, using the steps for your system below.
+# READ THE NUMBERS
+- Disk stuck at 100 percent: probably an old spinning hard drive. Swapping it for a solid-state drive is the best upgrade an old computer can get.
+- Memory nearly full with a few tabs open: not enough memory, or a browser extension gone feral.
+- Processor pinned with nothing open: something in the background. Look at its name before you panic. Updates and virus scans do this and then stop.
+- All of it low and it's still slow when it's hot: dust. It's slowing itself down to keep from cooking.
+[win]
+- Press Ctrl + Shift + Esc for Task Manager. Click the CPU, Memory and Disk headings to sort by the worst offender.
+- The Startup apps tab shows what launches with the computer. Disable anything you don't need the minute it turns on. That's not uninstalling, so it's safe to experiment.
+- Settings, then System, then Storage tells you what's full.
+- One antivirus only. The built-in one is enough.
+[mac]
+- Open Activity Monitor from Spotlight. Sort by CPU, then by Memory, and look at the memory pressure graph. Green is fine, red is the problem.
+- System Settings, then General, then Login Items. Trim both lists.
+- Right after a big update, a Mac is slow for a day while it re-indexes. Leave it plugged in overnight before you judge it.
+[linux]
+- Run `htop`, or open System Monitor. Sort by memory, then by processor.
+- `systemd-analyze blame` lists what's holding up startup, slowest first.
+- On an old machine, a lighter desktop such as Xfce makes more difference than any tweak.
+[end]
+# WHAT TO SKIP
+Registry cleaners, "PC boosters" and memory optimizers. They don't fix any of the things on this page.
+# WHEN IT'S THE HARDWARE
+Clicking noises, files that vanish or freezes that get worse by the week mean a drive on its way out. Stop tuning and [[backups|copy your files off]] today.
+
+@ printer-trouble | FIX + DECIDE | WHEN THE PRINTER WON'T PRINT | Fix a printer that's offline, stuck or ignoring you on Windows, Mac and Linux, starting with the fixes that work most often.
+Printers are the one gadget everybody hates equally. The good news: it's nearly always one of three things, and none of them is the printer.
+# THE BIG THREE
+1. A stuck job. One bad page at the front of the line blocks everything behind it. Clear the queue, then try again.
+2. It moved. Your router handed the printer a new address and the computer is still shouting at the old one. Turn off the router, then the printer, then turn them back on in that order.
+3. Wrong printer. Computers collect ghosts. If you see "Copy 1" in the list, that's the one that works and the other is the ghost, or the other way around.
+# IF IT'S ON WI-FI
+- Most printers only use the 2.4 GHz band. If you changed the Wi-Fi name or password, the printer has no idea. Reconnect it from its own screen.
+- Phone and printer have to be on the same network, and not the guest one.
+- Print the network page from the printer's menu. If it says it's not connected, stop blaming the computer.
+[win]
+- Settings, then Bluetooth & devices, then Printers & scanners. Pick the printer, open the queue and cancel everything.
+- Jobs that refuse to die: press the Windows key, type `services`, open it, find Print Spooler, then right-click and Restart.
+- Still offline? Remove the printer and add it again.
+[mac]
+- System Settings, then Printers & Scanners, then the printer, then Printer Queue. Delete the stuck jobs and press Resume if it's paused.
+- The big hammer: Control-click the printer list and choose Reset printing system. It removes every printer, so you add yours back after.
+- When adding it, pick AirPrint for the driver unless you need something special.
+[linux]
+- Most network printers from the last ten years work without a driver. Add it from Printers in Settings.
+- For the full controls, open `localhost:631` in a browser. That's the print system's own page, running on your machine.
+- HP: install the `hplip` package. It covers nearly all of them, scanner included.
+[end]
+# STREAKS AND FADED PAGES
+- Inkjet: run one head cleaning, wait ten minutes, then print a test page. Running it five times in a row only drains the ink.
+- An inkjet that sits for months dries out. Print one color page every week or two.
+- Laser: gently rock the toner cartridge side to side to get the last of it.
+# DRIVERS
+Get them from the printer maker's own site. Searching for "printer driver" or "printer support" turns up fake help lines that want to connect to your computer. The real ones don't call you.
+
+@ recover-files | FIX + DECIDE | I DELETED THE WRONG FILE. CAN I GET IT BACK? | Where deleted files go on Windows, Mac, Linux, phones and cloud drives, and what to stop doing so you don't lose them for good.
+Usually yes, if you stop and look in the right places first. A deleted file sits there until something else gets written over it, so the less you do now, the better your odds.
+# STOP FIRST
+- Don't install anything on that drive, don't download anything to it, and don't keep taking pictures on that memory card.
+- If the drive is clicking, grinding or vanishing, turn it off. Every minute it runs makes the recovery harder. No software fixes that.
+# LOOK IN THE EASY PLACES
+- The Recycle Bin or Trash.
+- The app you made it in. Office, Photoshop and most editors keep unsaved versions.
+- The cloud's own trash. OneDrive, Google Drive, Dropbox and iCloud keep deleted files for about 30 days. Check on the website, not the app.
+- Phone photos: both iPhone and Android have a Recently Deleted or Trash album, also about 30 days.
+- Your email. If you ever sent it to anyone, there's a copy.
+[win]
+- Right-click the folder it was in, choose Properties, then Previous Versions. If File History was on, there's your file.
+- Microsoft's own Windows File Recovery is free in the Microsoft Store. It's a typed command, `winfr`, and it must save to a different drive than the one it's searching.
+[mac]
+- Open the folder it was in, then open Time Machine and scroll back.
+- Even without the backup drive plugged in, a Mac often keeps a day or so of local snapshots. It's worth looking.
+[linux]
+- Files deleted in the file manager are in `~/.local/share/Trash`. Files removed with `rm` skipped it.
+- Timeshift restores system files. It leaves your home folder out unless you changed that.
+[end]
+# RECOVERY SOFTWARE
+[[https://www.cgsecurity.org/wiki/PhotoRec|PhotoRec]] is free, honest and ugly, and it runs on everything. It works well on memory cards and USB sticks. File names are usually lost, so expect a pile to sort through.
+On a solid-state drive the odds are poor. They clean up deleted space by themselves, often within minutes.
+# WHAT NOT TO PAY FOR
+Programs that scan for free, show you your files, then ask for money before they'll save them. Sometimes they work. Try the free ones first.
+# IF IT MATTERS
+Wedding photos or a business's books on a failing drive are one-shot jobs. Unplug it and leave it alone until someone who knows drives has looked. Then set up a [[backups|backup]] so there isn't a second time.
+
+@ router-security | SECURITY | LOCK DOWN YOUR ROUTER | Ten minutes of router settings that keep strangers out of your home network, and how to tell when a router is too old to trust.
+Everything in the house goes through one box that nobody has logged in to since the day it was installed. Give it ten minutes a year.
+# GET IN
+1. Use the router maker's app if there is one. Otherwise look for the address on the sticker. It's often `192.168.1.1` or `192.168.0.1`, typed into a browser at home.
+2. The sticker also has the first login. If that still works, so would anybody else's guess.
+# CHANGE THESE, IN THIS ORDER
+1. The admin password. It's not the Wi-Fi password. It's the one that controls the router.
+2. Updates. Turn on automatic ones, or check now if there's no such switch.
+3. Wi-Fi security: WPA3, or WPA2/WPA3 mixed if something old won't connect. Never WEP, and never open.
+4. The Wi-Fi password. Three or four random words are strong and easy to read out loud to a guest.
+5. Remote management, sometimes called WAN access. Off.
+6. WPS, the push-button joining. Off.
+# USE THE GUEST NETWORK
+Put visitors on it, and the smart stuff too: TVs, plugs, cameras and anything cheap with an app. If one of them gets broken into, it can't see your computers.
+# SEE WHO'S THERE
+The device list shows everything connected. Names are cryptic, so turn Wi-Fi off on your phone and see what disappears. Can't place one? Change the Wi-Fi password and see what complains.
+# WHEN TO RETIRE IT
+- Search the maker's site for your model. If it says end of life or end of support, it gets no more fixes, and old routers are what criminals go looking for.
+- If the best security it offers is plain WPA2 from 2014, it's due.
+- Rented from the internet company? Ask them for a current one. That's what the rent is for.
+# GOOD TO KNOW
+- Hiding the network name doesn't hide it. It only annoys you.
+- A factory reset puts the sticker password back. Do that with any used router, then start at step 1.
+
+@ spot-ai-fakes | SECURITY | SPOT AI FAKES AND CLONED VOICES | How scammers use AI to fake voices, videos, photos and stores, and the one habit that beats all of it.
+You can't reliably spot a good fake by looking anymore. Counting fingers stopped working. So don't judge the picture. Judge the request.
+# THE HABIT THAT BEATS ALL OF IT
+Hang up, and call back on a number you already had. Not the number that called, not one they give you, and not one in the message. It works on a fake grandson, a fake bank and a fake boss.
+# THE FAMILY CODE WORD
+Pick a word tonight that only your family knows. Someone calls crying and needs money? Ask for the word. A few seconds of someone's voice from a video is enough to copy it, but a copy doesn't know the word.
+# WHAT A SCAM SOUNDS LIKE
+- It's urgent. There's no time to check with anyone.
+- It's secret. "Don't tell Mom."
+- It wants money you can't take back: gift cards, crypto, a wire or a payment app.
+- It moves you somewhere else, like off the dating site and onto a private chat.
+Any two of those together and the answer is no, no matter how real it sounds.
+# VIDEO CALLS
+Faces can be faked live now. If money comes up, ask them to do something odd: turn all the way sideways, or wave a hand in front of their face. Then call back anyway.
+# FAKE STORES AND ADS
+- A famous person selling an investment in a video ad didn't make that video.
+- Search the store's name with the word "scam," and look at how old the site is on [[https://lookup.icann.org|ICANN's lookup page]]. A "family business since 1987" with a three-week-old address isn't one.
+- Pay by credit card. It's the easiest money to get back.
+# CHECK A PICTURE
+Use a reverse image search such as [[https://tineye.com|TinEye]] or Google Lens to see where it came from first. For news, see whether anyone else is reporting it. "AI detector" sites are wrong too often to trust in either direction.
+# IF YOU ALREADY PAID
+Call the bank or card company first, right now. Then report it at [[https://reportfraud.ftc.gov|reportfraud.ftc.gov]]. Nobody who contacts you offering to get the money back is real. And tell someone. These work on smart people every day.
+
+@ game-lag | GAMES | WHY IS MY GAME LAGGING? | Tell network lag from low frame rate on a PC, Mac, Linux machine or console, and fix the right one.
+"Lag" is two problems wearing one hat. Buying a faster computer won't fix the internet, and buying faster internet won't fix the computer. Work out which one you have.
+# WHICH ONE IS IT?
+- Everyone else jumps around, shots land late, and you snap back to where you were: that's the network.
+- The whole picture stutters or feels like a slideshow, even in single player: that's the machine.
+- The picture is smooth but the controls feel late: that's the TV. Turn on Game Mode.
+# FIX THE NETWORK
+1. Use a cable. It's the best fix on this page, and nothing else is close.
+2. If you can't, use the 5 or 6 GHz Wi-Fi and get the console out from behind the TV.
+3. Find who's hogging. One game update or a camera uploading to the cloud can ruin it for the house.
+4. Pick the nearest server region. Distance is delay, and no setting beats it.
+5. Run the [[https://www.waveform.com/tools/bufferbloat|bufferbloat test]]. A bad grade means your connection falls apart when it's busy. A router with smart queues, or SQM, fixes that.
+Ping matters more than speed. Games use very little data. A steady 40 ms on a slow plan beats a jumpy 20 on a fast one.
+# FIX THE FRAME RATE
+1. Lower shadows first, then resolution. They cost the most for the least.
+2. Close the browser. Forty tabs count as a program.
+3. Clean out the dust. A hot computer slows itself down.
+4. On a laptop, plug it in. Many slow themselves down on battery.
+[win]
+- Watch the line: open Terminal and run `ping -t 1.1.1.1` while you play. Big jumps or "timed out" is your problem, caught in the act. Ctrl + C stops it.
+- Update the graphics driver from the card maker.
+- Desktop with a graphics card? Make sure the monitor cable is plugged into the card and not the motherboard. It happens more than anyone admits.
+[mac]
+- Run `networkQuality` in Terminal. It measures speed and how the line holds up when it's busy.
+- Turn on Game Mode by running the game full screen.
+- Lower the resolution before anything else. Those screens have far more pixels than most games need.
+[linux]
+- `mtr 1.1.1.1` shows every hop, so you can see whether the trouble starts in your house or past it.
+- Turn on the performance overlay in Steam's settings to see the frame rate and what's holding it back.
+- Try another Proton version before you blame the hardware.
+[end]
+# ON A CONSOLE
+Run the built-in network test and look at packet loss, not only the speed. Anything above zero that keeps coming back is a line or Wi-Fi problem, and a call to your provider if it does it on a cable too.
+
+@ retro-tv | GAMES | MAKE OLD CONSOLES LOOK RIGHT ON A NEW TV | Why old game consoles look blurry and feel slow on a modern TV, and what to buy or avoid to fix it.
+That old console didn't get worse. It was built for a glass tube, and a flat TV doesn't know what to do with the signal. Some of this is free to fix.
+# FREE FIXES FIRST
+1. Turn on Game Mode for that input. It cuts the delay between the button and the screen.
+2. Set the picture to 4:3, not stretched. Mario isn't supposed to be that wide.
+3. Turn sharpness and motion smoothing all the way down.
+4. Try the best cable the console supports.
+# CABLES, WORST TO BEST
+- The antenna box: fuzzy. Only if there's no other choice.
+- Yellow, red and white: works everywhere, looks soft.
+- S-Video: a big jump, if both ends have it.
+- Red, green and blue component: about as good as most consoles of the 2000s can do. The PlayStation 2, GameCube, Wii and first Xbox all have some version of it, though not every GameCube has the port.
+# THE $15 ADAPTER TRAP
+Those little boxes that turn old plugs into HDMI do work, in the sense that you get a picture. Most of them mistake an old console's signal for regular TV, so you get blur, shimmer and extra delay.
+A proper retro scaler, such as a RetroTINK or an OSSC, treats every line as a game drew it. It costs a lot more and it's worth it if you play often. Once a year? Keep the cheap one.
+# OR KEEP A TUBE TV
+Free on the curb and still the best picture for these machines, with no delay at all. Two cautions: they're heavier than they look, and never open one. The inside holds a dangerous charge long after it's unplugged.
+Light gun games only work on a tube. The gun reads the way that kind of screen draws.
+# LOOKING AFTER THE OLD STUFF
+- Clean cartridge contacts with a cotton swab and isopropyl alcohol, 90 percent or better. Let them dry.
+- Don't blow in them. It never worked. Taking it out and putting it back is what worked.
+- Use the right power supply. Some old plugs fit and are wired backwards, and that kills a console in a second.
+- Saves on old cartridges depend on a small battery that's now decades old. If the game still remembers you, enjoy it, and don't be shocked the day it doesn't.
+
+@ minecraft-server | GAMES | BEFORE YOU START A MINECRAFT SERVER | Java or Bedrock, home or hosted, how much computer you need, and the settings that keep strangers out of a kids' server.
+Ten minutes of deciding now beats moving a world later. Here's what to settle before anybody places a block.
+# JAVA OR BEDROCK?
+- Look at what everyone already plays on. Consoles, phones and tablets are Bedrock. Computers can be either.
+- Java has the deep library of plugins and mods.
+- Mixed group? A bridge called [[https://geysermc.org|Geyser]] lets Bedrock players onto a Java server. It works well, and it's one more thing to keep updated.
+# WHERE SHOULD IT LIVE?
+- A few friends, no plugins, no fuss: Realms, Mojang's own service. You pay by the month and it's done.
+- Bigger ideas: rented hosting. You get plugins and control, and someone else pays the power bill.
+- At home: no monthly fee, but it only runs when that computer does, and your upload speed decides how it feels.
+# HOW MUCH COMPUTER?
+- Plain game, a handful of friends: 2 to 4 GB of memory set aside for it.
+- Plugins and ten or more people: 6 to 8 GB.
+- Big modpacks: 8 GB and up. Some ask for a lot more.
+- Speed per core matters more than the number of cores. Most of the game runs on one.
+# DO THESE FIVE OR DON'T OPEN IT
+1. Turn on the whitelist. It's the one setting that keeps strangers out.
+2. Leave `online-mode` set to true. Switch it off and anyone can log in under anyone's name, yours included.
+3. Keep admin powers to one or two people. Everyone else gets by without.
+4. Schedule backups, and restore one on purpose to see that it works.
+5. Get plugins from [[https://modrinth.com|Modrinth]] or [[https://hangar.papermc.io|Hangar]], not from a video description.
+# FOR A KIDS' SERVER
+- Whitelist by username, and know who each name is in real life.
+- Agree on the rules before the first fire, not after it.
+- A land-claim plugin ends about nine arguments out of ten.
+- Teach them never to post the server address in public.
+# WHEN IT GOES WRONG
+- Friends can't connect but you can: that's the network at your end, not the server.
+- It worked yesterday: the game updated itself and the server didn't. Versions have to match.
+- Players rubber-band when someone explores: new land is hard work to create. Generate the map ahead of time.
+
+@ pick-filament | MAKE + GROW | WHICH 3D PRINTING PLASTIC DO I NEED? | PLA, PETG, ABS, ASA and TPU compared by heat, strength and weather, so a 3D printed part doesn't melt in your truck.
+Most printed parts that fail were made from the wrong plastic, not printed badly. Answer three questions and it picks itself.
+# THREE QUESTIONS
+1. Will it get hot? A closed car in July is hotter than you think.
+2. Will it live outside?
+3. Does it need to bend, or take a hit?
+# THE SHORT LIST
+- PLA: easy, sharp detail, every color there is. Goes soft around 130 to 140 °F. Good for shelves, desks, toys and models. Never for a dashboard.
+- PETG: tougher, shrugs off water, good to about 170 °F. The sensible pick for brackets, garage parts and anything near a sink.
+- ABS: takes real heat, about 200 °F, and can be sanded smooth. Smells while it prints and wants an enclosed machine.
+- ASA: ABS that doesn't mind the sun. The one for outdoor parts.
+- TPU: rubber. Feet, bumpers, phone cases and gaskets.
+- Carbon-fiber blends: stiff and good looking, and they hold their shape. Stiff isn't the same as unbreakable.
+# IF YOU ONLY REMEMBER ONE THING
+Inside: PLA. Useful: PETG. Outside: ASA. Bendy: TPU.
+# STRENGTH IS MOSTLY DIRECTION
+A print is a stack of thin layers, and it snaps between them like string cheese pulls apart. Turning the part on its side can make it several times stronger with the same plastic. More walls help more than a solid middle does.
+# WHAT PRINTING ISN'T FOR
+- Food and drink you'll use again. The grooves between layers hold bacteria no matter what the plastic says on the label.
+- Anything that keeps a person from getting hurt: climbing gear, car safety parts, ladder bits.
+- Anything touching a burner, an exhaust or a hot engine.
+# KEEP IT DRY
+Filament soaks up water from the air. If a print is stringy or pops and hisses, the spool is damp. A sealed box with a drying pack fixes that.
+# READ NEXT
+- [[find-models|Find a good model to print]]
+
+@ find-models | MAKE + GROW | FIND A 3D MODEL THAT WILL ACTUALLY PRINT | The best free 3D model sites, how to tell a good file from a bad one, and how to measure a broken part.
+There are millions of free models out there. A lot of them have never been printed by anyone, including the person who uploaded them. Here's how to skip those.
+# WHERE TO LOOK
+- [[https://www.printables.com|Printables]]: the best-kept collection, and a good first stop.
+- [[https://makerworld.com|MakerWorld]]: huge, with print settings included.
+- [[https://www.thingiverse.com|Thingiverse]]: old and messy, but it has the odd replacement part nobody else has.
+- [[https://thangs.com|Thangs]]: searches many sites at once, and can search by shape.
+# SEARCH LIKE A MECHANIC
+- Use the model number, not the description. "WRS325 door shelf clip" beats "fridge clip."
+- Try the brand plus the part name, then the part name plus "replacement."
+- Nothing? Look for a similar part that can be resized, or have it drawn. A simple bracket is a quick drawing.
+# HOW TO SPOT A GOOD FILE
+- Photos of a real print, not a computer picture. This is the big one.
+- "Makes" from other people, with their own photos.
+- Comments that say it fit, and what they'd change.
+- The settings and plastic they used.
+- Flat bottom and not much hanging in the air. That means less cleanup and a cleaner part.
+# MEASURE TWICE
+1. Digital calipers cost about as much as a pizza and beat a ruler every time.
+2. Measure in millimeters. Nearly every model is made in them, and a file that's 25 times too big or small was made in inches.
+3. For holes, measure across the inside. For posts, across the outside.
+4. Leave a gap. Parts that slide together need about 0.2 to 0.4 mm of room.
+5. Take photos from straight on, with a coin or ruler beside the part.
+Keep every piece of the broken one. Three chunks taped back together tell more than any photo.
+# CHECK THE LICENSE
+Free to download doesn't mean free to sell. Many designs are for personal use only, and the page says so. Characters and logos belong to somebody.
+# READ NEXT
+- [[pick-filament|Which plastic do I need?]]
+
+@ winter-plants | MAKE + GROW | KEEP HOUSE PLANTS ALIVE THROUGH A DAKOTA WINTER | Light, water, drafts, dry air and pests: how to get house plants from October to April in a cold climate.
+January does three things to a house plant. It takes the light away, dries out the air and tempts you to water too much. The last one does the killing.
+# WATER LESS THAN YOU WANT TO
+- Plants barely drink in winter. Many go twice as long between waterings.
+- Push a finger two inches into the soil. Damp? Walk away. Pots that feel light when you lift them are ready.
+- Use water at room temperature, and empty the saucer afterward.
+- Yellow, soft leaves mean too much. Brown, crispy edges mean dry air or too little.
+# CHASE THE LIGHT
+- Move plants to the south or west window from November to March. Too much sun in July is just enough in January.
+- Wipe the dust off the leaves and the grime off the glass. It makes a real difference.
+- A plain LED grow bulb on a timer, twelve hours a day and about a foot away, beats every other fix.
+# MIND THE COLD GLASS AND THE HOT AIR
+- Leaves touching a frosty window freeze. Leave a hand's width.
+- Keep plants off heat vents and out of the path of the door.
+- Pull curtains between the glass and the plant at night, not behind the plant.
+# THE DRY AIR
+A furnace can take a house down to desert levels. Group plants together, or run a humidifier nearby. Misting feels helpful and does next to nothing.
+# BRINGING ONE HOME
+Two minutes at ten below is enough to kill a tropical plant. Have it wrapped, warm the car up first, and make it the last stop. Never the trunk.
+# LOOK UNDER THE LEAVES
+- Fine webbing and pale speckles: spider mites. They love dry air. Rinse the plant in the shower, then again every few days for two weeks.
+- Little black flies: fungus gnats. Let the top of the soil dry out and use yellow sticky cards.
+- White fluff in the joints: mealybugs. Dab them with rubbing alcohol on a swab.
+- Keep anything new away from the others for two weeks.
+# DON'T FEED IT, DON'T REPOT IT
+Save both for spring, when it's growing again.
+# HARD TO KILL
+- Low light and forgetful owners: snake plant, ZZ plant, pothos.
+- Got pets that chew? Those three can make them sick. Spider plant, cast iron plant and parlor palm are on the [[https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants|ASPCA's non-toxic list]].
+
+@ first-script | WEB, CODE + AI | WRITE YOUR FIRST USEFUL SCRIPT | Install Python on Windows, Mac or Linux and write a six-line program that finds the biggest files in your Downloads folder.
+You don't need a course. You need one small annoying job and about twenty minutes. This one finds what's filling up your Downloads folder. It only looks. It doesn't change or delete anything.
+# THE SCRIPT
+Type this into a plain text file and save it as `biggest.py`. The gap at the start of the last line matters.
+| from pathlib import Path
+| 
+| downloads = Path.home() / "Downloads"
+| files = [f for f in downloads.rglob("*") if f.is_file()]
+| files.sort(key=lambda f: f.stat().st_size, reverse=True)
+| for f in files[:10]:
+|     print(round(f.stat().st_size / 1_000_000), "MB", f.name)
+[win]
+- Get Python from [[https://www.python.org/downloads/|python.org]] or the Microsoft Store.
+- Write the file in Notepad. When saving, set the type to All Files, or you'll end up with `biggest.py.txt`.
+- Right-click inside the folder you saved it in, choose Open in Terminal, and run `py biggest.py`.
+[mac]
+- Open Terminal and type `python3`. If it isn't there, the Mac offers to install Apple's developer tools. Say yes.
+- In TextEdit, choose Format, then Make Plain Text before you save.
+- Type `python3` and a space, drag the file into the Terminal window, and press Return.
+- It will ask permission to look in Downloads. That's the Mac doing its job.
+[linux]
+- Python is already there.
+- Open a terminal in that folder and run `python3 biggest.py`.
+[end]
+# WHAT IT SAYS, LINE BY LINE
+1. Borrow a tool for working with folders.
+2. Say which folder to look in.
+3. Make a list of every file in it, and in the folders inside it.
+4. Sort that list by size, biggest first.
+5. Take the first ten.
+6. Print the size in megabytes and the name.
+# NOW BREAK IT
+- Change 10 to 25.
+- Change "Downloads" to "Documents" or "Videos."
+- Change `"*"` to `"*.zip"` to see only zip files.
+Changing one thing at a time and seeing what happens is most of programming.
+# WHEN IT YELLS AT YOU
+- Read the last line of the error first. That's the actual complaint. The rest is where it happened.
+- "Command not found" means Python isn't installed, or it wants `python3`.
+- "IndentationError" means the spaces at the start of a line are off.
+# FOUR RULES BEFORE YOU LET ONE CHANGE THINGS
+1. Work on a copy of the folder.
+2. Have it print what it would do before it does it.
+3. Never run a script you can't roughly explain, wherever it came from.
+4. Keep passwords out of the file.
+# WHERE NEXT
+[[https://automatetheboringstuff.com|Automate the Boring Stuff with Python]] is free to read online, and it's about exactly this kind of job.
+
+@ better-ai-answers | WEB, CODE + AI | GET BETTER ANSWERS OUT OF AI | How to ask an AI chatbot for something useful, how to catch it when it's wrong, and what never to paste into one.
+An AI chatbot is a fast, confident intern who has read everything and checked nothing. Treat it like that and it's very handy.
+# ASK LIKE YOU'D BRIEF A PERSON
+Four things turn a vague answer into a good one:
+1. What you're trying to get done, not only the question.
+2. Who it's for.
+3. What you've already got: paste the email, the error or the list.
+4. What the answer should look like: three bullets, a table, under 100 words.
+Weak: "Write something about my yard sale." Better: "Write a yard sale post for our town's Facebook page. Saturday, 8 to 2, tools and kids' clothes. Friendly, under 60 words, no emojis."
+# THEN PUSH BACK
+- "Shorter." "Plainer." "You missed the second part." It doesn't get offended.
+- Ask it to interview you first: "Ask me what you need to know before you start."
+- Ask for three versions and pick the bones out of them.
+- Going in circles? Start a new chat. Old mistakes stick around in a long one.
+# WHAT IT'S GOOD AT
+- Rewriting, shortening and changing the tone of something you wrote.
+- Explaining a letter, a bill or an error message in plain words.
+- Turning a mess of notes into a list.
+- Giving you a first draft to argue with.
+# WHERE IT TRIPS
+- Facts, dates, prices and quotes. It can make up a source that sounds perfect. Open the link and see that it says what the AI claims.
+- Anything recent, unless it searched the web.
+- Long arithmetic. Have it build a spreadsheet formula instead.
+- Agreeing with you. Try asking "What's wrong with this plan?"
+For medical, legal and money questions, use it to work out what to ask. Then ask a person.
+# NEVER PASTE THESE
+- Passwords, card numbers or a Social Security number.
+- Other people's private details, and anything your workplace says to keep inside.
+- Medical records with a name on them.
+Look in the settings for whether your chats are used for training, and switch that off if you'd rather they weren't.
+# READ NEXT
+- [[spot-ai-fakes|Spot AI fakes and cloned voices]]
+
+@ own-domain | WEB, CODE + AI | OWN YOUR WEB ADDRESS THE RIGHT WAY | How to buy a domain name, what it should cost each year, how to keep it from being lost or stolen, and which letters in the mail are scams.
+A domain is the one piece of a website that can't be replaced. You can rebuild the site in a weekend. Lose the name and it's gone.
+# PICK A NAME
+- Say it out loud. If you have to spell it, keep looking.
+- Skip hyphens and numbers. People leave them out.
+- A `.com` is the easiest to remember. A short, funny ending works too, if the name is good enough.
+- Search it first, for trademarks and for whatever else already uses it.
+# BUY IT WITHOUT GETTING FLEECED
+- Look at the renewal price, not the first year. A one-dollar name can renew at forty.
+- Privacy for your name and address should be free. If they charge extra for it, go elsewhere.
+- Say no to the extras in the cart. You can add email and hosting later, from anyone.
+- Popular sellers include Porkbun, Namecheap and Cloudflare. Compare the yearly price.
+# FIVE THINGS THAT KEEP IT YOURS
+1. It's in your name and your account. Not your web designer's, not your nephew's.
+2. Two-step login is on for that account.
+3. Auto-renew is on, and the card on file isn't about to expire.
+4. The account's email address isn't on that same domain. If the domain breaks, so does your way back in.
+5. The transfer lock is on until the day you're moving it.
+# WHAT THE SETTINGS MEAN
+- A and CNAME records point the name at the computer your site lives on.
+- MX records say where your email goes. Delete these by accident and the mail stops quietly.
+- TXT records prove things. SPF, DKIM and DMARC live here, and they stop others from sending mail as you.
+- Take a screenshot of the whole page before you change anything. Changes can take from minutes to a day to show up.
+# LETTERS AND EMAILS THAT ARE SCAMS
+- A paper "renewal notice" from a company you've never dealt with. Read the small print. It's an offer to move your name to them at triple the price.
+- "Someone in another country is about to register your brand." They aren't.
+- "Your site will drop off search engines unless you pay." It won't.
+The only company you pay is the one you bought it from. Not sure who that is? [[https://lookup.icann.org|ICANN's lookup page]] will tell you.
+# IF IT EXPIRES
+Act today. There's usually a few weeks to renew at the normal price, then a few more at a painful one, then anyone can have it.

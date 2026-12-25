@@ -2,6 +2,10 @@
 
 What changed, in plain language. The technical list is in [CHANGELOG.md](CHANGELOG.md).
 
+## PATCH 3.4 (draft, not live)
+
+- 18 new guides, from laggy games to house plants in January. That makes 40.
+
 ## PATCH 3.3 "INSERT COIN" (live)
 
 - Everything from the patches below is now live.

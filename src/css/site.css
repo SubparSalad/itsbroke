@@ -114,3 +114,7 @@ body::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
 li a,p a{overflow-wrap:anywhere}
 
 @media (max-width:640px){.jump>span{grid-column:1/-1}}
+
+pre{max-width:100%;overflow-x:auto;margin:0;padding:16px 18px;color:#7CFF6B;background:#0B0620;border:2px solid #4A3790}
+pre code{display:block;padding:0;border:0;background:none;color:inherit;font-size:18px;line-height:1.5;white-space:pre}
+@media (max-width:640px){pre{padding:12px}pre code{font-size:15px}}
