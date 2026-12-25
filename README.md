@@ -8,8 +8,12 @@ The whole site is `index.html`. There is no build step. Edit the file and push t
 
 Search `index.html` for these and replace them with the real details:
 
-- `[YOUR TOWN]`
 - `[YOUR CHANNEL LINK]`
+- `BUY ME A COFFEE [YOUR LINK]` (swap the `<span class="coin todo">` for `<a class="coin" href="...">BUY ME A COFFEE</a>`)
+
+## Ad spots
+
+Two ad spots are built in and switched off: `#ad-1` between How to Play and Bonus Stage, and `#ad-2` above the footer. Add `?ads=preview` to the address to see them. To run one, fill in its sponsor name, line and link, turn its `<div class="unit">` into an `<a class="unit" href="...">`, and delete the `hidden` attribute.
 
 ## Contact address
 
