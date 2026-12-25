@@ -1,6 +1,6 @@
 # Changelog
 
-Every notable change to itsbroke.wtf, newest first. Dates are US Central. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Plain-language notes for each release are in [PATCH_NOTES.md](PATCH_NOTES.md).
+Every notable change to itsbroke.wtf, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Plain-language notes for each release are in [PATCH_NOTES.md](PATCH_NOTES.md).
 
 ## [Unreleased] - version 3 draft, previewed at /v3/
 
