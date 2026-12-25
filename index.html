@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>It's Broke</title>
+<meta name="description" content="Tech repair, custom PCs, home networks, game servers and made-to-order parts. One player. No extra lives needed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
+<style>
+/* Plan: one committed arcade world. Deep purple screen, coin yellow, hot magenta, cyan, 1-up green.
+   Layout: centred title screen, then a left-aligned quest menu, dialog box, how-to-play row and a continue screen. */
+:root{
+  color-scheme:dark;
+  --screen:#140B2E; --panel:#1B1040; --ink:#0B0620; --text:#F5F0FF; --dim:#C9BFEA;
+  --coin:#FFE14D; --hot:#FF6FB5; --shadow:#D6257F; --cyan:#3DE8FF; --oneup:#7CFF6B;
+  --pixel:"Press Start 2P","Courier New",monospace; --term:VT323,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--screen);color:var(--text);font:400 26px/1.25 var(--term);position:relative}
+body::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) 3px,rgba(0,0,0,.22) 3px,rgba(0,0,0,.22) 4px)}
+h1,h2,h3{font-family:var(--pixel);font-weight:400;margin:0}
+p{margin:0}
+a{color:inherit}
+a:hover{color:#fff}
+:focus-visible{outline:3px solid var(--coin);outline-offset:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px 48px;display:flex;flex-direction:column;gap:56px}
+.todo{border-bottom:2px dashed var(--coin)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.hud{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding-top:26px;font:400 13px/1.6 var(--pixel)}
+.hud .mark{color:var(--coin);text-decoration:none;font-size:16px}
+.hud nav{display:flex;flex-wrap:wrap;gap:8px 26px}
+.hud nav a{color:var(--cyan);text-decoration:none}
+.hud nav a:hover{color:#fff}
+</style>
+<header class="hud" id="top">
+  <a class="mark" href="#top">ITSBROKE.WTF</a>
+  <nav aria-label="Sections">
+    <a href="#quests">QUESTS</a>
+    <a href="#how">HOW TO PLAY</a>
+    <a href="#continue">CONTINUE</a>
+  </nav>
+</header>
+
+<style>
+.title{display:flex;flex-direction:column;align-items:center;text-align:center;gap:28px;padding:clamp(16px,5vw,56px) 0 8px}
+.stage{font:400 13px/1.6 var(--pixel);color:var(--hot)}
+.title h1{font-size:clamp(20px,5vw,60px);line-height:1.35;color:var(--coin);text-shadow:4px 4px 0 var(--shadow);max-width:16ch}
+.title .pitch{max-width:44ch;font-size:clamp(26px,4vw,30px)}
+.start{font:400 16px/1.4 var(--pixel);background:var(--coin);color:var(--screen);text-decoration:none;padding:18px 26px;box-shadow:6px 6px 0 var(--shadow)}
+.start:hover{color:var(--screen);background:#FFEC85}
+</style>
+<section class="title">
+  <p class="stage">STAGE 1: YOUR PROBLEM</p>
+  <h1>GAME OVER FOR BROKEN TECH</h1>
+  <p class="pitch">Repairs, custom PCs, home networks, game servers and made-to-order parts. One player. No extra lives needed.</p>
+  <a class="start" href="#continue">START A JOB</a>
+</section>
+
+<style>
+.box{border:4px solid var(--cyan);background:var(--panel);padding:clamp(20px,4vw,36px);display:flex;flex-direction:column;gap:22px}
+.label{font-size:clamp(18px,2.6vw,26px);line-height:1.4;color:var(--coin)}
+.quests{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:18px}
+.quests li{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline}
+.quests h3{flex:0 0 330px;max-width:100%;font-size:14px;line-height:1.6;color:var(--cyan)}
+.quests h3 span{color:var(--hot)}
+.quests p{flex:1 1 380px}
+.quests .secret h3,.quests .secret a{color:var(--oneup)}
+</style>
+<section class="box" id="quests">
+  <h2 class="label">SELECT YOUR QUEST</h2>
+  <ul class="quests">
+    <li><h3><span aria-hidden="true">&gt; </span>DEVICE REPAIR</h3><p>Phones, consoles and computers. Cracked, dead, slow or just acting strange.</p></li>
+    <li><h3><span aria-hidden="true">&gt; </span>CUSTOM PCS</h3><p>Built around your budget and your games, tested before you take it home.</p></li>
+    <li><h3><span aria-hidden="true">&gt; </span>HOME NETWORK</h3><p>Strong Wi-Fi in every room, and ads blocked on every device before they load.</p></li>
+    <li><h3><span aria-hidden="true">&gt; </span>PRIVACY + SAFETY</h3><p>Accounts locked down, plus one-on-one lessons on spotting scams.</p></li>
+    <li><h3><span aria-hidden="true">&gt; </span>GAMING + SERVERS</h3><p>Minecraft servers with plugins, and every classic console in one box under the TV.</p></li>
+    <li><h3><span aria-hidden="true">&gt; </span>AI SETUP</h3><p>The right AI tools picked, set up and explained so they save you time.</p></li>
+    <li><h3><span aria-hidden="true">&gt; </span>MADE TO ORDER</h3><p>3D prints up to 300 mm a side, hand-blown glass and house plants.</p></li>
+    <li class="secret"><h3><span aria-hidden="true">&gt; </span>SECRET LEVEL</h3><p>Not on the list? <a href="#continue">Ask anyway.</a></p></li>
+  </ul>
+</section>
+
+<style>
+.dialog{margin:0;border:4px solid var(--text);background:var(--ink);padding:clamp(20px,4vw,32px);display:flex;flex-direction:column;gap:12px}
+.dialog .skill{font:400 14px/1.6 var(--pixel);color:var(--oneup)}
+.dialog blockquote{margin:0;font-size:clamp(30px,4vw,42px);line-height:1.1;color:#fff}
+.dialog figcaption{font:400 12px/1.7 var(--pixel);color:var(--hot)}
+</style>
+<figure class="dialog">
+  <p class="skill">SKILL: REPAIR</p>
+  <blockquote>&ldquo;The fixing of broken equipment, machinery and electronics.&rdquo;</blockquote>
+  <figcaption>REPAIR SKILL DESCRIPTION, FALLOUT (1997)</figcaption>
+</figure>
+
+<style>
+.how{display:flex;flex-direction:column;gap:26px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px 36px}
+.steps li{display:flex;flex-direction:column;gap:10px}
+.steps .n{font:400 40px/1 var(--pixel);color:var(--hot)}
+.steps h3{font-size:14px;line-height:1.6;color:var(--cyan)}
+.bonus{display:flex;flex-direction:column;gap:10px}
+.bonus .label{color:var(--oneup)}
+.bonus p{max-width:56ch}
+</style>
+<section class="how" id="how">
+  <h2 class="label">HOW TO PLAY</h2>
+  <ol class="steps">
+    <li><span class="n">1</span><h3>TELL ME THE JOB</h3><p>What it is, what&rsquo;s wrong and when you need it.</p></li>
+    <li><span class="n">2</span><h3>GET THE PRICE</h3><p>Cost and timeline up front, before I start anything.</p></li>
+    <li><span class="n">3</span><h3>COLLECT YOUR LOOT</h3><p>Tested, working and explained in plain language.</p></li>
+  </ol>
+</section>
+
+<section class="bonus">
+  <h2 class="label">BONUS STAGE</h2>
+  <p>I make retro gaming and emulation videos on YouTube. Find them at <span class="todo">[YOUR CHANNEL LINK]</span>.</p>
+</section>
+
+<style>
+.continue{border:4px solid var(--coin);background:var(--panel);padding:clamp(24px,5vw,48px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
+.continue h2{font-size:clamp(22px,4vw,44px);line-height:1.35;color:var(--coin);text-shadow:4px 4px 0 var(--shadow)}
+.continue .ask{max-width:44ch}
+.continue .email{font-size:clamp(34px,5vw,56px);line-height:1.1;color:var(--cyan);overflow-wrap:anywhere}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:22px;color:var(--dim)}
+</style>
+<section class="continue" id="continue">
+  <h2>CONTINUE?</h2>
+  <p class="ask">Email me the device or project, what&rsquo;s wrong or what you want, and your deadline.</p>
+  <p class="email"><span class="todo">[YOUR EMAIL]</span></p>
+  <p>Home base: <span class="todo">[YOUR TOWN]</span></p>
+</section>
+
+<footer>
+  <span>Hooked &amp; Loaded LLC. Independent tech repair, builds and custom work.</span>
+  <a href="#top">Back to top</a>
+</footer>
+
+</div>
+</body>
+</html>
