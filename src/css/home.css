@@ -239,3 +239,21 @@ a.coin:hover{background:var(--coin);color:var(--screen)}
 .vault #ask:hover{background:var(--oneup);border-color:var(--oneup);color:var(--ink)}
 @media (max-width:640px){.vault #ask{width:100%}.wheel{align-self:stretch;justify-content:space-between}}
 .loot h4:focus{outline:none}
+
+/* Attempted hacks: a scoreboard of what this visitor has poked at. Real counts, kept in memory only. */
+.hacks{display:flex;flex-direction:column;gap:20px;padding:26px 30px;border:4px solid #4A3790;background:var(--panel)}
+.hacks-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px}
+.hacks .label{color:var(--oneup);margin:0}
+.threat{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0;font:400 12px/1.6 var(--pixel)}
+.threat b{font-weight:400;color:var(--coin)}
+.meter{display:flex;gap:4px}
+.meter i{width:16px;height:14px;background:#3B2A72}
+.meter i.lit:nth-child(-n+2){background:var(--oneup)}.meter i.lit:nth-child(3){background:var(--coin)}.meter i.lit:nth-child(4){background:#FF9A4D}.meter i.lit:nth-child(5){background:var(--hot)}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0}
+.board>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:10px;padding:18px 14px 14px;background:var(--ink);border:2px solid #3B2A72}
+.board dt{font:400 11px/1.6 var(--pixel);color:var(--text)}
+.board dd{margin:0;font:400 32px/1 var(--pixel);font-variant-numeric:tabular-nums}
+.board>div:nth-child(1) dd{color:var(--hot)}.board>div:nth-child(2) dd{color:var(--oneup)}.board>div:nth-child(3) dd{color:#3DE8FF}.board>div:nth-child(4) dd{color:var(--coin)}
+.board dd.hit{animation:hit .4s steps(4)}
+@keyframes hit{0%{transform:translateY(-8px);filter:brightness(2)}}
+.fine{margin:0;max-width:none;font-size:21px;line-height:1.3}

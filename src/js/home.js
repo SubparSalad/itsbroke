@@ -93,6 +93,17 @@ if(!calm){
   },2100);
 }
 
+/* ---------- Attempted hacks: the scoreboard ---------- */
+var RANKS=['HARMLESS','CURIOUS','SNEAKY','MENACE','MASTER HACKER'];
+IB.board=function(k){
+  var s=IB.score,n=s.keys+s.alien+s.cheat*2+s.chest*4,r=n>7?4:n>4?3:n>2?2:n?1:0;
+  for(var id in s)$('hk-'+id).textContent=('00'+Math.min(999,s[id])).slice(-3);
+  $('threat').textContent=RANKS[r];
+  [].forEach.call($('meter').children,function(e,i){e.className=i<=r?'lit':''});
+  if(k&&!calm){var d=$('hk-'+k);d.classList.remove('hit');void d.offsetWidth;d.classList.add('hit')}
+};
+IB.board();
+
 /* ---------- Secret level: a shift cipher, then a riddle. The prize is encrypted with the answer, so it isn't in here. ---------- */
 (function(){
   var box=$('vault'),win=$('q11'),cip=$('cipher'),raw=cip.textContent,n=0,out=$('verdict'),ans=$('answer'),bad=0,working=false,
@@ -129,7 +140,7 @@ if(!calm){
     l.appendChild(el('p','prize',code));
     row.appendChild(copy);row.appendChild(mail);row.appendChild(green);l.appendChild(row);
     l.appendChild(el('p','','You also unlocked green screen mode. And you just broke a Caesar cipher, about 2,000 years old. It only has 25 possible keys, which is why nobody trusts it with a password.'));
-    IB.stage=2;box.replaceWith(l);try{h.focus({preventScroll:true})}catch(e){}
+    IB.stage=2;IB.bump('chest');box.replaceWith(l);try{h.focus({preventScroll:true})}catch(e){}
     name(document.documentElement.classList.contains('cheat')||IB.cheat());
   }
   function check(){
@@ -141,7 +152,7 @@ if(!calm){
     (function next(){
       if(dead)return;
       if(i>=words.length){
-        working=false;bad++;
+        working=false;bad++;IB.bump('keys');
         out.textContent=NOPE[(bad-1)%NOPE.length]+(bad>1?' HINT: '+IB.hint():'');
         box.classList.remove('nope');void box.offsetWidth;box.classList.add('nope');return;
       }
@@ -213,5 +224,5 @@ addEventListener('resize',resize);sizeScroller();
 if(calm){frame(0)}else requestAnimationFrame(frame);
 if(document.fonts&&document.fonts.load)document.fonts.load('16px "Press Start 2P"').then(function(){if(calm&&!dead)frame(0)});
 /* Called by base.js when the visitor moves to another page: stop every timer this page started. */
-IB.leave=function(){dead=true;waits.forEach(clearTimeout);start.textContent=label;timers.forEach(clearInterval);watchers.forEach(function(o){o.disconnect()});removeEventListener('resize',resize)};
+IB.leave=function(){dead=true;IB.board=null;waits.forEach(clearTimeout);start.textContent=label;timers.forEach(clearInterval);watchers.forEach(function(o){o.disconnect()});removeEventListener('resize',resize)};
 })();

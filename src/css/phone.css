@@ -67,3 +67,5 @@
 }
 @media (max-width:300px){.continue h2{font-size:20px}.title h1{font-size:21px}.continue{padding:24px 10px}}
 @media (max-width:300px){.cab{zoom:.86}.tile h3{font-size:9px}.box{padding:16px 10px}}
+
+@media (max-width:640px){.hacks{padding:18px 16px;gap:16px;border-width:3px}.board{grid-template-columns:repeat(2,minmax(0,1fr))}.board dd{font-size:26px}.board dt{font-size:10px}}

@@ -2,6 +2,10 @@
 
 What changed, in plain language. The technical list is in [CHANGELOG.md](CHANGELOG.md).
 
+## PATCH 3.5 (draft, not live)
+
+- New scoreboard: Attempted Hacks. See how much of a menace you've been.
+
 ## PATCH 3.4 "READ THE MANUAL" (live)
 
 - 18 new guides, from laggy games to house plants in January. That makes 40.

@@ -8,6 +8,7 @@ Every release is kept as a branch, so any version can be browsed or downloaded a
 
 | Version | Branch |
 | --- | --- |
+| 3.5.0 draft | `backup/v3.5.0-draft` |
 | 3.4.0 | `backup/v3.4.0` |
 | 3.3.0 | `backup/v3.3.0` |
 | 3.2.1 draft | `backup/v3.2.1-draft` |
@@ -26,6 +27,11 @@ Every release is kept as a branch, so any version can be browsed or downloaded a
 | 1.0.0 | `backup/v1.0.0` |
 
 The older `v1-backup` and `v2-backup` branches are the same as `backup/v1.1.0` and `backup/v2.5.0`.
+
+## [3.5.0] - Draft, not live
+
+### Added
+- Attempted Hacks scoreboard at the bottom of the home page. Counts the visitor's own wrong keys, aliens, cheats and chests. Kept in memory only.
 
 ## [3.4.0] - 2026-12-25
 

@@ -190,6 +190,9 @@ var HEAD='<svg viewBox="0 0 19 13" shape-rendering="crispEdges" aria-hidden="tru
     ]],told=[0,0,0],
     peek,peekT;
 IB.stage=0;
+/* What this visitor has got up to. Lives in memory, so it survives page changes and ends with the visit. */
+IB.score={keys:0,alien:0,cheat:0,chest:0};
+IB.bump=function(k){IB.score[k]++;if(IB.board)IB.board(k)};
 IB.hint=function(){var h=HINTS[IB.stage];return h[told[IB.stage]++%h.length]};
 function hidePeek(){clearTimeout(peekT);if(peek&&peek.parentNode)peek.parentNode.removeChild(peek);peek=null}
 function peekSoon(ms){clearTimeout(peekT);peekT=setTimeout(peekNow,ms)}
@@ -208,7 +211,7 @@ function peekNow(){
   var me=peek;
   me.addEventListener('click',function(){
     if(me.classList.contains('got'))return;
-    me.classList.remove('up');me.style.visibility='visible';me.classList.add('got');say(IB.hint());
+    me.classList.remove('up');me.style.visibility='visible';me.classList.add('got');IB.bump('alien');say(IB.hint());
     setTimeout(function(){if(peek===me)hidePeek();peekSoon(20000)},calm?0:260);
   });
   clearTimeout(peekT);peekT=setTimeout(function(){hidePeek();peekSoon(14000+Math.random()*12000)},4700);
@@ -221,12 +224,12 @@ d.addEventListener('keydown',function(e){
   if(e.target&&e.target.tagName==='INPUT')return;
   var k=e.key&&e.key.length===1?e.key.toLowerCase():e.key;
   keyAt=k===CODE[keyAt]?keyAt+1:(k===CODE[0]?(keyAt===2?2:1):0);
-  if(keyAt===CODE.length){keyAt=0;cheat()}
+  if(keyAt===CODE.length){keyAt=0;IB.bump('cheat');cheat()}
 });
 d.addEventListener('click',function(e){
   if(!e.target.closest||!e.target.closest('.deck'))return;
   clearTimeout(tapT);tapT=setTimeout(function(){taps=0},1500);
-  if(++taps===5){taps=0;cheat()}
+  if(++taps===5){taps=0;IB.bump('cheat');cheat()}
 });
 function leavePage(){
   hidePeek();
