@@ -60,11 +60,14 @@ def assets(root, kind):
             f'<script src="{root}assets/{kind}.js?v={VER[kind + ".js"]}" defer></script>')
 def life(root): return f'<img class="life" src="{root}favicon.svg" alt="" width="16" height="16">'
 NOINDEX = '<meta name="robots" content="noindex">\n'
+TOTOP = '<a class="totop" href="#top"><svg viewBox="0 0 7 7" width="14" height="14" aria-hidden="true"><path d="M3 0h1v1h1v1h1v1h1v1H5v3H2V4H0V3h1V2h1V1h1z"/></svg>BACK TO TOP</a>'
 def footer(root):
     return f"""<footer class="foot">
-  <nav aria-label="Legal"><a href="{root}privacy/">Privacy Policy</a><a href="{root}terms/">Terms of Service</a></nav>
+  <div class="footrow">
+    <nav aria-label="Legal"><a href="{root}privacy/">Privacy Policy</a><a href="{root}terms/">Terms of Service</a></nav>
+    {TOTOP}
+  </div>
   <p>{life(root)}&copy; 2026 Hooked &amp; Loaded LLC. All rights reserved. It&rsquo;s Broke is a service of Hooked &amp; Loaded LLC, North Dakota.</p>
-  <p class="fine">Independent repair service. Not affiliated with or endorsed by Apple, Samsung, Sony, Microsoft, Nintendo or any other brand named on this site. Product names are trademarks of their owners.</p>
 </footer>"""
 def page(root, title, desc, body, noindex=False):
     return f"""<!DOCTYPE html>
@@ -84,7 +87,7 @@ def page(root, title, desc, body, noindex=False):
 </head>
 <body>
 <div class="wrap">
-<header class="hud">
+<header class="hud" id="top">
   <a class="mark" href="{root}">ITSBROKE.WTF</a>
   <nav aria-label="Site"><a href="{root}#quests">QUESTS</a><a href="{root}tips/">TIPS</a><a href="{root}guides/">GUIDES</a><a href="{root}#continue">CONTACT</a></nav>
 </header>
@@ -163,7 +166,7 @@ cup, _ = cup_svg(TIP_JAR)
 h = read("templates", "home.html")
 for key, val in (("<!--SIZERS-->", "\n".join(f"      <li>{typo(t)}</li>" for t in sorted(tips, key=len)[-6:])),
                  ("<!--TIP1-->", typo(tips[0])), ("<!--TIP1B-->", typo(tips[0])), ("<!--TOTAL-->", str(len(tips))),
-                 ("<!--QR-->", qr_svg), ("<!--CUP-->", cup), ("<!--LIFE-->", life("")),
+                 ("<!--QR-->", qr_svg), ("<!--CUP-->", cup), ("<!--LIFE-->", life("")), ("<!--TOTOP-->", TOTOP),
                  ("<!--CSP-->", csp(BOOT)), ("<!--BOOT-->", "<script>" + BOOT + "</script>" + ("\n" + NOINDEX.strip() if DRAFT else "")),
                  ("<!--ASSETS-->", assets("", "home").replace('data-src="assets/tips.txt"', ""))):
     assert h.count(key) == 1, key

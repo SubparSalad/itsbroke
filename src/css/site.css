@@ -43,7 +43,6 @@ section[id]{scroll-margin-top:16px}
 .foot nav{display:flex;flex-wrap:wrap;gap:6px 22px}
 .foot a{color:var(--dim)}
 .foot a:hover{color:#fff}
-.foot .fine{font-size:20px;max-width:72ch}
 
 /* pricing and privacy */
 .draft{border:3px dashed var(--coin);padding:14px 18px;font:400 12px/1.8 var(--pixel);color:var(--coin)}

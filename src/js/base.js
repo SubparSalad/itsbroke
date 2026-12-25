@@ -25,6 +25,38 @@ function loop(){draw();requestAnimationFrame(loop)}
 addEventListener('resize',function(){size();if(calm)draw()});
 size();if(calm)draw();else requestAnimationFrame(loop);
 
+/* ---------- Back to top: power the screen off here, power it on at the top ---------- */
+var wrap=d.querySelector('.wrap'),busy=false;
+function jump(){
+  var r=d.documentElement,was=r.style.scrollBehavior;
+  /* 'instant' overrides the page's smooth scrolling; the style swap covers browsers that don't know the word */
+  r.style.scrollBehavior='auto';
+  try{scrollTo({top:0,left:0,behavior:'instant'})}catch(e){scrollTo(0,0)}
+  requestAnimationFrame(function(){r.style.scrollBehavior=was});
+  var m=d.querySelector('.hud .mark');if(m)try{m.focus({preventScroll:true})}catch(e){}
+}
+function origin(){wrap.style.transformOrigin='50% '+Math.round(scrollY+innerHeight/2-wrap.offsetTop)+'px'}
+[].forEach.call(d.querySelectorAll('.totop'),function(a){
+  a.addEventListener('click',function(e){
+    e.preventDefault();
+    if(busy)return;
+    if(calm||!wrap||!wrap.animate){jump();return}
+    busy=true;origin();
+    /* off: squash to a bright line, then pinch the line to a dot */
+    wrap.animate([{transform:'none',filter:'none'},
+                  {transform:'scale(1,.004)',filter:'brightness(5)',offset:.55},
+                  {transform:'scale(0,.004)',filter:'brightness(8)'}],{duration:360,easing:'cubic-bezier(.4,0,.8,.2)',fill:'forwards'})
+    .onfinish=function(){
+      jump();origin();
+      /* on: the dot opens to a line, the line opens to the page */
+      var up=wrap.animate([{transform:'scale(0,.004)',filter:'brightness(8)'},
+                           {transform:'scale(1,.004)',filter:'brightness(5)',offset:.4},
+                           {transform:'none',filter:'none'}],{duration:480,easing:'cubic-bezier(.2,.8,.2,1)'});
+      up.onfinish=function(){wrap.getAnimations().forEach(function(x){x.cancel()});wrap.style.transformOrigin='';busy=false};
+    };
+  });
+});
+
 /* ---------- Reveals and rest ---------- */
 if(!('IntersectionObserver' in window))return;
 var blocks=d.querySelectorAll('.wrap>*:not(header)');
