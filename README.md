@@ -40,3 +40,11 @@ Two ad spots are built in and switched off: `#ad-1` between How to Play and the 
 ## Ads (Google AdSense, not live yet)
 
 The ad spots stay switched off until Google approves the site. Still needed: the AdSense code snippet in the `<head>` of `index.html`, an `ads.txt` file in the repository root with the line AdSense gives for the account, and one ad unit per spot (`#ad-1`, `#ad-2`). `privacy/index.html` carries the disclosure Google asks for; keep it accurate if the site starts collecting anything new.
+
+## Content pages
+
+- `tips/index.html`: all 1,000 tips on one page, grouped by topic.
+- `guides/`: an index and four short repair guides, one folder each.
+- `sitemap.xml` and `robots.txt` list these for search engines.
+
+On the home page, each quest opens into a detail window when clicked. The text lives in the `.more` block inside each quest, so it is readable with scripts off.

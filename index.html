@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>It's Broke | Tech repair in southeast North Dakota</title>
 <meta name="description" content="Phone, console and PC repair, custom builds, home networks and game servers in southeast North Dakota (701). If it's broke, email help@itsbroke.wtf.">
@@ -56,6 +57,8 @@ button{font-family:inherit}
     <a href="#quests">QUESTS</a>
     <a href="#how">HOW TO PLAY</a>
     <a href="#continue">CONTINUE</a>
+    <a href="tips/">TIPS</a>
+    <a href="guides/">GUIDES</a>
     <button type="button" id="snd" aria-pressed="false" hidden><canvas id="eq" width="20" height="12" aria-hidden="true"></canvas><span id="snd-label">MUSIC: OFF</span></button>
   </nav>
 </header>
@@ -97,17 +100,58 @@ button{font-family:inherit}
 .quests:hover li{animation:none}
 .quests li:hover,.quests li:focus-within{background:rgba(61,232,255,.14);box-shadow:inset 4px 0 0 var(--coin)}
 .quests li:hover h3 span{animation:blink .5s steps(1) infinite}
+.quests .q{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer}
+.quests .q[aria-expanded="true"]{color:var(--coin)}
+.js .quests li:has(.q){cursor:pointer}
+.more{flex:1 1 100%;margin:8px 0 6px;border:3px solid var(--oneup);background:var(--ink);padding:14px 18px;cursor:auto}
+.js .more{display:none}
+.js .more.open{display:block;animation:boot .4s steps(8) both}
+@keyframes boot{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.more .path{font:400 11px/1.8 var(--pixel);color:var(--oneup);margin-bottom:8px;overflow-wrap:anywhere}
+.more .path::after{content:"_";animation:blink 1s steps(1) infinite}
+.more dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 20px}
+.more dt{font:400 11px/2.2 var(--pixel);color:var(--hot)}
+.more dd{margin:0}
+@media (max-width:600px){.more dl{grid-template-columns:1fr;gap:2px}.more dd{margin-bottom:8px}}
 </style>
 <section class="box" id="quests">
   <h2 class="label">SELECT YOUR QUEST</h2>
   <ul class="quests">
-    <li style="--i:0"><h3><span aria-hidden="true">&gt; </span>DEVICE REPAIR</h3><p>Phones, consoles and computers. Cracked, dead, slow or just acting strange.</p></li>
-    <li style="--i:1"><h3><span aria-hidden="true">&gt; </span>CUSTOM PCS</h3><p>Built around your budget and your games, tested before you take it home.</p></li>
-    <li style="--i:2"><h3><span aria-hidden="true">&gt; </span>HOME NETWORK</h3><p>Strong Wi-Fi in every room, and ads blocked on every device before they load.</p></li>
-    <li style="--i:3"><h3><span aria-hidden="true">&gt; </span>PRIVACY + SAFETY</h3><p>Accounts locked down, plus one-on-one lessons on spotting scams.</p></li>
-    <li style="--i:4"><h3><span aria-hidden="true">&gt; </span>GAMING + SERVERS</h3><p>Minecraft servers with plugins, and every classic console in one box under the TV.</p></li>
-    <li style="--i:5"><h3><span aria-hidden="true">&gt; </span>AI SETUP</h3><p>The right AI tools picked, set up and explained so they save you time.</p></li>
-    <li style="--i:6"><h3><span aria-hidden="true">&gt; </span>MADE TO ORDER</h3><p>3D prints up to 300 mm a side, hand-blown glass and house plants.</p></li>
+    <li style="--i:0"><h3><button type="button" class="q" aria-expanded="false" aria-controls="q0"><span aria-hidden="true">&gt; </span>DEVICE REPAIR</button></h3><p>Phones, consoles and computers. Cracked, dead, slow or just acting strange.</p>
+      <div class="more" id="q0">
+        <p class="path" aria-hidden="true">C:\QUESTS\DEVICE_REPAIR.EXE</p>
+        <dl><dt>LOADOUT</dt><dd>Phone screens, batteries, charging ports, cameras and speakers. Console ports, loud fans, disc drives and drifting controllers. Computers that won&rsquo;t boot, crawl, overheat or need a new part.</dd><dt>COMMON BOSSES</dt><dd>The cracked screen, the phone that dies at 30%, the console that sounds like a jet, the laptop that took a coffee bath.</dd><dt>BRING</dt><dd>The device, its charger and the passcode. If it still turns on, back it up first.</dd></dl>
+      </div></li>
+    <li style="--i:1"><h3><button type="button" class="q" aria-expanded="false" aria-controls="q1"><span aria-hidden="true">&gt; </span>CUSTOM PCS</button></h3><p>Built around your budget and your games, tested before you take it home.</p>
+      <div class="more" id="q1">
+        <p class="path" aria-hidden="true">C:\QUESTS\CUSTOM_PC.EXE</p>
+        <dl><dt>LOADOUT</dt><dd>A parts list you approve before anything is ordered, then assembly, tidy cabling, Windows, drivers and a stress test. Upgrades to a PC you already own count too.</dd><dt>COMMON BOSSES</dt><dd>The prebuilt with a mystery power supply, the bottleneck nobody warned you about, the build that won&rsquo;t show a picture.</dd><dt>BRING</dt><dd>Your budget, the games or work it has to handle, and any parts you already have.</dd></dl>
+      </div></li>
+    <li style="--i:2"><h3><button type="button" class="q" aria-expanded="false" aria-controls="q2"><span aria-hidden="true">&gt; </span>HOME NETWORK</button></h3><p>Strong Wi-Fi in every room, and ads blocked on every device before they load.</p>
+      <div class="more" id="q2">
+        <p class="path" aria-hidden="true">C:\QUESTS\HOME_NETWORK.EXE</p>
+        <dl><dt>LOADOUT</dt><dd>Router placement and setup, mesh for big or stubborn houses, wired lines to the TV and consoles, a guest network for smart gadgets, and ad blocking for the whole house.</dd><dt>COMMON BOSSES</dt><dd>The dead zone in the bedroom, buffering at 8 p.m., the router from 2014, the shop that never got signal.</dd><dt>BRING</dt><dd>Your internet plan details and the router&rsquo;s login if you know it. A rough sketch of the house helps.</dd></dl>
+      </div></li>
+    <li style="--i:3"><h3><button type="button" class="q" aria-expanded="false" aria-controls="q3"><span aria-hidden="true">&gt; </span>PRIVACY + SAFETY</button></h3><p>Accounts locked down, plus one-on-one lessons on spotting scams.</p>
+      <div class="more" id="q3">
+        <p class="path" aria-hidden="true">C:\QUESTS\PRIVACY_SAFETY.EXE</p>
+        <dl><dt>LOADOUT</dt><dd>A password manager set up and filled in, two-step login on the accounts that matter, backups that run by themselves, and a sit-down lesson on spotting scam calls, texts and emails.</dd><dt>COMMON BOSSES</dt><dd>One password everywhere, the pop-up with a phone number, the gift card request, the account that got taken over.</dd><dt>BRING</dt><dd>The devices you use every day and a list of the accounts you care about most.</dd></dl>
+      </div></li>
+    <li style="--i:4"><h3><button type="button" class="q" aria-expanded="false" aria-controls="q4"><span aria-hidden="true">&gt; </span>GAMING + SERVERS</button></h3><p>Minecraft servers with plugins, and every classic console in one box under the TV.</p>
+      <div class="more" id="q4">
+        <p class="path" aria-hidden="true">C:\QUESTS\GAME_SERVERS.EXE</p>
+        <dl><dt>LOADOUT</dt><dd>Minecraft servers for Java or Bedrock with plugins, a whitelist and backups. A retro box that plays your classic games on a modern TV, with controllers mapped properly.</dd><dt>COMMON BOSSES</dt><dd>The server that dies when the laptop sleeps, the world with no backup, the old console that looks rough on a new TV.</dd><dt>BRING</dt><dd>How many players, which version, and the games or consoles you want on the box.</dd></dl>
+      </div></li>
+    <li style="--i:5"><h3><button type="button" class="q" aria-expanded="false" aria-controls="q5"><span aria-hidden="true">&gt; </span>AI SETUP</button></h3><p>The right AI tools picked, set up and explained so they save you time.</p>
+      <div class="more" id="q5">
+        <p class="path" aria-hidden="true">C:\QUESTS\AI_SETUP.EXE</p>
+        <dl><dt>LOADOUT</dt><dd>Picking tools that fit what you do, setting them up, and showing you how to use them on your real tasks. Includes what never to paste into one.</dd><dt>COMMON BOSSES</dt><dd>Six subscriptions and no idea which to open, answers that sound right and aren&rsquo;t, a messy process waiting to be automated.</dd><dt>BRING</dt><dd>Two or three jobs you wish took less time.</dd></dl>
+      </div></li>
+    <li style="--i:6"><h3><button type="button" class="q" aria-expanded="false" aria-controls="q6"><span aria-hidden="true">&gt; </span>MADE TO ORDER</button></h3><p>3D prints up to 300 mm a side, hand-blown glass and house plants.</p>
+      <div class="more" id="q6">
+        <p class="path" aria-hidden="true">C:\QUESTS\MADE_TO_ORDER.EXE</p>
+        <dl><dt>LOADOUT</dt><dd>3D printed parts up to 300 mm a side: brackets, knobs, clips, mounts and replacements for things nobody sells anymore. Hand-blown glass pieces. House plants.</dd><dt>COMMON BOSSES</dt><dd>The broken plastic part with no part number, the gift that has to be one of a kind, the empty windowsill.</dd><dt>BRING</dt><dd>A photo, a sketch, measurements or a model file. For glass and plants, just tell me what you have in mind.</dd></dl>
+      </div></li>
     <li style="--i:7" class="secret"><h3><span aria-hidden="true">&gt; </span>SECRET LEVEL</h3><p>Not on the list? <a href="#continue">Ask anyway.</a></p></li>
   </ul>
 </section>
@@ -1282,7 +1326,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;fo
 
 <footer>
   <span>Hooked &amp; Loaded LLC. Independent tech repair, builds and custom work.</span>
-  <span><a href="privacy/">Privacy</a> &nbsp; <a href="#top">Back to top</a></span>
+  <span><a href="tips/">All tips</a> &nbsp; <a href="guides/">Guides</a> &nbsp; <a href="privacy/">Privacy</a> &nbsp; <a href="#top">Back to top</a></span>
 </footer>
 
 </div>
@@ -1420,6 +1464,16 @@ if(!calm){
     if(remain<=0){ti=(ti+1)%tips.length;showTip(false,false)}
   },100);
 }
+
+/* ---------- Quests open into a detail window ---------- */
+[].forEach.call(document.querySelectorAll('.quests li'),function(li){
+  var b=li.querySelector('.q'),m=li.querySelector('.more');if(!b)return;
+  li.addEventListener('click',function(e){
+    if(e.target.closest('.more')||e.target.closest('a'))return;
+    var open=b.getAttribute('aria-expanded')!=='true';
+    b.setAttribute('aria-expanded',open);m.classList.toggle('open',open);blip(open?79:67);
+  });
+});
 
 /* ---------- Continue countdown ---------- */
 var cnt=$('count'),cv=9;
