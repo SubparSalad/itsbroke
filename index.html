@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-cvlem2Rlcb+inScVb7910PMAU98gRDEfAIUVUKXOWd4='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <script>document.documentElement.className="js"</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>It's Broke | Tech repair in southeast North Dakota</title>
@@ -23,56 +25,20 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#140B2E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
-<style>
-/* One committed arcade world, now with a cracktro streak: starfield, sine scroller, colour-cycling title,
-   and an original chiptune that stays off until the visitor asks for it. */
-:root{
-  color-scheme:dark;
-  --screen:#140B2E; --panel:#1B1040; --ink:#0B0620; --text:#F5F0FF; --dim:#C9BFEA;
-  --coin:#FFE14D; --hot:#FF6FB5; --shadow:#D6257F; --cyan:#3DE8FF; --oneup:#7CFF6B;
-  --pixel:"Press Start 2P","Courier New",monospace; --term:VT323,"Courier New",monospace;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--screen);color:var(--text);font:400 26px/1.25 var(--term);position:relative;font-variant-ligatures:none}
-body::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) 3px,rgba(0,0,0,.22) 3px,rgba(0,0,0,.22) 4px)}
-#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1;image-rendering:pixelated}
-h1,h2,h3{font-family:var(--pixel);font-weight:400;margin:0}
-p{margin:0}
-a{color:inherit}
-a:hover{color:#fff}
-button{font-family:inherit}
-:focus-visible{outline:3px solid var(--coin);outline-offset:4px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 24px 48px;display:flex;flex-direction:column;gap:56px}
-.todo{border-bottom:2px dashed var(--coin)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@keyframes blink{50%{opacity:0}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style>
+<link rel="preload" href="assets/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/home.css?v=2df59453">
+<script src="assets/site.js?v=ce03030c" defer></script>
+<script src="assets/home.js?v=e3374c0e" defer></script>
 </head>
 <body>
-<canvas id="stars" aria-hidden="true"></canvas>
 <div class="wrap">
 
-<style>
-.hud{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding-top:26px;font:400 13px/1.6 var(--pixel)}
-.hud .mark{color:var(--coin);text-decoration:none;font-size:16px}
-.hud nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px}
-.hud nav a{color:var(--cyan);text-decoration:none}
-.hud nav a:hover{color:#fff}
-#snd{display:inline-flex;align-items:center;gap:10px;font:400 12px/1.4 var(--pixel);background:var(--ink);color:var(--hot);border:3px solid var(--hot);padding:9px 12px;cursor:pointer}
-#snd:hover{color:#fff;border-color:#fff}
-#snd[aria-pressed="true"]{color:var(--oneup);border-color:var(--oneup)}
-#eq{width:20px;height:12px;image-rendering:pixelated}
-</style>
 <header class="hud" id="top">
   <a class="mark" href="#top">ITSBROKE.WTF</a>
   <nav aria-label="Sections">
-    <a href="#quests">QUESTS</a>
     <a href="#how">HOW TO PLAY</a>
+    <a href="#quests">QUESTS</a>
     <a href="#continue">CONTINUE</a>
     <a href="tips/">TIPS</a>
     <a href="guides/">GUIDES</a>
@@ -80,21 +46,6 @@ button{font-family:inherit}
   </nav>
 </header>
 
-<style>
-.title{display:flex;flex-direction:column;align-items:center;text-align:center;gap:28px;padding:clamp(16px,5vw,56px) 0 8px;animation:crt .6s cubic-bezier(.2,.8,.2,1) both}
-@keyframes crt{0%{transform:scale(.3,.006);filter:brightness(5)}35%{transform:scale(1,.006);filter:brightness(5)}100%{transform:none;filter:none}}
-.stage{font:400 13px/1.6 var(--pixel);color:var(--hot);animation:blink 1.4s steps(1) infinite}
-.title h1{font-size:clamp(20px,5vw,60px);line-height:1.35;color:var(--coin);text-shadow:4px 4px 0 var(--shadow);max-width:16ch}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){
-  .title h1{background:repeating-linear-gradient(to bottom,#FFE14D 0 16px,#FFC53D 16px 24px,#FF9A4D 24px 32px,#FF6FB5 32px 40px,#FF9A4D 40px 48px,#FFC53D 48px 56px);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(clamp(2px,.45vw,4px) clamp(2px,.45vw,4px) 0 var(--shadow));animation:raster 1.4s steps(7) infinite}
-}
-@keyframes raster{to{background-position:0 56px}}
-.title .pitch{max-width:48ch;font-size:clamp(26px,4vw,30px);text-wrap:balance}
-.start{font:400 16px/1.4 var(--pixel);background:var(--coin);color:var(--screen);text-decoration:none;padding:18px 26px;box-shadow:6px 6px 0 var(--shadow);transition:transform .08s steps(2),box-shadow .08s steps(2)}
-.start:hover{color:var(--screen);background:#FFEC85}
-.start:active{transform:translate(6px,6px);box-shadow:0 0 0 var(--shadow)}
-.scroller{display:block;width:100%;height:56px;border-top:2px solid #3B2A72;border-bottom:2px solid #3B2A72;background:rgba(11,6,32,.7)}
-</style>
 <section class="title">
   <p class="stage">STAGE 1: YOUR PROBLEM</p>
   <h1>GAME OVER FOR BROKEN TECH</h1>
@@ -104,107 +55,355 @@ button{font-family:inherit}
 
 <canvas class="scroller" id="scroller" height="56" aria-hidden="true"></canvas>
 
-<style>
-.box{border:4px solid var(--cyan);background:var(--panel);padding:clamp(20px,4vw,36px);display:flex;flex-direction:column;gap:22px}
-.label{font-size:clamp(18px,2.6vw,26px);line-height:1.4;color:var(--coin)}
-.quests{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-.quests>li{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;padding:6px 10px;margin:0 -10px;animation:pick 9.6s steps(1) infinite;animation-delay:calc(var(--i)*1.2s)}
-.quests h3{flex:0 0 330px;max-width:100%;font-size:14px;line-height:1.6;color:var(--cyan)}
-.quests h3 span{color:var(--hot)}
-.quests p{flex:1 1 380px}
-.quests .secret h3,.quests .secret a{color:var(--oneup)}
-@keyframes pick{0%{background:rgba(61,232,255,.10);box-shadow:inset 4px 0 0 var(--coin)}12.5%,100%{background:none;box-shadow:none}}
-.quests:hover li{animation:none}
-.quests>li:hover,.quests>li:focus-within{background:rgba(61,232,255,.14);box-shadow:inset 4px 0 0 var(--coin)}
-.quests>li:hover h3 span{animation:blink .5s steps(1) infinite}
-.quests .q{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer}
-.quests .q[aria-expanded="true"]{color:var(--coin)}
-.js .quests>li:has(.q){cursor:pointer}
-.more{flex:1 1 100%;margin:10px 0 8px;border:3px solid var(--oneup);background:var(--ink);padding:18px 22px 22px;cursor:auto;position:relative;z-index:3;font:400 17px/1.6 ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;color:#EDE8FF}
-.js .more{display:none}
-.js .more.open{display:block;animation:boot .4s steps(8) both}
-@keyframes boot{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
-.more .path{font:400 11px/1.8 var(--pixel);color:var(--oneup);overflow-wrap:anywhere}
-.more .path::after{content:"_";animation:blink 1s steps(1) infinite}
-.more h4{font:400 12px/1.6 var(--pixel);color:var(--hot);margin:18px 0 8px}
-.more ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
-.more li{padding-left:2ch;text-indent:-2ch;max-width:70ch}
-.more li::before{content:"> ";color:var(--oneup)}
-.more p{max-width:70ch}
-.quests .q[aria-expanded="true"] span{display:inline-block;transform:rotate(90deg) translateX(-2px);margin-right:.9em}
-@media (max-width:600px){.more{padding:14px 14px 18px;font-size:16px}.more .path{font-size:8px}}
-</style>
+<section class="box how" id="how">
+  <h2 class="label">HOW TO PLAY</h2>
+  <ol class="steps">
+    <li><span class="n">1</span><h3>TELL ME THE JOB</h3><p>What it is, what&rsquo;s wrong and when you need it.</p></li>
+    <li><span class="n">2</span><h3>GET THE PRICE</h3><p>Cost and timeline up front, before I start anything.</p></li>
+    <li><span class="n">3</span><h3>COLLECT YOUR LOOT</h3><p>Tested, working and explained in plain language.</p></li>
+  </ol>
+</section>
+
 <section class="box" id="quests">
   <h2 class="label">SELECT YOUR QUEST</h2>
   <ul class="quests">
-    <li style="--i:0"><h3><button type="button" class="q" aria-expanded="false" aria-controls="q0"><span aria-hidden="true">&gt; </span>DEVICE REPAIR</button></h3><p>Phones, consoles and computers. Cracked, dead, slow or just acting strange.</p>
+    <li><h3><button type="button" class="q" aria-expanded="false" aria-controls="q0"><span aria-hidden="true">&gt; </span>DEVICE REPAIR</button></h3><p>Phones, consoles and computers. Cracked, dead, slow or just acting strange.</p>
       <div class="more" id="q0">
         <p class="path" aria-hidden="true">C:\QUESTS\DEVICE_REPAIR.EXE</p>
-        <h4>WHAT YOU GET</h4><ul><li>Phones: screens, batteries, charging ports, cameras and speakers.</li><li>Consoles: video ports, loud fans, disc drives and drifting controllers.</li><li>Computers: won&rsquo;t boot, runs slow, overheats or needs a new part.</li></ul>
-        <h4>COMMON BOSSES</h4><ul><li>The cracked screen.</li><li>The phone that dies at 30%.</li><li>The console that sounds like a jet.</li><li>The laptop that took a coffee bath.</li></ul>
-        <h4>BRING</h4><p>The device, its charger and the passcode. If it still turns on, back it up first.</p>
+        <div class="cols">
+          <section class="blk"><h4>WHAT YOU GET</h4>
+<ul>
+  <li>Phones: screens, batteries, charging ports, cameras and speakers.</li>
+  <li>Consoles: video ports, loud fans, disc drives and drifting controllers.</li>
+  <li>Computers: won’t boot, runs slow, overheats or needs a new part.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>COMMON BOSSES</h4>
+<ul>
+  <li>The cracked screen.</li>
+  <li>The phone that dies at 30%.</li>
+  <li>The console that sounds like a jet.</li>
+  <li>The laptop that took a coffee bath.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>WHAT&#x27;S USUALLY WRONG</h4>
+<ul>
+  <li>Phone won’t charge: pocket lint packed into the port, more often than a dead port.</li>
+  <li>Phone dies early or shuts off in the cold: a worn battery. Replacing it is the cheapest way to make an old phone feel new.</li>
+  <li>Console turns on with no picture: usually a damaged video port, not a dead console.</li>
+  <li>Controller drifts: the stick itself is worn. Cleaning buys time. A new stick fixes it.</li>
+  <li>Computer is slow at everything: very often an old spinning hard drive.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>PARTS, PLAINLY</h4>
+<ul>
+  <li>Phone screens come in grades. A budget screen costs less and is a little dimmer. A premium one matches what the phone shipped with. When there’s a choice, you get both prices.</li>
+  <li>Recent iPhones can show a notice in Settings when a part didn’t come from Apple. I’ll tell you up front when that applies.</li>
+  <li>Everything gets tested before it goes back to you.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>BRING</h4>
+<ul>
+  <li>The device and its charger.</li>
+  <li>The passcode. I need it to test the screen, cameras and speakers afterwards.</li>
+  <li>What it does and when. “Dies at 30% when it’s cold” gets fixed faster than “battery’s weird.”</li>
+  <li>A backup, if it still turns on long enough to make one.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>READ UP</h4>
+<ul>
+  <li><a href="guides/wet-phone/">My phone got wet. Now what?</a></li>
+  <li><a href="guides/loud-console/">Why your console sounds like a jet</a></li>
+  <li><a href="guides/fix-or-replace/">Fix it or replace it?</a></li>
+</ul>
+          </section>
+        </div>
       </div></li>
-    <li style="--i:1"><h3><button type="button" class="q" aria-expanded="false" aria-controls="q1"><span aria-hidden="true">&gt; </span>CUSTOM PCS</button></h3><p>Built around your budget and your games, tested before you take it home.</p>
+    <li><h3><button type="button" class="q" aria-expanded="false" aria-controls="q1"><span aria-hidden="true">&gt; </span>CUSTOM PCS</button></h3><p>Built around your budget and your games, tested before you take it home.</p>
       <div class="more" id="q1">
         <p class="path" aria-hidden="true">C:\QUESTS\CUSTOM_PC.EXE</p>
-        <h4>WHAT YOU GET</h4><ul><li>A parts list you approve before anything is ordered.</li><li>Assembly, tidy cabling, Windows and drivers.</li><li>A stress test before it goes home.</li><li>Upgrades to a PC you already own.</li></ul>
-        <h4>COMMON BOSSES</h4><ul><li>The prebuilt with a mystery power supply.</li><li>The bottleneck nobody warned you about.</li><li>The build that won&rsquo;t show a picture.</li></ul>
-        <h4>BRING</h4><p>Your budget, the games or work it has to handle, and any parts you already have.</p>
+        <div class="cols">
+          <section class="blk"><h4>WHAT YOU GET</h4>
+<ul>
+  <li>A parts list you approve before anything is ordered.</li>
+  <li>Assembly, tidy cabling, Windows and drivers.</li>
+  <li>A stress test before it goes home.</li>
+  <li>Upgrades to a PC you already own.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>COMMON BOSSES</h4>
+<ul>
+  <li>The prebuilt with a mystery power supply.</li>
+  <li>The bottleneck nobody warned you about.</li>
+  <li>The build that won’t show a picture.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>WHERE THE MONEY GOES</h4>
+<ul>
+  <li>Graphics card: decides how games look and how smoothly they run. Usually the biggest slice of a gaming budget.</li>
+  <li>Processor: matters most for strategy and simulation games, streaming and video editing.</li>
+  <li>Memory: 16 GB is the floor for gaming now. 32 GB if you keep a lot open or edit video.</li>
+  <li>Storage: a fast solid-state drive, always. Games are huge, so plan on 1 TB or more.</li>
+  <li>Power supply and cooling: the boring parts that decide how quiet it is and how long it lasts. Never the place to save thirty dollars.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>DECIDE BEFORE THE PARTS LIST</h4>
+<ul>
+  <li>Your monitor. A 1080p screen and a 4K screen need very different machines.</li>
+  <li>Whether the budget covers the monitor, keyboard, mouse and Windows too.</li>
+  <li>Size, noise and lights. Small and silent costs more than big and glowing.</li>
+  <li>Part prices move every week, so a parts list is priced the day I send it.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>BRING</h4>
+<p>Your budget, the games or work it has to handle, and any parts you already have.</p>
+          </section>
+          <section class="blk"><h4>READ UP</h4>
+<ul>
+  <li><a href="guides/check-specs/">Find out what’s inside your computer</a></li>
+  <li><a href="guides/new-computer/">The first hour with a new computer</a></li>
+</ul>
+          </section>
+        </div>
       </div></li>
-    <li style="--i:2"><h3><button type="button" class="q" aria-expanded="false" aria-controls="q2"><span aria-hidden="true">&gt; </span>HOME NETWORK</button></h3><p>Strong Wi-Fi in every room, and ads blocked on every device before they load.</p>
+    <li><h3><button type="button" class="q" aria-expanded="false" aria-controls="q2"><span aria-hidden="true">&gt; </span>HOME NETWORK</button></h3><p>Strong Wi-Fi in every room, and ads blocked on every device before they load.</p>
       <div class="more" id="q2">
         <p class="path" aria-hidden="true">C:\QUESTS\HOME_NETWORK.EXE</p>
-        <h4>WHAT YOU GET</h4><ul><li>Router placement and setup.</li><li>Mesh Wi-Fi for big or stubborn houses.</li><li>Wired lines to the TV and consoles.</li><li>A guest network for smart gadgets.</li><li>Ad blocking for the whole house.</li></ul>
-        <h4>COMMON BOSSES</h4><ul><li>The dead zone in the bedroom.</li><li>Buffering at 8 p.m.</li><li>The router from 2014.</li><li>The shop that never got signal.</li></ul>
-        <h4>BRING</h4><p>Your internet plan details and the router&rsquo;s login if you know it. A rough sketch of the house helps.</p>
+        <div class="cols">
+          <section class="blk"><h4>WHAT YOU GET</h4>
+<ul>
+  <li>Router placement and setup.</li>
+  <li>Mesh Wi-Fi for big or stubborn houses.</li>
+  <li>Wired lines to the TV and consoles.</li>
+  <li>A guest network for smart gadgets.</li>
+  <li>Ad blocking for the whole house.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>COMMON BOSSES</h4>
+<ul>
+  <li>The dead zone in the bedroom.</li>
+  <li>Buffering at 8 p.m.</li>
+  <li>The router from 2014.</li>
+  <li>The shop that never got signal.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>KNOW YOUR GEAR</h4>
+<ul>
+  <li>Modem: the box from your provider that brings internet into the house.</li>
+  <li>Router: shares that connection and makes the Wi-Fi. Often the same box as the modem.</li>
+  <li>Mesh: several Wi-Fi units working as one network.</li>
+  <li>Access point: adds Wi-Fi at the end of a cable. The right fix for a shop, garage or basement.</li>
+  <li>Ethernet: the cable. Still the fastest and steadiest connection there is.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>HOW WHOLE-HOUSE AD BLOCKING WORKS</h4>
+<ul>
+  <li>A small box on your network refuses to look up the addresses that ads and trackers come from.</li>
+  <li>It covers phones, tablets, smart TVs and consoles, with nothing installed on any of them.</li>
+  <li>It can’t remove ads that come from the same place as the video, which includes most YouTube ads. Anyone who promises otherwise is guessing.</li>
+  <li>A site that breaks can be let through in a few seconds.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>BRING</h4>
+<p>Your internet plan’s speed, the router’s login if you know it, and a rough sketch of the house with the problem rooms marked.</p>
+          </section>
+          <section class="blk"><h4>READ UP</h4>
+<ul>
+  <li><a href="guides/wifi-dead-zones/">Fix Wi-Fi dead zones before you buy anything</a></li>
+  <li><a href="guides/browser-privacy/">Make your browser stop following you</a></li>
+</ul>
+          </section>
+        </div>
       </div></li>
-    <li style="--i:3"><h3><button type="button" class="q" aria-expanded="false" aria-controls="q3"><span aria-hidden="true">&gt; </span>PRIVACY + SAFETY</button></h3><p>Accounts locked down, plus one-on-one lessons on spotting scams.</p>
+    <li><h3><button type="button" class="q" aria-expanded="false" aria-controls="q3"><span aria-hidden="true">&gt; </span>PRIVACY + SAFETY</button></h3><p>Accounts locked down, plus one-on-one lessons on spotting scams.</p>
       <div class="more" id="q3">
         <p class="path" aria-hidden="true">C:\QUESTS\PRIVACY_SAFETY.EXE</p>
-        <h4>WHAT YOU GET</h4><ul><li>A password manager, set up and filled in.</li><li>Two-step login on the accounts that matter.</li><li>Backups that run by themselves.</li><li>A sit-down lesson on spotting scam calls, texts and emails.</li></ul>
-        <h4>COMMON BOSSES</h4><ul><li>One password everywhere.</li><li>The pop-up with a phone number.</li><li>The gift card request.</li><li>The account that got taken over.</li></ul>
-        <h4>BRING</h4><p>The devices you use every day and a list of the accounts you care about most.</p>
+        <div class="cols">
+          <section class="blk"><h4>WHAT YOU GET</h4>
+<ul>
+  <li>A password manager, set up and filled in.</li>
+  <li>Two-step login on the accounts that matter.</li>
+  <li>Backups that run by themselves.</li>
+  <li>A sit-down lesson on spotting scam calls, texts and emails.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>COMMON BOSSES</h4>
+<ul>
+  <li>One password everywhere.</li>
+  <li>The pop-up with a phone number.</li>
+  <li>The gift card request.</li>
+  <li>The account that got taken over.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>SCAMS GOING AROUND</h4>
+<ul>
+  <li>The pop-up that says you’re infected and shows a phone number. It’s an ad. Real warnings never list a number.</li>
+  <li>The text about an unpaid toll, a held package or a locked account, with a link.</li>
+  <li>The email from “the boss” who urgently needs gift cards.</li>
+  <li>The call from a grandchild in trouble who begs you not to tell anyone. Voices can be faked now.</li>
+  <li>The invoice for something you never bought, with a number to call to cancel.</li>
+  <li>What they share: hurry, secrecy and an odd way to pay.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>WHAT A LESSON COVERS</h4>
+<ul>
+  <li>Your own devices and your own accounts, at your pace.</li>
+  <li>How to check who really sent a message before you trust it.</li>
+  <li>What to do in the first five minutes after a bad click.</li>
+  <li>The settings to change once and never think about again.</li>
+  <li>Good for parents, grandparents and anyone who’s been burned once.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>BRING</h4>
+<p>The devices you use every day and a list of the accounts you care about most.</p>
+          </section>
+          <section class="blk"><h4>READ UP</h4>
+<ul>
+  <li><a href="guides/passwords-2fa/">Passwords, passkeys and two-step login</a></li>
+  <li><a href="guides/spot-phishing/">How to spot a fake email</a></li>
+  <li><a href="guides/hacked/">I think I got hacked. What now?</a></li>
+  <li><a href="guides/backups/">Back up your computer before you need to</a></li>
+</ul>
+          </section>
+        </div>
       </div></li>
-    <li style="--i:4"><h3><button type="button" class="q" aria-expanded="false" aria-controls="q4"><span aria-hidden="true">&gt; </span>GAMING + SERVERS</button></h3><p>Minecraft servers with plugins, and every classic console in one box under the TV.</p>
+    <li><h3><button type="button" class="q" aria-expanded="false" aria-controls="q4"><span aria-hidden="true">&gt; </span>GAMING + SERVERS</button></h3><p>Minecraft servers with plugins, and every classic console in one box under the TV.</p>
       <div class="more" id="q4">
         <p class="path" aria-hidden="true">C:\QUESTS\GAME_SERVERS.EXE</p>
-        <h4>WHAT YOU GET</h4><ul><li>Minecraft servers for Java or Bedrock.</li><li>Plugins, a whitelist and automatic backups.</li><li>A retro box that plays your classic games on a modern TV.</li><li>Controllers mapped properly.</li></ul>
-        <h4>COMMON BOSSES</h4><ul><li>The server that dies when the laptop sleeps.</li><li>The world with no backup.</li><li>The old console that looks rough on a new TV.</li></ul>
-        <h4>BRING</h4><p>How many players, which version, and the games or consoles you want on the box.</p>
+        <div class="cols">
+          <section class="blk"><h4>WHAT YOU GET</h4>
+<ul>
+  <li>Minecraft servers for Java or Bedrock.</li>
+  <li>Plugins, a whitelist and automatic backups.</li>
+  <li>A retro box that plays your classic games on a modern TV.</li>
+  <li>Controllers mapped properly.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>COMMON BOSSES</h4>
+<ul>
+  <li>The server that dies when the laptop sleeps.</li>
+  <li>The world with no backup.</li>
+  <li>The old console that looks rough on a new TV.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>MINECRAFT, PLAINLY</h4>
+<ul>
+  <li>Java Edition runs on computers and has the deepest pool of plugins and mods.</li>
+  <li>Bedrock Edition is the one on consoles, phones and tablets. The two don’t play together without a bridge.</li>
+  <li>Hosted at home: no monthly fee, but it needs a computer that stays on and a decent upload speed.</li>
+  <li>Rented: a monthly fee, always on, nothing humming in your house.</li>
+  <li>A whitelist means only the players you name can join. On a kids’ server it isn’t optional.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>THE RETRO BOX</h4>
+<ul>
+  <li>One small box on the TV’s HDMI port, a couple of controllers and a menu with box art.</li>
+  <li>Save anywhere, rewind a bad jump, and old games look right on a new screen.</li>
+  <li>You bring the games. I set the box up to play what you own. I don’t supply game files.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>BRING</h4>
+<p>How many players, which edition, and the games or consoles you want on the box.</p>
+          </section>
+          <section class="blk"><h4>READ UP</h4>
+<ul>
+  <li><a href="guides/steam-setup/">Set up Steam the right way</a></li>
+  <li><a href="guides/controller-on-pc/">Use a console controller on your computer</a></li>
+</ul>
+          </section>
+        </div>
       </div></li>
-    <li style="--i:5"><h3><button type="button" class="q" aria-expanded="false" aria-controls="q5"><span aria-hidden="true">&gt; </span>AI SETUP</button></h3><p>The right AI tools picked, set up and explained so they save you time.</p>
+    <li><h3><button type="button" class="q" aria-expanded="false" aria-controls="q5"><span aria-hidden="true">&gt; </span>AI SETUP</button></h3><p>The right AI tools picked, set up and explained so they save you time.</p>
       <div class="more" id="q5">
         <p class="path" aria-hidden="true">C:\QUESTS\AI_SETUP.EXE</p>
-        <h4>WHAT YOU GET</h4><ul><li>Tools picked to fit what you actually do.</li><li>Everything set up and signed in.</li><li>A walkthrough on your real tasks.</li><li>What never to paste into one.</li></ul>
-        <h4>COMMON BOSSES</h4><ul><li>Six subscriptions and no idea which to open.</li><li>Answers that sound right and aren&rsquo;t.</li><li>A messy process waiting to be automated.</li></ul>
-        <h4>BRING</h4><p>Two or three jobs you wish took less time.</p>
+        <div class="cols">
+          <section class="blk"><h4>WHAT YOU GET</h4>
+<ul>
+  <li>Tools picked to fit what you actually do.</li>
+  <li>Everything set up and signed in.</li>
+  <li>A walkthrough on your real tasks.</li>
+  <li>What never to paste into one.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>COMMON BOSSES</h4>
+<ul>
+  <li>Six subscriptions and no idea which to open.</li>
+  <li>Answers that sound right and aren’t.</li>
+  <li>A messy process waiting to be automated.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>WHAT IT&#x27;S GOOD AT</h4>
+<ul>
+  <li>First drafts: emails, listings, posts and the reply to that one customer.</li>
+  <li>Boiling a long document down to the part you need.</li>
+  <li>Explaining something at whatever level you ask for.</li>
+  <li>Spreadsheet formulas and cleaning up messy lists.</li>
+  <li>Getting you unstuck when the page is blank.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>WHERE IT LETS YOU DOWN</h4>
+<ul>
+  <li>It says wrong things with total confidence. Check anything that matters.</li>
+  <li>It doesn’t know your business until you tell it, and it may not know this week’s news.</li>
+  <li>Never paste in passwords, account numbers or a customer’s private details.</li>
+  <li>Free plans are fine for trying it out. Paying makes sense once it saves you an hour a week.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>BRING</h4>
+<p>Two or three jobs you wish took less time.</p>
+          </section>
+        </div>
       </div></li>
-    <li style="--i:6"><h3><button type="button" class="q" aria-expanded="false" aria-controls="q6"><span aria-hidden="true">&gt; </span>MADE TO ORDER</button></h3><p>3D prints up to 300 mm a side, hand-blown glass and house plants.</p>
+    <li><h3><button type="button" class="q" aria-expanded="false" aria-controls="q6"><span aria-hidden="true">&gt; </span>MADE TO ORDER</button></h3><p>3D prints up to 300 mm a side, hand-blown glass and house plants.</p>
       <div class="more" id="q6">
         <p class="path" aria-hidden="true">C:\QUESTS\MADE_TO_ORDER.EXE</p>
-        <h4>WHAT YOU GET</h4><ul><li>3D printed parts up to 300 mm a side.</li><li>Brackets, knobs, clips, mounts and replacements nobody sells anymore.</li><li>Hand-blown glass pieces.</li><li>House plants.</li></ul>
-        <h4>COMMON BOSSES</h4><ul><li>The broken plastic part with no part number.</li><li>The gift that has to be one of a kind.</li><li>The empty windowsill.</li></ul>
-        <h4>BRING</h4><p>A photo, a sketch, measurements or a model file. For glass and plants, just tell me what you have in mind.</p>
+        <div class="cols">
+          <section class="blk"><h4>WHAT YOU GET</h4>
+<ul>
+  <li>3D printed parts up to 300 mm a side, made on an enclosed Creality K1 Max.</li>
+  <li>Brackets, knobs, clips, mounts and replacements nobody sells anymore.</li>
+  <li>Hand-blown glass pieces.</li>
+  <li>House plants.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>COMMON BOSSES</h4>
+<ul>
+  <li>The broken plastic part with no part number.</li>
+  <li>The gift that has to be one of a kind.</li>
+  <li>The empty windowsill.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>FIND A MODEL FIRST</h4>
+<p>Somebody has probably already designed the thing you need. Search these, then send me the link.</p>
+<ul>
+  <li><a href="https://www.printables.com" target="_blank" rel="noopener">Printables</a>: well-documented models, most of them free.</li>
+  <li><a href="https://makerworld.com" target="_blank" rel="noopener">MakerWorld</a>: huge and growing fast. Lots of everyday gadgets.</li>
+  <li><a href="https://www.thingiverse.com" target="_blank" rel="noopener">Thingiverse</a>: the oldest library. Good for parts for older gear.</li>
+  <li><a href="https://thangs.com" target="_blank" rel="noopener">Thangs</a>: searches many model sites at once.</li>
+  <li>Some designers don’t allow their models to be printed for pay. I check the license before I quote.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>PICK A FILAMENT</h4>
+<p>Filament is the plastic the part is printed from. This printer is enclosed and runs hot, so it isn’t stuck with the basic kind. Tell me where the part will live and I’ll match it.</p>
+<ul>
+  <li>PLA: the everyday one. Stiff, crisp detail, the most colors. Goes soft in a hot car.</li>
+  <li>PETG: tougher, with a little give. Handles water and weather better than PLA.</li>
+  <li>ABS and ASA: for heat. ASA also holds up to sun, so it’s the outdoor pick.</li>
+  <li>TPU: rubbery. Bumpers, gaskets, feet and grips.</li>
+  <li>Nylon and carbon-fiber blends: the strongest and stiffest. For parts that carry a load.</li>
+  <li>Not every material is on hand every day. Ask, and I’ll tell you what’s loaded and what needs ordering.</li>
+</ul>
+          </section>
+          <section class="blk"><h4>BRING</h4>
+<p>A link to a model, a model file, or a photo with measurements. For glass and plants, just tell me what you have in mind.</p>
+          </section>
+        </div>
       </div></li>
-    <li style="--i:7" class="secret"><h3><span aria-hidden="true">&gt; </span>SECRET LEVEL</h3><p>Not on the list? <a href="#continue">Ask anyway.</a></p></li>
+    <li class="secret"><h3><span aria-hidden="true">&gt; </span>SECRET LEVEL</h3><p>Not on the list? <a href="#continue">Ask anyway.</a></p></li>
   </ul>
 </section>
 
-<style>
-.tip{border:4px solid var(--text);background:var(--ink);padding:clamp(20px,4vw,32px);display:flex;flex-direction:column;align-items:flex-start;gap:16px}
-.tip h2{font-size:14px;line-height:1.6;color:var(--oneup)}
-.tipbox{display:grid;align-self:stretch}
-.tips,.now{grid-area:1/1;font-size:clamp(30px,4vw,42px);line-height:1.1;color:#fff}
-.tips{list-style:none;margin:0;padding:0;display:grid}
-.tips li{grid-area:1/1;visibility:hidden}
-.now::after{content:"";display:inline-block;width:.45em;height:.8em;margin-left:6px;vertical-align:-.06em;background:var(--oneup);animation:blink 1s steps(1) infinite}
-.tip button{font:400 13px/1.4 var(--pixel);background:none;color:var(--hot);border:3px solid var(--hot);padding:12px 16px;cursor:pointer}
-.tip button:hover{background:var(--hot);color:var(--ink)}
-.tiprow{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}
-.timer{width:132px;height:12px;border:2px solid #3B2A72;padding:2px}
-.timer i{display:block;height:100%;width:0;background:var(--hot)}
-</style>
-<section class="tip">
+<section class="tip" data-src="assets/tips.txt?v=3b0b5bab" data-total="1000">
   <h2 id="tip-count">PRO TIP</h2>
   <div class="tipbox">
     <ul class="tips" aria-hidden="true">
@@ -217,1008 +416,6 @@ button{font-family:inherit}
     </ul>
     <p class="now" id="tip-now" aria-hidden="true">Rice is for dinner. It does not fix wet phones.</p>
   </div>
-  <script type="text/plain" id="tip-data">
-Rice is for dinner. It does not fix wet phones.
-Blowing in the cartridge never did anything. You know this.
-If it’s making a new noise, that’s not a feature.
-Your Wi-Fi isn’t haunted. The router is behind the fish tank.
-Hitting it only works in movies. Email me before round two.
-Whatever got spilled on it, just tell me. I’ve seen worse.
-Back up your stuff. Yes, now. I’ll wait.
-“Password123” is not a password. It’s an invitation.
-Off and on again works more often than anyone admits.
-A laptop on a blanket is a space heater with a keyboard.
-Dust is not a cooling upgrade.
-A gas station charger is a fire with a cable attached.
-If the battery is bulging, stop reading and unplug it.
-Your phone isn’t slow. It has 9,000 photos of your dog.
-Free Wi-Fi is free for everybody. Including that guy.
-Nobody from Microsoft is calling you. Ever.
-The pop-up says you have 47 viruses. The pop-up is the virus.
-One antivirus is plenty. Three is a bar fight.
-Updates are annoying. Getting hacked is more annoying.
-If the deal looks too good, the graphics card is a brick.
-Thermal paste: a pea, not a pancake.
-The power supply is the one part you never cheap out on.
-RGB adds zero frames. It does add happiness.
-Cable management is free therapy.
-RAM goes in harder than you think. Not that hard, though.
-Monitor plugged into the motherboard? A classic. No shame.
-Stick drift isn’t a skill issue. This time.
-Your console sounds like a jet because it’s full of cat.
-A console in a closed cabinet is an oven with a save file.
-Save often. In games and in life.
-Lag isn’t always your internet. Sometimes it’s your cousin.
-Wired beats wireless. Every time. Sorry.
-The router your internet company rents you is rarely the good one.
-Restart the router before you restart the argument.
-2.4 goes far. 5 goes fast. Pick your fighter.
-Your smart TV is watching you back. That can be turned down.
-Most ads are optional. I can block them for the whole house.
-If the app is free, you’re the product. Read what it wants.
-Two-factor is annoying for you and miserable for them.
-Passwords go in a manager, not on a sticky note.
-Your birthday is not a PIN. Everyone knows your birthday.
-That text about a package? You didn’t order a package.
-The prince does not need help moving his money.
-Grandma got asked for gift cards? Call before she drives.
-Check the sender. “Arnazon” is not Amazon.
-Don’t click it. You know which one I mean.
-A cracked screen is a countdown, not a personality.
-Screen protectors cost less than screens. Wild, I know.
-Your charging port is full of pocket lint. Bet.
-No paperclips in the charging port. Metal and batteries argue.
-Batteries like living between 20 and 80. Don’t we all.
-Minus 20 kills batteries. Keep the phone in an inside pocket.
-A dashboard in July cooks phones medium rare.
-Fell in the lake? Power it off. Do not “just check.”
-Hair dryers melt things. Phones are things.
-A case is cheaper than a regret.
-1% storage left is not a flex.
-Deleting the app doesn’t delete the account.
-The cloud is just somebody else’s computer.
-One backup is none. Two is one.
-A backup you never tested is a rumor.
-A clicking hard drive is saying goodbye. Listen to it.
-Files missing? Stop using that drive right now.
-SSDs don’t need defragging. Let them rest.
-“It was working yesterday” is how every story starts.
-Error messages are clues. Screenshot them before you click OK.
-“I didn’t change anything” is never the whole story. It’s fine.
-Ctrl+Z has saved more lives than seatbelts. Probably.
-Ctrl+Shift+T brings the tab back. You’re welcome.
-87 open tabs is a cry for help.
-Printers can smell fear.
-The printer isn’t broken. It’s a printer. That’s worse.
-Cheap ink is a gamble. So is expensive ink.
-Tried a different cable? Try a different cable.
-It’s always the cable. Except when it’s DNS.
-HDMI 1 or HDMI 2? It’s always the other one.
-USB goes in on the third try. That’s just science.
-Label your chargers. Future you says thanks.
-Minecraft servers eat RAM like creepers eat your house.
-Too many plugins and the server becomes a slideshow.
-Back up the world before you update the server.
-Never give a nine-year-old operator powers. Trust me.
-Old consoles aren’t junk. They’re sleeping.
-Batteries leaked in the old Game Boy? Often fixable. Ask.
-Your old PC isn’t dead. It wants an SSD.
-More RAM won’t fix a virus. It just gives it legroom.
-A PC sitting on carpet is a vacuum with a power button.
-Compressed air, short bursts. Hold the fan still.
-Vacuuming inside a PC builds static. Static builds regret.
-3D prints fail at 3 a.m. That’s the rule.
-The first layer is everything. In printing and in pancakes.
-If the print looks like spaghetti, it’s spaghetti. Start over.
-AI is confident, not correct. Check its homework.
-Don’t paste your passwords into a chatbot.
-A good question beats a fancy subscription.
-Plants don’t need Wi-Fi. They need you to stop overwatering.
-Hot glass looks exactly like cold glass. Ask me how I know.
-Half of tech support is “is it plugged in.” The rest is swearing.
-Cheap fixes get expensive when you wait.
-Your phone is water-resistant, like a paper towel is.
-A phone in the back pocket is a bet against your own butt.
-The toilet has claimed more phones than any lake.
-Face down on concrete is a phone’s favorite landing.
-“It only fell once” is what they all say.
-Tiny crack today, spiderweb by Friday.
-Glass splinters in your thumb are not a feature.
-Clear tape over a cracked screen is a bandage, not a cure.
-The mall kiosk screen is why your touch is weird.
-Green line down the screen? The display is writing its will.
-Ghost touches aren’t ghosts. It’s a dying screen.
-A phone that gets hot in your pocket is asking for help.
-Screen lifting at the edge? Battery’s swelling. Stop charging it.
-Never poke a puffy battery. It pokes back with fire.
-Battery at 78% health isn’t dying. It’s retiring.
-Phone dies at 30%? The battery is lying to you.
-Fast chargers are fine. Mystery chargers are not.
-A frayed cable with bare wire is a fuse, not a charger.
-The cable is cheaper than the port. Replace the cable first.
-Wiggle-to-charge means lint or a worn port. Usually lint.
-A wooden toothpick cleans a charging port. Gently. Powered off.
-Wireless charging through a thick case is a warm coaster.
-Charging under your pillow cooks the phone. Maybe the pillow.
-A phone left in a freezing truck sulks until it warms up.
-Cold phone, warm house: give it a minute before charging.
-Speaker sounds muffled? It’s full of pocket.
-Can’t hear callers? Clean the earpiece before blaming the carrier.
-Bluetooth acting up? Forget the device and pair it again.
-Airplane mode on and off fixes more signal than prayer does.
-Restart your phone weekly. It’s been awake since March.
-Storage full? It’s 400 screenshots of nothing.
-Clear out the group chat videos. All six gigabytes.
-Your photos are backed up, right? Right?
-Cloud backup takes two minutes to turn on. Regret takes years.
-Know your Apple ID password before the phone breaks, not after.
-A phone locked to someone else’s account is a paperweight.
-Buying used? Make sure it isn’t locked, blacklisted or stolen.
-Phones too cheap to be real are too cheap to be real.
-That refurbished phone has a past. Ask about battery health.
-Sign out and wipe it before you sell it. In that order.
-Factory reset before handing a phone to anyone. Anyone.
-A PIN of 1234 protects you from nobody.
-Your lock screen shows message previews to the whole bar.
-Apps don’t need your location “always.” Most don’t need it at all.
-That flashlight app does not need your contacts.
-If an app asks for everything, it wants everything.
-Delete the apps you haven’t opened since 2021.
-Auto-update your apps. Old apps are open windows.
-Update the phone too. Yes, even though the icons moved.
-The update didn’t slow your phone. The tired battery did.
-Low power mode all day is fine. The phone isn’t offended.
-Dark mode saves battery on OLED. Also your eyes at 2 a.m.
-Brightness at 100% all day is a battery bonfire.
-Swiping all your apps closed doesn’t save battery. Stop.
-Background refresh for 80 apps is why it’s dead by lunch.
-Your phone listens for “hey” all day. You can turn that off.
-Bubbles under the screen protector? Dust. Peel, clean, retry.
-Glass protectors die so your screen doesn’t have to.
-A cracked protector did its job. Thank it and replace it.
-A wallet case holds your cards and your excuses.
-Phone grips don’t make phones bounce.
-Kids and phones: buy the big ugly case. Trust me.
-The toddler didn’t break it. The toddler found its weakness.
-Sand and phones are enemies. Beach bag, zip-top bag.
-Pool, lake, hot tub: the phone stays on the towel.
-Salt water is worse than fresh. Power off, get it seen fast.
-Wet phone? Don’t charge it to “see if it works.”
-The little sticker inside turned red. It went swimming.
-“It never got wet” and the water sticker disagree.
-A steamy bathroom counts as water. Ask any speaker.
-Dropped it in the snow? Dry it, warm it slowly, don’t panic.
-A phone on a tractor fender is a phone in a field.
-Harvest claims phones. Check the cab floor first.
-Found the phone in the wash? Power off. Press nothing.
-Camera blurry? The lens is wearing your fingerprint.
-Wipe the lens with a soft cloth. Congratulations, new camera.
-Cracked camera glass makes every photo look haunted.
-Camera rattles? The stabilizer took a hit.
-Volume buttons stuck? Soda. It’s always soda.
-A sticky power button has been living in a cup holder.
-The vibration motor died. That’s why you missed every call.
-Silent mode is a switch. Check the switch.
-Do Not Disturb has been on since Tuesday. That’s why.
-No texts from one person? You blocked them. I’ll wait.
-Voicemail full? Nobody can leave a message. Delete some.
-Wi-Fi calling fixes dead zones at home. Turn it on.
-One bar in the basement is the basement’s fault.
-“Unlimited” data has limits. Read the small print.
-Roaming charges still exist. Check before the trip.
-A tablet is a big phone dropped by small people.
-Tablet stuck on the logo? Somebody unplugged it mid-update.
-Never interrupt an update. Not for anything. Let it cook.
-“Trust this computer?” Only if it’s your computer.
-Public USB ports can be sketchy. Bring your own charger.
-Two-year-old phone plus new battery feels like a new phone.
-A new battery is cheaper than a new phone. Every time.
-Fixing it beats financing another one for 36 months.
-Your old phone makes a fine music player or baby monitor.
-Old phones don’t go in the trash. Batteries and trucks fight.
-Recycle dead batteries. The landfill doesn’t want them either.
-The headphone jack is gone. The adapter’s in the junk drawer.
-One earbud quiet? Clean the contacts in the case.
-Earbud case won’t charge? Lint. Again. Always lint.
-Smartwatch won’t sync? Restart both. Ask questions later.
-Screen time says nine hours. I’m not judging. I’m impressed.
-You did not “barely touch it.” The screen saw everything.
-Autocorrect isn’t broken. It learned from you.
-Keyboard keeps “fixing” your name? Reset its dictionary.
-Keep your backup login codes somewhere that isn’t the phone.
-New phone? Move the authenticator app before wiping the old one.
-Moving your number goes smoother while the old phone works.
-Losing your phone is bad. Losing it unlocked is worse.
-Write down the IMEI. You’ll want it when it’s stolen.
-Find My only works if you turned it on before it vanished.
-Lost mode can show your number on the lock screen. Use it.
-The nearest Apple Store is a road trip. I’m closer.
-A road trip to the Apple Store costs more than most repairs.
-Screen protectors don’t fix cracks. They hide them, briefly.
-Cracked back glass means the water resistance left too.
-A bent phone isn’t “a little curvy.” It’s structural.
-Don’t sit on it. That’s the whole tip.
-Phones hate saunas, grills and the top of the wood stove.
-A charger should get warm. Not hot.
-Smells like burning? Unplug first, investigate second.
-A sparking outlet is an electrician problem, not a me problem.
-A power strip is not a surge protector. Read the label.
-Lightning storm? Unplug the expensive stuff.
-Your phone flashlight has been on in your pocket for an hour.
-Butt dials are a pocket problem and a lock screen problem.
-Kid mode exists. Use it before the in-app purchases start.
-Require a password for purchases. Your kid found the gem store.
-That $400 charge was a toddler buying coins. Lock it down.
-One-app lock keeps little fingers where they belong.
-Old chargers aren’t trash. Swollen power banks are hazards.
-A power bank left in a hot car is a science experiment.
-Cheap power banks lie about capacity. All of them.
-Car charger buzzing through the radio? Cheap charger. Bin it.
-A vent phone mount blocks your heat in January. Choose wisely.
-Car screen acting up? Try a better cable before blaming the car.
-Phone-to-car connection drops? It’s the cable. It’s always the cable.
-Texting in a tractor is still texting and driving.
-Notifications from 60 apps is why you can’t focus.
-Turn off notifications for games. The farm will survive.
-Your alarm didn’t fail. The volume was at zero.
-Screenshot the error. I can’t fix “it said something.”
-“It did a thing” is a start. A photo of the thing is better.
-Bring the charger and the passcode. I need both.
-I can’t unlock a phone you don’t own. Don’t ask.
-If the phone works fine, stop reading tips and go outside.
-A PC that won’t turn on: check the switch on the back first.
-The power strip has a switch too. It’s off.
-No picture? The monitor is on the wrong input.
-One beep is fine. Eight beeps is a conversation.
-Motherboard lights aren’t decoration. The red one means something.
-Standoffs go under the motherboard. Skip them and it shorts.
-The back plate goes in first. Everyone forgets once.
-Peel the plastic off the cooler before installing it. Please.
-The CPU only fits one way. Force is not a strategy.
-Bent pins are fixable with patience and bad language.
-More thermal paste is not more cooling.
-Old thermal paste turns to chalk. Chalk doesn’t cool.
-Fans have arrows. The arrows mean airflow, not vibes.
-Front in, back out. Air has to go somewhere.
-Every fan blowing out makes a vacuum. Dust loves a vacuum.
-A case with a solid glass front is a greenhouse.
-Zip ties are cheaper than regret.
-Never mix power supply cables between brands. Things die.
-Modular power cables are not universal. Ever.
-A $20 power supply protects nothing. It’s a grenade with a fan.
-Buy the power supply like it guards everything else. It does.
-650 watts runs most builds. You’re not mining the moon.
-Two sticks of RAM go in slots 2 and 4. Read the board.
-RAM won’t click in? It’s backwards. Check the notch.
-Turn on the memory profile. You paid for that speed.
-16 gigs is fine. 32 is comfy. 128 is bragging.
-Your browser will eat whatever RAM you feed it.
-The M.2 screw is tiny and already lost.
-An SSD is the best upgrade an old PC can get.
-Don’t fill an SSD to the brim. It needs room to breathe.
-Spinning hard drives hate being dropped. So do I.
-The graphics card needs its power cables. All of them.
-Plug the monitor into the graphics card. Yes, the lower one.
-Graphics card sagging? Prop it up before the slot gives up.
-A used mining card might be fine. Or a toaster. Test it.
-Shuts off while gaming? Heat or power supply. Usually.
-100 degrees Celsius is not “running warm.”
-Thermal throttling is your PC begging for a cleaning.
-Laptop fan screaming? It inhaled five years of lint.
-Laptops belong on hard surfaces. Beds are for people.
-A cooling pad helps. Cleaning the fan helps more.
-Don’t close a laptop on a pen. Or earbuds. Or a cat toy.
-Carry a laptop by the base, not the screen.
-Lines on the laptop screen after a drop? That’s the panel.
-Works on an external monitor? The screen died, not the laptop.
-Hinge crunching? Stop opening it from one corner.
-Spilled on the laptop? Power off, unplug, flip it. Then call.
-Sticky keys after soda are forever unless someone cleans them.
-A keyboard holds more crumbs than a toaster.
-Turn the keyboard over and shake. Marvel. Feel shame.
-A laptop battery at 40% health lasts as long as a sneeze.
-Leaving a laptop plugged in is fine. Leaving it hot is not.
-Wrong-wattage charger: slow charge, no charge or drama.
-Barrel plugs all look alike. They are not alike.
-USB-C charges everything, except when it doesn’t.
-Not every USB-C cable carries video. Welcome to USB-C.
-A dock fixes the one-port problem. Mostly.
-Blue USB ports are the fast ones. Use them for drives.
-Front USB ports die first. Be gentle.
-Eject the drive before pulling it. It’s not just a suggestion.
-A PC on the floor breathes carpet. Lift it up.
-Smoking near a PC coats the inside in brown glue.
-Pet hair plus fan equals felt. I’ve pulled out whole sweaters.
-Blow the dust out outside, not in the living room.
-Static is real in a North Dakota winter. Touch metal first.
-Wool socks on carpet in January: don’t build a PC like that.
-Building on the motherboard box is a proud tradition.
-Test it outside the case first. Save yourself a teardown.
-First boot, no picture? Don’t panic. Reseat the RAM.
-Reseating fixes more than it has any right to.
-“It POSTs” is the best sentence in PC building.
-Update the BIOS only when you need to. Never in a storm.
-Don’t change BIOS settings you can’t explain.
-Resetting the BIOS undoes the settings you shouldn’t have touched.
-Clock keeps resetting? Dead coin battery. Two bucks.
-Windows wants to restart. Let it. It’s been 47 days.
-Sleep is not shut down. Restart once in a while.
-“Do not turn off your computer” means do not turn it off.
-Updates at the worst moment are a scheduling problem. Schedule them.
-One blue screen is a hiccup. Daily is a diagnosis.
-Write down the blue screen code. It’s the only clue we get.
-Task Manager knows who’s hogging everything. Ctrl+Shift+Esc.
-Forty programs start with Windows. You use three.
-Trim the startup list. Your boot time will thank you.
-Toolbars are back? Somebody clicked Next too fast.
-Read the installer. Uncheck the “free” extras.
-Get software from the people who make it, not “free-downloadz.”
-Driver updater programs are the problem they claim to fix.
-Registry cleaners clean nothing. Skip them.
-“PC optimizer” is Latin for “more junk.”
-Disk pinned at 100%? That old hard drive is done.
-Drive light never stops? Something’s chewing on it.
-Under 10% free space, everything gets slow and weird.
-The Downloads folder is a landfill. Empty it.
-The Recycle Bin isn’t storage. Things in it are trash.
-The desktop is not a filing system. 300 icons is a lot.
-Name files something you’d search for. “Document1” isn’t it.
-“Final_v2_REAL_final” means you need folders.
-Save early, save often, save somewhere else too.
-Autosave is great until it isn’t. Ctrl+S anyway.
-Windows key + V is clipboard history. Life changing.
-Windows + Shift + S takes a screenshot. Stop photographing monitors.
-Alt+F4 closes things. It does not unlock free skins.
-Ctrl+Alt+Delete is not a punishment. It’s a tool.
-Ctrl+F finds the word. You don’t have to read the whole page.
-Windows key + L locks the PC. Use it before the pranks start.
-Caps Lock is on. That’s why the password failed.
-Num Lock is off. That’s why the numbers don’t work.
-Wireless mouse died? Batteries. It’s batteries.
-The mouse dongle is in the old laptop bag.
-Mouse skipping? Clean the sensor. It’s wearing a hair.
-A mousepad costs five dollars. The glass desk costs your sanity.
-Mechanical keyboards are loud. Your coworkers know.
-Two monitors make you twice as good at wasting time.
-You bought 144 hertz. It’s still set to 60. Fix that.
-The cheap HDMI cable is fine. The $90 one is the scam.
-Blurry text? You’re not at the screen’s real resolution.
-A bright screen at midnight ruins sleep. Night light exists.
-Webcam covers are fine. So is unplugging it.
-Your mic is muted. No, the other mute.
-Echo on calls? Somebody’s speakers. Wear headphones.
-Mic too quiet? Windows has it at 30. Check the levels.
-Crackling audio is usually a driver, sometimes a port.
-A battery backup saves your work when rural power blinks.
-Power flickers kill power supplies slowly. Protect them.
-Space heater and gaming PC on one circuit: pick one.
-Breaker trips when you game? That’s a wiring conversation.
-Prebuilt PCs skimp on the power supply. Always look.
-Prebuilts are fine. Just know which corner got cut.
-A $400 “gaming laptop” is a laptop that knows a gamer.
-An i7 from 2012 is not “still an i7.”
-More cores don’t fix a slow hard drive.
-The bottleneck is the oldest part. Or the user. Kidding. Mostly.
-Buy the monitor for your graphics card, not your dreams.
-Last year’s parts on sale beat this year’s at full price.
-Don’t pre-order hardware. Reviews exist for a reason.
-Keep the box for 30 days. Returns go easier with boxes.
-Register the warranty. Future you will lose the receipt.
-Open-box deals are great. Test them the day they arrive.
-Windows 10 support ended. Limping along has a cost.
-Your old PC can run Linux. It may even enjoy it.
-Chromebooks expire. Check the update date before buying used.
-A Mac is still a computer. It still needs backups.
-“Macs don’t get viruses” was never true. Just rarer.
-If it has a fan, it needs cleaning. If not, it needs air.
-The router goes in the middle of the house, not the basement corner.
-Routers work better up high. Not in a cabinet. Not behind the TV.
-Wi-Fi hates brick, concrete, mirrors and fish tanks.
-The microwave is why the video froze. Seriously.
-Naming your Wi-Fi “FBI Van” fools no one.
-Change the router’s admin password. “admin” is not a secret.
-Wi-Fi password taped to the router is fine. Bank password isn’t.
-Guest network for guests. And for the smart fridge.
-Smart bulbs don’t need to share a network with your taxes.
-Unplug the router for 30 seconds. Ten isn’t enough. Count.
-Restarting the router monthly is just hygiene.
-Routers get old. Six years is a good run.
-A new router won’t fix slow internet you’re not paying for.
-Run a speed test next to the router before blaming the Wi-Fi.
-Testing on Wi-Fi tests the Wi-Fi. Plug in to test the internet.
-Gigabit internet on a 2014 router is a sports car on gravel.
-Mesh beats extenders. Extenders repeat the problem, slower.
-An extender in a dead zone extends the dead zone.
-Mesh units go halfway to the dead spot, not in it.
-Ethernet is boring and perfect.
-Run a cable to the TV. The buffering stops.
-Gaming on Wi-Fi is playing with a thin blindfold on.
-Cat6 is plenty. Cat8 at home is marketing.
-The network cable the dog chewed is the problem.
-Push the cable in until it clicks. Half-in is not in.
-The broken clip on the plug is why it keeps falling out.
-A $20 network switch adds ports. No setup. Plug and forget.
-The modem and the router are different boxes. Sometimes one box.
-Lights on the modem mean things. Red is never good.
-Blinking orange on the modem means call the provider, not me.
-If the whole street is down, I can’t fix the street.
-Rural internet has more options than it did last year. Ask.
-A satellite dish under a tree is a tree-shaped outage.
-Snow on the dish? That’s your outage.
-Fixed wireless needs line of sight. The grain bin is in the way.
-Data caps are real. The 4K stream ate yours.
-The kids’ tablet updates ate the rest.
-Schedule big downloads overnight. The internet’s empty at 3 a.m.
-Somebody on your Wi-Fi? Change the password. Solved.
-The neighbor’s kid has had your password since 2019.
-Open Wi-Fi at home is a block party you didn’t plan.
-Hiding your network name stops nobody. It just annoys you.
-Turn off the push-button pairing on the router. It’s a side door.
-Router updates exist. Nobody does them. Do them.
-Opening a port is opening a door. Know what’s behind it.
-Don’t put the camera system on the open internet.
-Default camera passwords are on a list. A public one.
-Your baby monitor should not be viewable from another continent.
-Smart doorbells are great. Change the password anyway.
-Every smart gadget is a tiny computer that never updates.
-Cheap smart plugs phone home. Whose home is the question.
-“Works with voice assistants” doesn’t mean “works.”
-The voice assistant heard that. It hears everything.
-Ads on the TV’s home screen can be turned down. I’ll show you.
-A streaming stick is smarter than most smart TVs.
-Motion smoothing makes movies look like soap operas. Turn it off.
-Game mode on the TV cuts input lag. Use it.
-The soundbar is on the wrong input. It’s always the wrong input.
-Three remotes for one TV is a cry for help.
-The remote isn’t dead. The batteries are. Or the cat took one.
-Point the remote at the box, not the TV. Different box.
-Buffering at 8 p.m. is everybody streaming at once.
-Lower the video quality before you throw the TV out the window.
-A VPN hides your traffic from the coffee shop, not consequences.
-A free VPN is a business. You’re the inventory.
-Network-wide ad blocking makes the internet quiet again.
-Blocking ads at the router blocks a lot of tracking too.
-DNS is the internet’s phone book. When it breaks, nobody has a number.
-“Connected, no internet” is the router shrugging.
-Two gadgets claimed the same address. Restart both.
-If the printer has Wi-Fi, it’s on the wrong network. Guaranteed.
-The IRS doesn’t text. Or take gift cards.
-Nobody legit wants to be paid in gift cards. Nobody.
-Your bank will never ask for your password.
-“Act now or your account closes” is the scammer’s whole act.
-Urgency is the tell. Real problems can wait five minutes.
-Hang up. Call the number on the back of your card.
-Caller ID can be faked. So can that voice.
-“Grandma, I’m in jail” is why families need a code word.
-A pop-up with a support phone number is a scam. Every time.
-Microsoft will never lock your screen and ask you to call.
-Never let a stranger remote into your computer.
-Let them in already? Unplug the internet and call someone real.
-Changed your password after a scare? Change the email’s too.
-Your email password is the master key. Guard it hardest.
-One password everywhere means one breach everywhere.
-The dog’s name plus your birth year is not clever.
-Long beats complicated. Four random words win.
-A password manager remembers so you don’t have to.
-A spreadsheet called “passwords” is bold.
-The password hint shouldn’t be the password.
-Security questions: lie. Your mother’s maiden name is public.
-Text codes beat nothing. An authenticator app beats text codes.
-Never read a login code to anyone on the phone.
-“I sent you a code by mistake” is someone breaking in.
-The login alert you ignored was the important one.
-Check the link before you click. Hover. Read. Squint.
-“paypa1.com” is not PayPal.
-The padlock means encrypted, not honest.
-Typos in the email are a clue. So is “Dear Customer.”
-Invoice for something you didn’t buy? Don’t call the number on it.
-Weird attachment from a friend? Text them first.
-Your friend “selling a couch” got hacked.
-Marketplace buyer wants to send you a code? Scam.
-Overpaid by check and wants the difference back? Scam.
-“Kindly” from a stranger is a red flag with a bow on it.
-The hot single in your area is a guy in a call center.
-“Crypto recovery” recovers nothing but the rest of your money.
-Investment tip from a stranger online? You’re the investment.
-If you won a contest you never entered, you didn’t.
-A free gift card for a survey costs you your identity.
-QR codes on parking meters can be stickers. Look twice.
-Don’t scan mystery QR codes. Except mine. Mine are fine.
-“What was your first pet?” quizzes harvest security answers.
-Posting your vacation live tells burglars your schedule.
-Your kid’s name, school and birthday don’t need to be public.
-Check your privacy settings yearly. They move them on purpose.
-Search your own name. Then start deleting.
-Data brokers sell your address for pocket change. Opt out.
-Freeze your credit. It’s free and takes ten minutes.
-Check your credit report yearly. Also free.
-A breach notice isn’t junk mail. Change that password.
-Old accounts you forgot still have your data. Close them.
-Shred mail with your name on it. Dumpster diving is real.
-Peel the label off the box before it hits the curb.
-The USB stick from the parking lot stays in the parking lot.
-Lock the computer when you walk away. Coworkers are feral.
-Public computers remember things. Log out. Then check.
-Private browsing hides history from your family, not the internet.
-Clearing cookies logs you out and loses the trackers. Worth it.
-Browser wants to save your card? Think about who else uses it.
-Use a credit card online, not debit. Better protection.
-If the site looks like 2004, don’t type your card number.
-A brand-new store with a too-good deal is the bait.
-Check the address bar on the checkout page. Every time.
-“Your package is being held” texts go straight in the bin.
-Report scam texts, then delete. Don’t reply to strangers.
-Robocall says press 1? Press nothing. Hang up.
-Teach your parents the gift card rule. Then teach it again.
-Scammers are pros. Getting fooled isn’t stupid. Staying quiet is.
-Got scammed? Call the bank first, feelings second.
-When in doubt, ask someone. That’s literally my job.
-A console standing on end needs its stand. Not optional.
-The console goes in open air, not the TV stand’s sauna.
-Stacking consoles is stacking heaters.
-Dust the vents. The console is wheezing.
-Fan getting louder over the months is dust, not age.
-Yanking the HDMI cable sideways kills the port.
-Unplug the cables before moving a console. Ports aren’t handles.
-No signal? Try another HDMI cable before you cry.
-Then another TV port. Then you may cry.
-A console that beeps and shuts off is overheating.
-Disc won’t read? Clean it with a soft cloth, center out.
-Wiping in circles is how you scratch a disc. Go straight out.
-Toothpaste doesn’t fix discs. It fixes teeth.
-A grinding disc drive is asking for retirement.
-Don’t move the console with a disc spinning.
-Stuck disc? There’s a manual eject. No butter knives.
-Kids put things in disc slots. Coins. Crackers. Other discs.
-Two discs in one drive is a toddler special.
-Console storage full? Delete the game you finished in 2022.
-Adding an SSD to a PS5 is a short job. Mind the heatsink.
-External drives suit old games. New ones want fast storage.
-Never unplug a console mid-update. The update remembers.
-Safe mode exists. It has saved many “dead” consoles.
-Rebuilding the database fixes a sluggish PlayStation menu.
-A full power cycle clears an Xbox’s bad mood. Hold the button.
-Switch won’t turn on? Hold power 15 seconds. Then charge an hour.
-A flat Switch battery takes a while to wake up. Patience.
-Off-brand Switch docks have killed Switches. Buy carefully.
-Joy-Con drift is a design problem, not a you problem.
-Magnetic sticks don’t wear the same way. Worth the upgrade.
-Air under the stick cap is a band-aid. Sometimes a good one.
-Controller won’t sync? Plug it in with a cable first.
-The pinhole on the back of the controller is a reset button.
-Some USB cables only charge. They lie by omission.
-Rage-throwing a controller is a $70 decision.
-The wall did not start it.
-Sticky buttons are soda, chips or both.
-Wash your hands before gaming. Controllers are petri dishes.
-Controller dying fast? The battery is replaceable.
-Rechargeable AAs pay for themselves in one Xbox controller.
-Drifting in the menu means it’s not your aim. In game, well.
-Deadzone settings hide mild drift. For a while.
-Lag isn’t always the internet. Sometimes it’s the TV’s picture mode.
-Headset crackling? Something’s between it and the dongle.
-Strict NAT is why you can’t join your friend.
-Slow console downloads? Wire it. Or at least move it closer.
-Pausing and resuming a download is weirdly effective.
-Two-step login on the gaming account. Kids get hacked for skins.
-Never share the account with “a friend from school.”
-Free in-game currency sites are account-theft sites.
-Nobody is giving away Robux. Nobody.
-“Trade me first” is how the scam starts.
-Parental controls take 20 minutes and save 20 arguments.
-Set spending limits before the lesson gets expensive.
-Time limits work better when the console enforces them.
-Voice chat with strangers is a setting, not a requirement.
-Game ratings come with reasons. Read the reasons.
-Digital games live on the account. Protect the account.
-Used discs are fine. Used download codes are used.
-Gray-market game keys are cheap for a reason.
-Pre-load the game. Launch night is a traffic jam.
-Day-one patches are bigger than the game. Plan ahead.
-Back up saves before you sell or reset. Then check the backup.
-Sign out before a factory reset. Your licenses go with you.
-Old consoles have a clock battery too. It’s a coin cell.
-Cartridge saves die when the little battery does. Replaceable.
-Clean cartridge contacts with alcohol on a swab. Gently.
-No sandpaper on cartridge pins. Ever.
-A blinking NES is the connector, not the game. Usually.
-Don’t push the cartridge down harder. It heard you.
-Yellowed plastic is sunburn. It can be reversed, carefully.
-Mushy old controller buttons? New rubber pads are cheap.
-Old tube TVs hold a charge. Don’t open one for fun.
-Light guns need a tube TV. Flat screens confuse them.
-Old consoles look rough on new TVs without the right adapter.
-The $10 adapter makes it fit. It doesn’t make it pretty.
-Dim screen, quiet sound on an old handheld? Tired capacitors.
-Batteries leaked in the bay? Vinegar, swab, patience.
-Take batteries out of anything going into storage.
-The attic is too hot for consoles. The shed is too damp.
-Boxes and manuals are worth money. Stop throwing them out.
-Reproduction carts aren’t the real thing. Know what you’re buying.
-If the “rare” game is $15, it’s not the rare game.
-A box with “50,000 games” has 49,000 you’ll never open.
-One good setup beats ten thousand broken games.
-Back up your own cartridges. That’s the clean way.
-Good filters make old games look how you remember them.
-Input lag ruins platformers. Wired controller, game mode.
-Save states aren’t cheating. They’re self-care.
-Rewind is cheating. Use it anyway.
-Map the controls once, properly. Future you says thanks.
-A cheap controller ruins a good emulator.
-Wireless controllers lag a hair. Fighting game fans can taste it.
-The handheld’s memory card is the weak link. Buy a good one.
-Fake memory cards lie about their size, then eat your saves.
-Back up the memory card before it becomes a tiny coaster.
-Handheld PC drifting? Different stick, same story. Fixable.
-Verify the game files before reinstalling 120 gigabytes.
-Update the graphics driver. Then the game. Then blame the game.
-“Runs fine on my machine” has never helped anyone.
-Mods break after updates. Back up the folder first.
-Read the mod’s requirements. All of them. In order.
-Load order matters. The crash is telling you so.
-One mod at a time. Then you know who to blame.
-Minecraft needs more RAM than you think, less than you’d give.
-Giving Minecraft all your RAM makes it worse. Really.
-Java and Bedrock don’t play together without help.
-Server and players need the same version. Check that first.
-A server on the family laptop dies when the laptop sleeps.
-Whitelist the server. Griefers find open ones fast.
-Post the server rules. Back up for when they’re ignored.
-Daily server backups. Creepers don’t care about your feelings.
-One lag machine built by a twelve-year-old can end a server.
-Too many cows in one pen will lag the whole world.
-View distance at 32 is a slideshow for everyone.
-Plugins update on their own schedule. Don’t update the server first.
-Test new plugins on a copy, not on the world with the castle.
-Permissions: deny by default, then add. Never the reverse.
-The answer to “can I have creative mode” is no.
-Operator status is for adults and proven non-arsonists.
-Hosting from home shows your address to every player. Know them.
-Paid server hosts are cheap. Your electric bill isn’t.
-A Raspberry Pi can run a small server. Small.
-LAN parties are back. Bring a power strip and a network switch.
-Label your controller at a LAN party. They all look alike.
-Bring your own headset. Borrowed ones are damp.
-Frame rate over resolution. Always.
-Turn off motion blur. You’re welcome.
-V-Sync fixes tearing and adds lag. Pick your poison.
-Your monitor has a game mode too. It’s buried in a menu.
-A 60 hertz TV can’t show 120 frames, whatever the box said.
-Streaming with slow upload is a slideshow with commentary.
-Check your mic before going live. We can hear the chips.
-Take a break every hour. Wrists aren’t replaceable.
-Blink. You haven’t since the boss fight started.
-The game will be there tomorrow. So will the save, if you saved.
-If it’s just a bad game, I can’t fix that.
-Three copies, two places, one not in your house.
-A backup on the same drive is a second copy of the problem.
-A drive in a drawer since 2019 is a hope, not a backup.
-Backups you have to remember don’t get done.
-Automate the backup. Robots don’t forget.
-Try restoring one file. Today.
-Sync isn’t backup. Delete it here, it’s gone there.
-The cloud drive is full. Nothing’s saved since June.
-Photos live on the phone, the cloud and one drive. Minimum.
-Wedding photos on one USB stick is a horror story waiting.
-USB sticks are for moving files, not keeping them.
-Flash drives die without warning. Not even a goodbye.
-The flash drive from the checkout aisle is cheap inside too.
-Memory cards wear out. Swap them before the big trip.
-Format the card in the camera, not the computer.
-Don’t pull the card while the light’s blinking.
-A hard drive dropped while spinning is a maraca.
-Drive clicking or grinding? Power it off. Every minute costs data.
-The freezer trick for dead drives is a myth. Skip it.
-Don’t open a hard drive. Dust is a boulder in there.
-Data recovery is expensive. Backups are cheap. Do the math.
-Deleted isn’t gone until something writes over it. Stop writing.
-Recovery software goes on a different drive, not the dying one.
-“Delete” doesn’t wipe a drive. Selling it takes more.
-The old computer in the closet still holds your tax returns.
-Pull the drive before you recycle the PC.
-A drill through a hard drive is cheap, effective security.
-Encrypt the laptop. Thieves should get hardware, not files.
-Write down the recovery key. Not on the laptop.
-Family videos on VHS are fading. Convert them while they play.
-Burned discs rot. Your 2004 photo CD may already be gone.
-Scan the old photos. Floods don’t care about shoeboxes.
-Label the backup drive. “New Volume” tells nobody anything.
-Two backup drives, swapped monthly. One lives elsewhere.
-A fireproof box helps. Offsite helps more.
-Email is not file storage. It’s a filing cabinet on fire.
-45,000 unread emails is a lifestyle, not a repair.
-Unsubscribe from the store. You bought socks once.
-Mark spam as spam. Deleting teaches the filter nothing.
-Check the spam folder before swearing it never arrived.
-“Reply all” is a loaded weapon.
-BCC the big list. Nobody wants 200 strangers’ addresses.
-Attachments over 25 megs won’t send. Use a link.
-The “boss” emailing you for gift cards isn’t your boss.
-Check the actual address, not the display name.
-Out-of-office replies tell scammers you’re gone. Keep it vague.
-Don’t email passwords. Especially not to yourself.
-One email account for junk signups saves the real one.
-Forty browser extensions is thirty-six too many.
-An extension that “improves your search” needs to go.
-Homepage changed by itself? Something moved in.
-Clear the cache when a site acts weird. Then blame the site.
-Try another browser before declaring the internet broken.
-“Allow notifications?” No. The answer is no.
-That’s not a virus alert. It’s a notification you allowed.
-Bookmark the bank. Don’t search for it every time.
-The first search result is often an ad. Scroll.
-Most “Download” buttons on download sites are fake.
-PDFs open in the browser. You don’t need a mystery reader.
-Free online PDF converters see your whole document.
-Don’t upload your tax return to a free PDF merger.
-Print to PDF is built in. You already own it.
-The printer is offline because it’s sulking. Restart both.
-Clear the print queue. One stuck job blocks the rest.
-“Paper jam” with no jam visible? It’s in the back.
-Fan the paper before loading. Damp paper jams.
-Ink dries up if you never print. Print a page a month.
-Inkjet for photos, laser for everything else.
-Laser toner lasts years. Inkjets drink.
-“Starter” cartridges come half empty. On purpose.
-Low ink warnings start at “plenty left.”
-The printer wants cyan to print black. I don’t make the rules.
-Ink subscriptions can lock your ink if you cancel. Read first.
-Printer drivers come from the maker’s site, not a pop-up.
-Wi-Fi printers fall off the network. A cable never does.
-Give the printer a fixed address and it stops vanishing.
-Scan with your phone. It beats the flatbed for most things.
-Faxing still exists. I’m as sorry as you are.
-A label maker pays for itself the first time you move.
-Label both ends of the cable. Behind the TV is a jungle.
-Photograph the wiring before unplugging. Future you needs the map.
-Velcro ties, not zip ties, for cables you’ll move again.
-Don’t staple cables. Electricity dislikes staples.
-Extension cords aren’t permanent wiring.
-Power strips plugged into power strips is how fires say hello.
-Surge protectors wear out. The one from 2006 is a power strip.
-Space heaters plug into the wall, not the power strip.
-A battery backup beeping every minute wants a new battery.
-Cables die at the bend. Stop wrapping them tight.
-Pull the plug, not the cord.
-The cable that came in the box was the cheap one.
-Long USB cables lose power. Short and thick wins.
-A hub without its own power can’t run everything.
-HDMI past 25 feet gets flaky. There are better ways.
-Adapters stacked on adapters are a tower of maybe.
-Two ports that look identical aren’t. Check the tiny symbol.
-The right cable is in the box you threw away.
-Keep one drawer of cables. One. Not four.
-You don’t need the printer cable from 1998. Let it go.
-Antenna cable hand-tight is fine. Wrenches are for plumbers.
-The splitter from 1994 behind the TV is hurting your signal.
-Webcam at eye level. Nobody needs the nostril angle.
-Light in front of you, not behind. You’re not a witness.
-Mute when you’re not talking. We can hear the dog.
-Close the other 30 tabs before the video call.
-Join the call two minutes early. Updates love call time.
-Share the window, not the whole screen. We saw your tabs.
-Wired headphones never need charging. Just saying.
-Bluetooth has a range. The kitchen is past it.
-Pairing mode is holding the button longer than feels right.
-Laptop speakers aren’t speakers. They’re suggestions.
-Turn it down. Ringing ears are forever.
-Clean your earbuds. That’s not a tip, that’s a plea.
-Monitor at arm’s length, top edge at eye level.
-The $30 chair is costing you a $3,000 back.
-Take the laptop off your lap. It’s cooking you both.
-Every 20 minutes, look 20 feet away for 20 seconds.
-Clean the screen with a dry microfiber. No window cleaner.
-Paper towels scratch screens. Your shirt is worse.
-Coffee goes on the other side of the desk.
-Lids on drinks. This is the whole tip.
-Don’t eat over the keyboard. The crumbs unionize.
-The cat walked on the keyboard. That’s why it’s in Arabic.
-Leaned on Shift and it beeped? You turned on Sticky Keys. It’s fine.
-Screen sideways? Ctrl+Alt+arrow. The kid did it.
-Browser lost its top bar? F11. Press it again.
-Everything huge? Ctrl+0. You held Ctrl and scrolled.
-Typing over your own words? You bumped the Insert key.
-Read the error message. It’s usually telling the truth.
-“Are you sure?” is a real question. Think.
-If you don’t know what it does, don’t delete it from System32.
-“Remember me” on a shared computer remembers you to everyone.
-Shared family PC? Everyone gets their own login.
-Kids get a standard account. Not admin. Never admin.
-Write down what changed before it broke. That’s usually the fix.
-One change at a time. Then you know what worked.
-Photograph the settings before you change them.
-If it works, don’t touch it. If you touched it, tell me what.
-Level the print bed. Then level it again. Then accept it.
-A clean print bed sticks. A greasy fingerprint doesn’t.
-Wash the build plate with dish soap. Magic.
-Too close and it won’t come off. Too far and it won’t stay on.
-Watch the first layer. Then you can walk away. Maybe.
-Wet filament pops and strings. Dry it.
-Filament left out all summer is a sponge.
-PLA in a hot car becomes modern art.
-PETG sticks to everything, including your patience.
-ABS smells bad because it is bad. Ventilate.
-Flexible filament prints slow. No, slower.
-Faster isn’t better if the little boat looks melted.
-Supports are a necessary evil. Turning the part is the cure.
-Overhangs past 45 degrees want help.
-Bridges need cooling and optimism.
-Stringing is retraction, temperature or wet filament. Pick three.
-A layer shift halfway up is a loose belt or a collision.
-A clicking extruder is a clogged nozzle giving up.
-Nozzles wear out. Brass is soft. Swap it.
-Glow-in-the-dark filament eats brass nozzles for breakfast.
-Don’t run a long print with nobody home. Keep a smoke alarm near.
-An enclosure keeps heat in and cats out.
-Cats love moving print beds. Print beds don’t love cats.
-Print turned to spaghetti? Stop it and save the filament.
-A failed print at 95% is a rite of passage.
-More walls, less infill, stronger part.
-Print holes a hair big. Plastic shrinks, bolts don’t.
-Print a test piece before the 14-hour version.
-Measure twice, slice once.
-Calipers are the best $25 you’ll spend.
-That model online was tuned for someone else’s printer.
-Layer lines are honest. Sand, prime and paint if you want lies.
-PLA isn’t dishwasher safe. It comes out abstract.
-Parts near an engine need tougher plastic than PLA.
-“Can you print this?” Probably. “By tonight?” Let’s talk.
-A phone stand is two hours of robot work. Printing isn’t instant.
-AI makes things up with a straight face. Check what matters.
-AI is a confident intern, not an oracle.
-Ask AI for sources. Then check the sources exist.
-Don’t paste customer data into a free chatbot.
-If it’s private, don’t type it into a box on the internet.
-Tell the AI who it’s writing for. The answer gets better.
-Give the AI an example. Then it stops guessing.
-“Make it shorter” is a valid thing to tell an AI.
-AI can draft the email. You still read it before sending.
-Unread AI writing is how typos become policy.
-Use AI for the boring first draft, not the final say.
-AI is great at explaining error messages. Paste the whole thing.
-AI summaries save time and skip things. Skim the original.
-Voice clones exist. “Mom” asking for money gets a callback.
-That celebrity pushing crypto in a video isn’t that celebrity.
-If a photo looks too perfect, count the fingers.
-AI “detectors” guess. Don’t bet a grade on one.
-Free AI tools are free the way puppies are free.
-You don’t need six AI subscriptions. Pick one. Learn it.
-The best AI tool is the one you actually open.
-Automating a mess gives you a faster mess.
-Fix the process first. Then let the robot do it.
-Keep a human in the loop for anything involving money.
-New chat for a new topic. Old context makes weird answers.
-Saying please to the AI is optional. Checking its math isn’t.
-Glass doesn’t forgive rushing. Neither do batteries.
-Hot glass meets cold water and the project is over.
-Handmade glass has quirks. That’s how you know a person made it.
-Boiling water into a cold glass is a gamble.
-Custom glass takes days. It has to cool slowly.
-A chip on the rim is a sharp edge. Often fixable.
-Plants die from too much love. Put the watering can down.
-Finger in the dirt. Dry two inches down? Now water.
-Yellow leaves: too wet. Crispy leaves: too dry. Usually.
-Pots need drain holes. Otherwise it’s a swamp.
-North Dakota winters are dark. The plant wants the south window.
-Don’t park a plant on the heat register.
-A drafty window in January is a plant’s worst seat.
-Pothos survives anything. Start there.
-Snake plants thrive on neglect. Finally, a plant for you.
-Tiny flies around the pot mean the soil’s too wet.
-Repot when roots escape the bottom, not on a whim.
-Plants lean toward light. Turn the pot weekly.
-Dusty leaves can’t breathe. Wipe them.
-New plant? Keep it apart for a week. Bugs hitchhike.
-A grow light on a timer fixes February.
-“It just stopped” is step two. I need step one.
-Tell me what happened right before. Even the embarrassing part.
-I’ve heard worse. I promise.
-“My kid did it” is popular. So is “my husband.” No judgment.
-Bring the password. I can’t guess it and I won’t try.
-Bring the charger. Especially the weird one.
-Back it up before you hand it over, if it still turns on.
-I’ll tell you if it’s not worth fixing. That part’s free.
-Sometimes the fix costs more than the thing. I’ll say so.
-Cheap, fast, good: you know how this works.
-You get the price before the work. That’s the deal.
-A second opinion is fine. I give them too.
-“The other guy said it’s unfixable” is my favorite sentence.
-If three people have opened it already, tell me.
-Missing screws tell stories.
-Super glue is not a repair. It’s a complication.
-Duct tape buys time. It doesn’t buy a fix.
-Spray lubricant does not belong in electronics. Ever.
-If it rattles, something’s loose. If it stops, it found a home.
-Smoke is bad. Smoke that stopped is not “fixed.”
-The magic smoke only comes out once.
-Leftover screws after reassembly are a personality test.
-Warranty first. If it’s covered, use it before I touch it.
-You own it. You’re allowed to fix it.
-Right to repair is a good thing. Glue is the enemy.
-They want you to buy a new one. I want you to keep this one.
-Newer isn’t always better. Sometimes it’s just newer.
-The best gadget is paid off and still works.
-Keep receipts in a phone album called “Receipts.”
-Photograph serial numbers before the sticker wears off.
-Insurance wants model numbers after the fire, not guesses.
-Keep the Wi-Fi password in the house binder. Have a house binder.
-One note listing your accounts saves your family a nightmare.
-Teach one other person how the house tech works.
-Label the breaker box while the lights are on.
-Know where the internet enters the house. It matters at 9 p.m.
-Storm coming? Charge everything now.
-A power bank in the truck is cheap blizzard insurance.
-Keep a paper list of important numbers. Phones die.
-Cold garage to warm house: let electronics warm up first.
-Mice love warm electronics. Check the shop PC for tenants.
-Grain dust and computers: blow it out twice a season.
-The shop radio’s been on since 1997. Leave it. It earned it.
-Tech doesn’t hate you. It’s indifferent. That’s worse.
-Everything is fixable until someone “tries one more thing.”
-When it’s broke, you know where to click.
-The TV isn’t broken. Someone sat on the remote.
-“No signal” on the TV means wrong input nine times out of ten.
-A TV mounted above the fireplace is a neck problem with a view.
-Wall-mount into studs. Drywall anchors are lying to you.
-Measure the TV stand before buying the TV. Width, not diagonal.
-Store demo mode makes the TV look radioactive. Turn it off.
-Extended TV warranties pay for the salesman’s lunch.
-The streaming app froze? Unplug the TV for a minute.
-Sharing streaming passwords was fun while it lasted.
-Cancel the free trial the day you start it. You keep the month.
-Five streaming services cost more than cable did. Count them.
-An antenna gets local channels free. Forever. In HD.
-A dash cam costs less than one argument with an insurance adjuster.
-Dash cam memory cards wear out fast. Check it yearly.
-Trail cam not sending photos? Dead batteries or a dead plan.
-Lithium batteries last in the cold. Alkalines give up in January.
-Rechargeables are for remotes and controllers, not smoke alarms.
-The smoke alarm chirp at 3 a.m. is a battery. It’s always 3 a.m.
-Smart thermostat offline? It lost Wi-Fi, not its mind.
-Smart locks need a key backup. Batteries die on the coldest night.
-A garage door opener’s code can be changed. Do it after moving in.
-Video doorbells need strong Wi-Fi at the door, not in the den.
-Security camera pointed at the sun records a white rectangle.
-A camera that only stores to itself gets stolen with the evidence.
-Drone in a North Dakota wind is a donation to the next county.
-Drone batteries hate the cold. Keep them in your coat.
-E-readers last weeks on a charge. Phones could never.
-Kids’ tablets need a case rated for a second-story drop.
-Handing a kid your unlocked phone is handing them your wallet.
-A kid can find the purchase button before the alphabet.
-Screen time settings beat arguing. Slightly.
-Teenagers know the Wi-Fi password trick. Change it anyway.
-Grandpa doesn’t need 40 apps. He needs four big icons.
-Big text mode exists. Nobody should squint at a phone.
-Write the steps down for Mom. Then tape them by the computer.
-Remote help beats a 40-mile drive. Set it up before it’s needed.
-Hearing aids pair with phones now. The setup is worth the hour.
-Medical alert gadgets need charging too. Check Grandma’s.
-Buying used? Meet at the police station lot. Test it there.
-Selling used? Photos of the actual item. With today’s date.
-“Works great, just needs a charger” means it does not work.
-“Untested” means tested and broken.
-Listing says “for parts”? Believe the listing.
-A stock photo on a used listing means there’s no item.
-Paying a stranger by cash app is a gift, not a purchase.
-Traveling? Photograph your passport and email it to yourself.
-Hotel Wi-Fi is public Wi-Fi with nicer carpet.
-Airport charging stations are fine with your own brick and cable.
-Pack the charger in the carry-on. Luggage gets lost. Outlets don’t.
-Download the maps before you lose signal. You will lose signal.
-GPS says turn onto the minimum maintenance road. GPS is wrong.
-Cell service ends where the good fishing starts. Plan for it.
-A weather radio works when the cell towers don’t.
-Generator power is rough on electronics. Use a good surge protector.
-Electric fence near the router? That’s your static.
-The shop Wi-Fi doesn’t reach the shop. It never did.
-Outdoor-rated cable for outdoors. Indoor cable turns to crumbs.
-Bury the cable in conduit. Gophers have opinions.
-Lightning finds the long cable run first. Protect both ends.
-Metal buildings eat Wi-Fi. Put an access point inside.
-The combine has more computers than your house. Back up its settings.
-Read all 1,000? You’re stalling. Just email me.
-</script>
   <p class="sr" id="tip-live" aria-live="polite">Rice is for dinner. It does not fix wet phones.</p>
   <div class="tiprow">
     <button type="button" id="tip-next" hidden>NEXT TIP</button>
@@ -1226,34 +423,6 @@ Read all 1,000? You’re stalling. Just email me.
   </div>
 </section>
 
-<style>
-.how{display:flex;flex-direction:column;gap:26px}
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px 36px}
-.steps li{display:flex;flex-direction:column;gap:10px}
-.steps .n{font:400 40px/1 var(--pixel);color:var(--hot);align-self:flex-start;animation:chase 3.6s steps(1) infinite;animation-delay:calc(var(--i)*1.2s)}
-@keyframes chase{0%{color:var(--coin);transform:translateY(-6px)}33.3%,100%{color:var(--hot);transform:none}}
-.steps h3{font-size:14px;line-height:1.6;color:var(--cyan)}
-</style>
-<section class="how" id="how">
-  <h2 class="label">HOW TO PLAY</h2>
-  <ol class="steps">
-    <li><span class="n" style="--i:0">1</span><h3>TELL ME THE JOB</h3><p>What it is, what&rsquo;s wrong and when you need it.</p></li>
-    <li><span class="n" style="--i:1">2</span><h3>GET THE PRICE</h3><p>Cost and timeline up front, before I start anything.</p></li>
-    <li><span class="n" style="--i:2">3</span><h3>COLLECT YOUR LOOT</h3><p>Tested, working and explained in plain language.</p></li>
-  </ol>
-</section>
-
-<style>
-.ad{display:flex;flex-direction:column;align-items:center;gap:8px}
-.ad[hidden]{display:none}
-.ad .tag{font:400 10px/1.6 var(--pixel);color:var(--dim)}
-.ad .unit{width:100%;max-width:728px;min-height:90px;border:2px solid #3B2A72;background:var(--ink);padding:14px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;color:var(--text);text-decoration:none}
-.ad .who{font:400 14px/1.6 var(--pixel);color:var(--text)}
-.ad .line{flex:1 1 240px;font-size:24px;line-height:1.15;color:var(--dim)}
-.ad .go{font:400 12px/1.4 var(--pixel);color:var(--cyan);border:2px solid var(--cyan);padding:9px 12px}
-.ad a.unit:hover .go{background:var(--cyan);color:var(--ink)}
-@media (max-width:520px){.ad .unit{min-height:100px}}
-</style>
 <aside class="ad" id="ad-1" aria-label="Advertisement" hidden>
   <p class="tag">ADVERTISEMENTS</p>
   <div class="unit">
@@ -1263,27 +432,6 @@ Read all 1,000? You’re stalling. Just email me.
   </div>
 </aside>
 
-<style>
-.jar{display:grid;grid-template-columns:1fr;justify-items:center;align-items:center;text-align:center;gap:32px}
-.jar .say{display:flex;flex-direction:column;align-items:center;gap:16px}
-.jar .label{color:var(--oneup);display:flex;align-items:center;gap:14px}
-.jar p{max-width:40ch}
-.coinpix{width:22px;height:22px;flex:none;background:var(--coin);box-shadow:inset -4px -4px 0 #C99A1E,inset 4px 4px 0 #FFF3A6;clip-path:polygon(27% 0,73% 0,100% 27%,100% 73%,73% 100%,27% 100%,0 73%,0 27%);animation:spin 1s steps(5) infinite alternate}
-@keyframes spin{to{transform:scaleX(.12)}}
-.coin{font:400 13px/1.4 var(--pixel);color:var(--coin);border:3px solid var(--coin);padding:12px 16px;text-decoration:none}
-a.coin:hover{background:var(--coin);color:var(--screen)}
-.cup{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;position:relative;z-index:3}
-.cup svg{display:block;width:280px;height:300px;max-width:100%}
-.cup figcaption{font:400 12px/1.7 var(--pixel);color:var(--coin)}
-.cup .steam rect{animation:steam 2.4s steps(6) infinite}
-.cup .steam rect:nth-child(3n+2){animation-delay:-.8s}
-.cup .steam rect:nth-child(3n){animation-delay:-1.6s}
-@keyframes steam{0%{transform:translateY(3px);opacity:0}30%{opacity:.9}100%{transform:translateY(-5px);opacity:0}}
-@media (min-width:820px){
-  .jar{grid-template-columns:1fr auto;justify-items:start;text-align:left;gap:48px}
-  .jar .say{align-items:flex-start}
-}
-</style>
 <section class="jar">
   <div class="say">
     <h2 class="label"><span class="coinpix" aria-hidden="true"></span>TIP JAR</h2>
@@ -1296,47 +444,6 @@ a.coin:hover{background:var(--coin);color:var(--screen)}
   </figure>
 </section>
 
-<style>
-.continue{border:4px solid var(--coin);background:var(--panel);padding:clamp(24px,5vw,48px);display:grid;grid-template-columns:1fr;justify-items:center;align-items:center;text-align:center;gap:36px}
-.continue .say{display:flex;flex-direction:column;align-items:center;gap:18px}
-.continue h2{font-size:clamp(22px,4vw,44px);line-height:1.35;color:var(--coin);text-shadow:4px 4px 0 var(--shadow)}
-.continue h2 span{color:var(--hot)}
-.continue .ask{max-width:40ch}
-.continue .email{font-size:clamp(34px,5vw,56px);line-height:1.1;overflow-wrap:anywhere}
-.continue .email a{color:var(--cyan);text-decoration-thickness:3px;text-underline-offset:8px}
-.continue .email a:hover{color:#fff}
-.continue .base{display:flex;flex-direction:column;align-items:inherit;gap:4px}
-.continue .world{font:400 12px/1.7 var(--pixel);color:var(--hot)}
-.cab{margin:0;width:257px;display:flex;flex-direction:column;align-items:stretch;position:relative;z-index:3;filter:drop-shadow(6px 6px 0 var(--shadow))}
-.cab figcaption{background:var(--coin);color:var(--ink);font:400 11px/1.4 var(--pixel);text-align:center;padding:12px 4px;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%,0 8px);animation:lamp 2.6s steps(1) infinite}
-@keyframes lamp{0%,44%,52%,100%{background:var(--coin)}46%,50%{background:#FFF6B8}}
-.cab .head{background:#2A1A5E;border-left:4px solid var(--cyan);border-right:4px solid var(--cyan);padding:12px}
-.cab .bezel{background:var(--ink);padding:10px}
-.cab .bezel svg{display:block;width:205px;height:205px;background:#F5F0FF}
-.cab .deck{margin:0 -10px;height:46px;background:var(--hot);clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 100%,0 100%);display:flex;align-items:center;justify-content:center;gap:16px;padding-right:6px}
-.cab .stick{width:6px;height:22px;background:var(--ink);position:relative;margin-right:22px;transform-origin:50% 100%;animation:waggle 1.8s steps(1) infinite}
-.cab .stick::before{content:"";position:absolute;left:-6px;top:-10px;width:18px;height:18px;background:var(--coin);clip-path:polygon(27% 0,73% 0,100% 27%,100% 73%,73% 100%,27% 100%,0 73%,0 27%)}
-@keyframes waggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-16deg)}50%{transform:rotate(0)}75%{transform:rotate(16deg)}}
-.cab .btn{width:16px;height:16px;background:var(--ink);clip-path:polygon(27% 0,73% 0,100% 27%,100% 73%,73% 100%,27% 100%,0 73%,0 27%);animation:press 1.8s steps(1) infinite}
-.cab .btn:nth-of-type(3){animation-delay:.6s}
-.cab .btn:nth-of-type(4){animation-delay:1.2s}
-@keyframes press{0%{background:var(--oneup)}33%,100%{background:var(--ink)}}
-.cab .front{background:#2A1A5E;border-left:4px solid var(--cyan);border-right:4px solid var(--cyan);height:76px;display:flex;align-items:center;justify-content:center}
-.cab .door{background:var(--ink);padding:10px 14px;display:flex;gap:12px}
-.cab .slot{width:14px;height:26px;background:var(--shadow);animation:slot 1.2s steps(1) infinite}
-.cab .slot+.slot{animation-delay:.6s}
-@keyframes slot{0%{background:var(--coin)}50%,100%{background:var(--shadow)}}
-.cab .kick{height:14px;background:var(--ink);border-left:4px solid var(--cyan);border-right:4px solid var(--cyan);border-bottom:4px solid var(--cyan)}
-@media (min-width:820px){
-  .continue{grid-template-columns:1fr auto;justify-items:start;text-align:left;gap:48px}
-  .continue .say{align-items:flex-start}
-}
-.foot{display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:10px;font-size:22px;color:var(--dim);border-top:2px solid #3B2A72;padding-top:22px}
-.foot nav{display:flex;flex-wrap:wrap;gap:6px 22px}
-.foot a{color:var(--dim)}
-.foot a:hover{color:#fff}
-.foot .fine{font-size:20px;max-width:72ch}
-</style>
 <section class="continue" id="continue">
   <div class="say">
     <h2>CONTINUE? <span id="count" aria-hidden="true">9</span></h2>
@@ -1363,211 +470,14 @@ a.coin:hover{background:var(--coin);color:var(--screen)}
 </aside>
 
 <footer class="foot">
-  <nav aria-label="Legal"><a href="privacy/">Privacy Policy</a><a href="terms/">Terms of Service</a></nav>
-  <p>&copy; 2026 Hooked &amp; Loaded LLC. All rights reserved. It&rsquo;s Broke is a service of Hooked &amp; Loaded LLC, North Dakota.</p>
-  <p class="fine">Independent repair service. Not affiliated with or endorsed by Apple, Samsung, Sony, Microsoft, Nintendo or any other brand named on this site. Product names are trademarks of their owners.</p>
+  <div class="footrow">
+    <nav aria-label="Legal"><a href="privacy/">Privacy Policy</a><a href="terms/">Terms of Service</a></nav>
+    <a class="totop" href="#top"><svg viewBox="0 0 7 7" width="14" height="14" aria-hidden="true"><path d="M3 0h1v1h1v1h1v1h1v1H5v3H2V4H0V3h1V2h1V1h1z"/></svg>BACK TO TOP</a>
+  </div>
+  <p><img class="life" src="favicon.svg" alt="" width="16" height="16">&copy; 2026 Hooked &amp; Loaded LLC. All rights reserved. It&rsquo;s Broke is a service of Hooked &amp; Loaded LLC, North Dakota.</p>
 </footer>
 
 </div>
 
-<script>
-(function(){
-'use strict';
-var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
-function $(id){return document.getElementById(id)}
-if(/[?&]ads=preview/.test(location.search))document.querySelectorAll('.ad').forEach(function(a){a.hidden=false});
-
-/* ---------- Chiptune: an original loop in D minor, 138 BPM, built from oscillators ---------- */
-var AC=window.AudioContext||window.webkitAudioContext;
-var STEP=60/138/4;
-var CHORD=[[62,65,69],[58,62,65],[55,58,62],[57,61,64]],ROOT=[38,34,31,33];
-var BASS=[0,null,12,0,null,0,12,null,0,null,12,0,null,0,12,7];
-var ARP='x.xx.xx.x.xx.xxx';
-var LEAD={};
-[[0,81,3],[3,77,1],[4,74,2],[6,76,2],[8,77,3],[11,76,1],[12,74,2],[14,69,2],
- [16,70,3],[19,74,1],[20,77,4],[24,79,2],[26,77,2],[28,74,2],[30,77,2],
- [32,79,3],[35,82,1],[36,81,2],[38,79,2],[40,74,3],[43,79,1],[44,82,2],[46,81,2],
- [48,81,4],[52,76,2],[54,73,2],[56,76,2],[58,81,2],[60,85,4]].forEach(function(n){LEAD[n[0]]=n});
-var RUN=[[0,12],[1,12],[2,12],[0,24],[2,12],[1,12],[0,12],[2,0],[0,24],[2,12],[1,12],[0,12],[1,12],[2,12],[0,24],[1,24]];
-function hz(m){return 440*Math.pow(2,(m-69)/12)}
-
-function Engine(ctx){
-  var out=ctx.createGain(),comp=ctx.createDynamicsCompressor(),lp=ctx.createBiquadFilter(),an=ctx.createAnalyser(),
-      bus=ctx.createGain(),bf=ctx.createBiquadFilter(),lead=ctx.createGain(),dl=ctx.createDelay(1),fb=ctx.createGain(),wet=ctx.createGain();
-  lp.type='lowpass';lp.frequency.value=8500;an.fftSize=256;an.smoothingTimeConstant=.6;
-  out.connect(comp);comp.connect(lp);lp.connect(an);an.connect(ctx.destination);
-  bus.connect(out);
-  bf.type='lowpass';bf.frequency.value=950;bf.Q.value=6;bf.connect(bus);
-  lead.connect(bus);lead.connect(dl);dl.delayTime.value=STEP*3;dl.connect(fb);fb.gain.value=.34;fb.connect(dl);dl.connect(wet);wet.gain.value=.3;wet.connect(bus);
-  var len=ctx.sampleRate,nb=ctx.createBuffer(1,len,ctx.sampleRate),d=nb.getChannelData(0);
-  for(var i=0;i<len;i++)d[i]=Math.random()*2-1;
-  function pulse(duty){var n=24,re=new Float32Array(n),im=new Float32Array(n);for(var k=1;k<n;k++)re[k]=2/(k*Math.PI)*Math.sin(k*Math.PI*duty);return ctx.createPeriodicWave(re,im)}
-  var p25=pulse(.25),p12=pulse(.125);
-  function voice(wave,f,t,dur,vol,dest){
-    var o=ctx.createOscillator(),g=ctx.createGain();
-    if(typeof wave==='string')o.type=wave;else o.setPeriodicWave(wave);
-    o.frequency.setValueAtTime(f,t);
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.004);g.gain.setValueAtTime(vol,t+dur*.78);g.gain.linearRampToValueAtTime(0,t+dur);
-    o.connect(g);g.connect(dest);o.start(t);o.stop(t+dur+.02);return o;
-  }
-  function kick(t){
-    var o=ctx.createOscillator(),g=ctx.createGain();
-    o.frequency.setValueAtTime(165,t);o.frequency.exponentialRampToValueAtTime(42,t+.11);
-    g.gain.setValueAtTime(.62,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);
-    o.connect(g);g.connect(out);o.start(t);o.stop(t+.26);
-    bus.gain.setValueAtTime(.6,t);bus.gain.linearRampToValueAtTime(1,t+STEP*1.8);
-  }
-  function hit(t,dur,vol,type,freq){
-    var s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();
-    s.buffer=nb;f.type=type;f.frequency.value=freq;
-    g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
-    s.connect(f);f.connect(g);g.connect(out);s.start(t,Math.random()*.5);s.stop(t+dur+.02);
-  }
-  function sched(n,t){
-    var bar=Math.floor(n/16)%16,s=n%16,sec=bar>>2,c=bar%4,ch=CHORD[c],root=ROOT[c];
-    if(s%4===0||(c===3&&s===14))kick(t);
-    if(sec>=1&&(s===4||s===12)){hit(t,.14,.5,'bandpass',1800);voice('triangle',190,t,.06,.2,out)}
-    if(bar===15&&s>=12)hit(t,.07,.22,'bandpass',2400);
-    if(s%4===2)hit(t,.04,.2,'highpass',7000);else if(sec>=2&&s%2===1)hit(t,.025,.1,'highpass',8000);
-    var b=BASS[s];
-    if(b!==null){voice('sawtooth',hz(root+b),t,STEP*.92,.3,bf);voice('sine',hz(root),t,STEP*.92,.17,bus)}
-    if(sec!==2&&ARP.charAt(s)==='x'){
-      var o=voice(p25,hz(ch[0]),t,STEP*.95,.12,bus),up=(s%4===2)?12:0;
-      for(var k=0;k<3;k++)o.frequency.setValueAtTime(hz(ch[k]+up),t+k*STEP/3);
-    }
-    if(sec===1||sec===3){var L=LEAD[c*16+s];if(L){var lo=voice(p12,hz(L[1]),t,STEP*L[2]*.96,.2,lead);if(L[2]>2){lo.detune.setValueAtTime(0,t+STEP*1.5);lo.detune.linearRampToValueAtTime(22,t+STEP*2.2);lo.detune.linearRampToValueAtTime(-12,t+STEP*3)}}}
-    if(sec===2){var r=RUN[s];voice(p12,hz(ch[r[0]]+r[1]),t,STEP*.9,.15,lead)}
-  }
-  this.out=out;this.an=an;this.sched=sched;this.voice=voice;this.p25=p25;
-}
-window.itsbrokeTune={Engine:Engine,STEP:STEP};
-
-var ctx,eng,timer,step=0,next=0,on=false,snd=$('snd'),sndLabel=$('snd-label'),freq;
-function pump(){while(next<ctx.currentTime+.12){eng.sched(step,next);next+=STEP;step=(step+1)%256}}
-function musicOn(){
-  if(!ctx){ctx=new AC();eng=new Engine(ctx);freq=new Uint8Array(eng.an.frequencyBinCount)}
-  ctx.resume();step=0;next=ctx.currentTime+.08;
-  var t=ctx.currentTime;eng.out.gain.cancelScheduledValues(t);eng.out.gain.setValueAtTime(0,t);eng.out.gain.linearRampToValueAtTime(.5,t+.4);
-  clearInterval(timer);timer=setInterval(pump,25);on=true;
-  snd.setAttribute('aria-pressed','true');sndLabel.textContent='MUSIC: ON';
-}
-function musicOff(){
-  clearInterval(timer);on=false;
-  var t=ctx.currentTime;eng.out.gain.cancelScheduledValues(t);eng.out.gain.setValueAtTime(eng.out.gain.value,t);eng.out.gain.linearRampToValueAtTime(0,t+.2);
-  setTimeout(function(){if(!on)ctx.suspend()},320);
-  snd.setAttribute('aria-pressed','false');sndLabel.textContent='MUSIC: OFF';
-}
-function blip(m){if(on)eng.voice(eng.p25,hz(m),ctx.currentTime,.05,.09,eng.out)}
-function level(){if(!on)return 0;eng.an.getByteFrequencyData(freq);return (freq[0]+freq[1])/510}
-if(AC){
-  snd.hidden=false;
-  snd.addEventListener('click',function(){on?musicOff():musicOn()});
-  document.addEventListener('visibilitychange',function(){
-    if(!on)return;
-    if(document.hidden){clearInterval(timer);ctx.suspend()}
-    else{ctx.resume();next=Math.max(next,ctx.currentTime+.06);clearInterval(timer);timer=setInterval(pump,25)}
-  });
-}
-
-/* ---------- Pro tips: typed out, moving on by themselves; NEXT TIP still works ---------- */
-var tips=$('tip-data').textContent.split('\n').map(function(s){return s.trim()}).filter(Boolean),
-    tipEl=document.querySelector('.tip'),now=$('tip-now'),count=$('tip-count'),live=$('tip-live'),nextBtn=$('tip-next'),bar=$('tip-bar'),
-    ti=0,typing=null,WAIT=7000,remain=WAIT,hover=false,tipSeen=true;
-function showTip(instant,manual){
-  clearInterval(typing);typing=null;remain=WAIT;bar.style.width='0';
-  var text=tips[ti],n=0;
-  count.textContent='PRO TIP '+(ti+1)+' OF '+tips.length;
-  if(manual)live.textContent=text;
-  if(instant||calm){now.textContent=text;return}
-  now.textContent='';
-  typing=setInterval(function(){
-    n++;now.textContent=text.slice(0,n);
-    if(manual&&n%3===0)blip(84);
-    if(n>=text.length){clearInterval(typing);typing=null}
-  },22);
-}
-function keyFocus(){try{return nextBtn.matches(':focus-visible')}catch(e){return false}}
-nextBtn.hidden=false;showTip(true,false);
-nextBtn.addEventListener('click',function(){
-  if(typing){clearInterval(typing);typing=null;now.textContent=tips[ti];return}
-  ti=(ti+1)%tips.length;blip(72);showTip(false,true);
-});
-if(!calm){
-  $('tip-timer').hidden=false;
-  tipEl.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')hover=true});
-  tipEl.addEventListener('pointerleave',function(){hover=false});
-  if('IntersectionObserver' in window)new IntersectionObserver(function(e){tipSeen=e[0].isIntersecting},{threshold:.5}).observe(tipEl);
-  setInterval(function(){
-    if(typing||hover||!tipSeen||document.hidden||keyFocus())return;
-    remain-=100;bar.style.width=Math.round((1-remain/WAIT)*12)/12*100+'%';
-    if(remain<=0){ti=(ti+1)%tips.length;showTip(false,false)}
-  },100);
-}
-
-/* ---------- Quests open into a detail window ---------- */
-[].forEach.call(document.querySelectorAll('.quests>li'),function(li){
-  var b=li.querySelector('.q'),m=li.querySelector('.more');if(!b)return;
-  li.addEventListener('click',function(e){
-    if(e.target.closest('.more')||e.target.closest('a'))return;
-    var open=b.getAttribute('aria-expanded')!=='true';
-    b.setAttribute('aria-expanded',open);m.classList.toggle('open',open);blip(open?79:67);
-  });
-});
-
-/* ---------- Continue countdown ---------- */
-var cnt=$('count'),cv=9;
-if(!calm)setInterval(function(){if(document.hidden)return;cv=cv>0?cv-1:9;cnt.textContent=cv;if(cv===0)blip(60)},1000);
-
-/* ---------- Starfield, scroller and level meter ---------- */
-var sc=$('stars'),sx=sc.getContext('2d'),SW=0,SH=0,stars=[],TINT=['#32266A','#5A49A6','#9C8BE0'];
-function sizeStars(){
-  var w=Math.ceil(innerWidth/3),h=Math.ceil(innerHeight/3);
-  if(w===SW&&h===SH)return;
-  SW=sc.width=w;SH=sc.height=h;stars=[];
-  for(var i=0;i<Math.round(w*h/1300);i++)stars.push({x:Math.random()*w,y:Math.random()*h,z:1+(i%3)});
-}
-function drawStars(boost){
-  sx.clearRect(0,0,SW,SH);
-  for(var i=0;i<stars.length;i++){
-    var s=stars[i];s.x-=s.z*.12*(1+boost*5);if(s.x<0){s.x+=SW;s.y=Math.random()*SH}
-    sx.fillStyle=TINT[s.z-1];sx.fillRect(s.x|0,s.y|0,1,1);
-  }
-}
-var rc=$('scroller'),rx=rc.getContext('2d'),RW=0,dpr=1,seen=true,font='16px "Press Start 2P","Courier New",monospace',
-    MSG='ITSBROKE.WTF PRESENTS ... CRACKED BY: YOU ... FIXED BY: ME ... PHONES + CONSOLES + PCS + CURSED WI-FI ... NO SERIAL NUMBER REQUIRED ... GREETZ TO EVERYONE WHO BACKS UP THEIR STUFF ... NO GREETZ TO GAS STATION CHARGERS ... WORLD: NORTH DAKOTA, THE 701 ... PRESS START A JOB TO CONTINUE ...     ',
-    HUE=['#FFE14D','#FF6FB5','#3DE8FF','#7CFF6B'],off=0,CW=18;
-function sizeScroller(){dpr=Math.min(window.devicePixelRatio||1,2);RW=rc.clientWidth;rc.width=Math.round(RW*dpr);rc.height=Math.round(56*dpr)}
-function drawScroller(t,boost){
-  rx.setTransform(dpr,0,0,dpr,0,0);rx.clearRect(0,0,RW,56);rx.font=font;rx.textBaseline='middle';
-  if(calm){rx.fillStyle=HUE[0];rx.textAlign='center';rx.fillText(RW<620?'CRACKED BY: YOU':'CRACKED BY: YOU ... FIXED BY: ME',RW/2,29);return}
-  var total=MSG.length*CW,first=Math.floor(off/CW);
-  for(var i=first;i*CW-off<RW;i++){
-    var ch=MSG.charAt(((i%MSG.length)+MSG.length)%MSG.length);if(ch===' ')continue;
-    var x=i*CW-off,y=29+Math.round(Math.sin(x*.022+t*.004)*(9+boost*8));
-    rx.fillStyle=HUE[(Math.floor(i/6)+Math.floor(t/400))%4];rx.fillText(ch,x,y);
-  }
-  off+=1.6;if(off>total)off-=total;
-}
-var ec=$('eq'),ex=ec.getContext('2d'),BINS=[[0,1],[2,3],[4,8],[9,20],[21,44]];
-function drawEq(){
-  ex.clearRect(0,0,20,12);ex.fillStyle=on?'#7CFF6B':'#FF6FB5';
-  for(var b=0;b<5;b++){
-    var h=1;
-    if(on){var sum=0,r=BINS[b];for(var k=r[0];k<=r[1];k++)sum+=freq[k];h=1+Math.round(sum/(r[1]-r[0]+1)/255*11)}
-    ex.fillRect(b*4,12-h,3,h);
-  }
-}
-if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[0].isIntersecting}).observe(rc);
-function frame(t){
-  var boost=level();
-  drawStars(boost);if(seen)drawScroller(t,boost);drawEq();
-  if(!calm)requestAnimationFrame(frame);
-}
-function resize(){sizeStars();sizeScroller();if(calm)frame(0)}
-addEventListener('resize',resize);sizeStars();sizeScroller();
-if(calm){frame(0)}else requestAnimationFrame(frame);
-if(document.fonts&&document.fonts.load)document.fonts.load('16px "Press Start 2P"').then(function(){if(calm)frame(0)});
-})();
-</script>
 </body>
 </html>

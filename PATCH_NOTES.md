@@ -2,11 +2,11 @@
 
 What changed, in plain language. The technical list is in [CHANGELOG.md](CHANGELOG.md).
 
-## PATCH 3.0 "CONTINUE?" (in testing, not live)
-
-Preview: [itsbroke.wtf/v3/](https://itsbroke.wtf/v3/)
+## PATCH 3.0 "CONTINUE?" (live)
 
 **New**
+- Pro tips come up in a fresh random order every time you load the home page.
+- There is nothing behind the plant on the "page not found" screen. Stop asking.
 - The music follows you. Turn it on once and it keeps playing while you move between the home page, tips and guides. There is a MUSIC button at the top of every page.
 - BACK TO TOP is back, at the bottom of every page. Press it and the screen switches off like an old TV, then switches on at the top.
 - Opening another page slides the screen across, like walking to the next room.
@@ -37,7 +37,7 @@ Preview: [itsbroke.wtf/v3/](https://itsbroke.wtf/v3/)
 - The price list is still a draft and isn't linked.
 - Ad spots are built in but switched off.
 
-## PATCH 2.5.1 (live)
+## PATCH 2.5.1
 
 - The bottom of every page now has just the Privacy Policy and Terms of Service links.
 - Added a security contact file and a rule that stops scammers sending email as @itsbroke.wtf.

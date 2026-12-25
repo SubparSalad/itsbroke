@@ -26,12 +26,23 @@ function showTip(instant,manual){
   },22);
 }
 function keyFocus(){try{return nextBtn.matches(':focus-visible')}catch(e){return false}}
-nextBtn.hidden=false;showTip(true,false);
-/* The other tips arrive after the page has painted. Until then the first one stays up. */
-if(window.fetch)fetch(tipEl.getAttribute('data-src')).then(function(r){return r.ok?r.text():''}).then(function(t){
-  var list=t.split('\n').map(function(s){return s.trim()}).filter(Boolean);
-  if(list.length){tips=list;total=list.length;count.textContent='PRO TIP '+(ti+1)+' OF '+total}
-}).catch(function(){});
+nextBtn.hidden=false;
+/* A fresh order on every load. The box waits for the list, then opens on a random tip.
+   The closing joke (the last line of the file) stays last. If the list can't load, the built-in tip shows. */
+function shuffle(list){
+  var end=list.pop();
+  for(var i=list.length-1;i>0;i--){var k=Math.floor(Math.random()*(i+1)),t=list[i];list[i]=list[k];list[k]=t}
+  list.push(end);return list;
+}
+if(window.fetch){
+  now.textContent='';
+  fetch(tipEl.getAttribute('data-src')).then(function(r){return r.ok?r.text():''}).then(function(t){
+    if(dead)return;
+    var list=t.split('\n').map(function(s){return s.trim()}).filter(Boolean);
+    if(list.length>1){tips=shuffle(list);total=list.length;ti=0}
+    live.textContent=tips[ti];showTip(false,false);
+  }).catch(function(){if(!dead)showTip(true,false)});
+}else showTip(true,false);
 nextBtn.addEventListener('click',function(){
   if(typing){clearInterval(typing);typing=null;now.textContent=tips[ti];return}
   ti=(ti+1)%tips.length;blip(72);showTip(false,true);

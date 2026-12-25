@@ -85,8 +85,22 @@ body::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
 .jump a:hover{color:var(--coin)}
 .os>div:target{animation:hit 1s steps(1)}
 @keyframes hit{0%,40%{background:rgba(61,232,255,.16)}20%,60%,100%{background:none}}
-.e404 h1{animation:raster 2.8s steps(14) infinite,flick 4s steps(1) infinite}
-@keyframes flick{0%,91%,95%,100%{opacity:1}93%,97%{opacity:.3}}
+/* 404: the alien who isn't there */
+.e404{align-items:center;text-align:center;gap:20px}
+.hideout{width:min(560px,100%);height:auto;overflow:hidden}
+.eyes{animation:shifty 5s steps(1) infinite}
+.lids{opacity:0;animation:lids 5s steps(1) infinite}
+.alien{animation:lean 10s steps(1) infinite}
+@keyframes shifty{0%,100%{transform:none}30%{transform:translateX(-1px)}50%{transform:translateX(1px)}70%{transform:none}}
+@keyframes lids{0%,46%,50%,100%{opacity:0}47%{opacity:1}}
+@keyframes lean{0%,100%{transform:none}60%{transform:translateX(-1px)}64%{transform:translateX(-2px)}84%{transform:translateX(-1px)}}
+.spotted .alien{animation:freeze .16s steps(2) 4}
+.spotted .eyes{animation:none;transform:translateY(-1px)}
+@keyframes freeze{50%{transform:translateX(1px)}}
+.scan{font:400 13px/1.8 var(--pixel);color:var(--oneup);min-height:3.6em}
+.acts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:20px}
+.scanbtn{font:400 14px/1.4 var(--pixel);background:none;color:var(--hot);border:3px solid var(--hot);padding:12px 18px;cursor:pointer}
+.scanbtn:hover{background:var(--hot);color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 li a,p a{overflow-wrap:anywhere}

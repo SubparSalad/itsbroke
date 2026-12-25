@@ -8,24 +8,13 @@ Phones, consoles, PCs and Wi-Fi fixed. Custom PCs, game servers and made-to-orde
 
 ## How it's built
 
-Plain HTML, CSS and JavaScript. There is no framework, no build step and no tracking script. Every page is a single file with its styles inside it, and the home page draws its own starfield, scrolling banner and soundtrack in the browser.
+Plain HTML, CSS and JavaScript, with no framework and no tracking script. A small Python script builds the pages from the files in `src/`.
 
 - **Hosting:** GitHub Pages, served from the root of the `main` branch.
 - **Domain:** `itsbroke.wtf`, set in `CNAME`.
-- **Fonts:** Press Start 2P and VT323, from Google Fonts.
+- **Self-contained:** fonts, scripts and pictures are all served from this site. Fonts are Press Start 2P and VT323, under the SIL Open Font License (copies in `assets/fonts/`).
+- **Security:** every page carries a content security policy that only allows this site's own scripts, styles, fonts and images.
 - **Accessibility:** keyboard-friendly, readable with scripts off, and still for visitors who ask their device for reduced motion. The music stays off until someone presses the button.
-
-## Version 3 (draft)
-
-The next version of the site is previewed at [itsbroke.wtf/v3/](https://itsbroke.wtf/v3/). It is hidden from search engines and not linked from the live pages.
-
-- **Built from source.** `src/build.py` (Python) turns `src/content` (tips and guides as plain text), `src/templates` (HTML), `src/css` and `src/js` into static files. `python3 src/build.py --draft` writes the preview; without `--draft` it writes the real site, with sitemap and 404 page.
-- **One stylesheet and one script per kind of page**, shared and cached across all pages. The home page went from about 100 KB of HTML to about 20 KB; the 1,000 tips load after the page has painted.
-- **Nothing loaded from other companies.** Fonts are served from this site (both under the SIL Open Font License, copies in `assets/fonts/`).
-- **Content security policy on every page.** Scripts, styles, fonts and images may only come from this site. No inline styles, and one inline script, allowed by its hash.
-- **Animation everywhere, quietly.** A starfield behind every page, sections that scan in the first time they are reached, page-to-page transitions, and animations that pause when they scroll off screen. Visitors who ask for reduced motion get a still site.
-
-To build: `pip install segno`, optionally `npm install` (for minified scripts), then `python3 src/build.py`. Output goes to `dist/`.
 
 ## Release history
 
@@ -42,8 +31,8 @@ To build: `pip install segno`, optionally `npm install` (for minified scripts), 
 | `pricing/` | Draft price list. Not linked or indexed yet. |
 | `privacy/`, `terms/` | Privacy policy and website terms. |
 | `404.html` | The page visitors see for a missing address. |
-| `src/` | Source and build script for version 3. |
-| `v3/` | The built version 3 preview. |
+| `src/` | **Edit here.** Page text, templates, styles, scripts and the build script. |
+| `assets/` | Built stylesheets, scripts, fonts and the tips list. |
 | `.well-known/security.txt` | Where to report a security problem. |
 | `backup/` | The first version of the site, kept for reference. Not indexed. |
 | `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-*.png`, `site.webmanifest` | The site icon in each size browsers and phones ask for. |
@@ -52,28 +41,30 @@ To build: `pip install segno`, optionally `npm install` (for minified scripts), 
 
 ## Making changes
 
-Edit the HTML file for the page and push to `main`. GitHub Pages publishes the change in about a minute.
-
-To preview on your own computer first:
+Don't edit the built pages by hand: the next build replaces them. Change the files in `src/`, then build:
 
 ```sh
-python3 -m http.server 8000
+pip install segno        # once
+npm install              # once, optional: smaller scripts
+python3 src/build.py     # writes the site to dist/
+python3 -m http.server 8000 --directory dist
 ```
 
-Then open `http://localhost:8000`.
+Check it at `http://localhost:8000`, copy the contents of `dist/` over the repository root and push to `main`. GitHub Pages publishes in about a minute.
 
-A few things to know before editing the home page:
+| To change | Edit |
+| --- | --- |
+| Pro tips | `src/content/tips.txt`, one per line. The home page shuffles them on every load; the last line always comes last. |
+| Guides | `src/content/guides.txt`. Recheck the steps before changing the date shown. |
+| Services ("quests") | `src/content/quests.txt` |
+| Home, prices, privacy | `src/templates/` |
+| Footer, terms, 404 page, QR codes | `src/build.py` |
 
-- **Pro tips** live in the `tip-data` block, one per line. Add or remove lines and the counter follows. The same tips are listed on `tips/index.html`, so change both.
-- **Services** ("quests") each have a short line and a detail window. The detail text is the `.more` block inside each one.
-- **QR codes** are drawn into the page, so they don't update by themselves. If the contact address or the tip jar link changes, the matching QR code has to be generated again.
-- **Ad spots** `#ad-1` and `#ad-2` are built in and switched off. Add `?ads=preview` to the address to see them.
-- **Footer** text is repeated on every page. Change it everywhere when it changes.
-- **Guides** name real products and settings, which change. Each guide shows the month it was last updated. Recheck the steps before changing that date.
+Ad spots `#ad-1` and `#ad-2` are built in and switched off. Add `?ads=preview` to the home address to see them.
 
-## Going back to the first version
+## Going back to an earlier version
 
-The original page is kept on the `v1-backup` branch and at `backup/index.html`. To restore it, copy `backup/index.html` over `index.html` and delete its `robots` line.
+Every release is kept as a `backup/` branch. The list is in [CHANGELOG.md](CHANGELOG.md#backups).
 
 ## Contact
 

@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The first hour with a new computer | It's Broke</title>
 <meta name="description" content="What to do with a new Windows PC, Mac or Linux machine before you start using it: updates, clutter, encryption and a backup.">
@@ -10,65 +12,18 @@
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="manifest" href="../../site.webmanifest">
 <meta name="theme-color" content="#140B2E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
-<style>
-:root{color-scheme:dark;--screen:#140B2E;--panel:#1B1040;--ink:#0B0620;--text:#F5F0FF;--dim:#C9BFEA;--coin:#FFE14D;--hot:#FF6FB5;--shadow:#D6257F;--cyan:#3DE8FF;--oneup:#7CFF6B;--pixel:"Press Start 2P","Courier New",monospace;--term:VT323,"Courier New",monospace}
-*{box-sizing:border-box}
-body{margin:0;background:var(--screen);color:var(--text);font:400 26px/1.3 var(--term);font-variant-ligatures:none}
-h1,h2,h3{font-family:var(--pixel);font-weight:400;margin:0}
-p{margin:0}
-a{color:var(--cyan)}
-a:hover{color:#fff}
-:focus-visible{outline:3px solid var(--coin);outline-offset:4px}
-.wrap{max-width:860px;margin:0 auto;padding:0 24px 56px;display:flex;flex-direction:column;gap:36px}
-.hud{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding-top:26px;font:400 13px/1.6 var(--pixel)}
-.hud .mark{color:var(--coin);text-decoration:none;font-size:16px}
-.hud nav{display:flex;flex-wrap:wrap;gap:8px 24px}
-.hud nav a{text-decoration:none}
-h1{font-size:clamp(20px,4.6vw,40px);line-height:1.4;color:var(--coin);text-shadow:4px 4px 0 var(--shadow)}
-.lede{max-width:56ch}
-section{display:flex;flex-direction:column;gap:12px}
-h2{font-size:15px;line-height:1.8;color:var(--oneup)}
-ul,ol{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
-.tiplist{list-style:none;padding:0;gap:0}
-.tiplist li{padding:7px 0;border-top:2px solid #2C1F5C}
-.tiplist li:first-child{border-top:0}
-.cards{list-style:none;padding:0;gap:16px}
-.cards li{border:3px solid var(--cyan);background:var(--panel);padding:16px 18px;display:flex;flex-direction:column;gap:6px}
-.cards a{font:400 14px/1.7 var(--pixel);color:var(--coin);text-decoration:none}
-.cards a:hover{color:#fff}
-.go{align-self:flex-start;font:400 14px/1.4 var(--pixel);background:var(--coin);color:var(--screen);text-decoration:none;padding:14px 20px;box-shadow:6px 6px 0 var(--shadow)}
-.go:hover{color:var(--screen);background:#FFEC85}
-h3{font-size:13px;line-height:1.8;color:var(--cyan)}
-code{font:400 .68em/1.5 ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;background:var(--ink);border:1px solid #3B2A72;padding:2px 6px;overflow-wrap:anywhere;color:#EDE8FF}
-.meta{font:400 11px/1.8 var(--pixel);color:var(--hot)}
-.jump{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline}
-.jump a,.cats a{font:400 12px/1.8 var(--pixel);text-decoration:none}
-.cats{display:flex;flex-wrap:wrap;gap:6px 22px}
-.os{display:flex;flex-direction:column;gap:22px}
-.os>div{display:flex;flex-direction:column;gap:10px;border-left:4px solid var(--cyan);padding:2px 0 2px 18px;scroll-margin-top:16px}
-.os>div:nth-child(2){border-color:var(--hot)}
-.os>div:nth-child(3){border-color:var(--oneup)}
-.os>div:nth-child(2) h3{color:var(--hot)}
-.os>div:nth-child(3) h3{color:var(--oneup)}
-section[id]{scroll-margin-top:16px}
-@media (min-width:700px){.cards.two{display:grid;grid-template-columns:1fr 1fr}}
-.foot{display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:10px;font-size:22px;color:var(--dim);border-top:2px solid #3B2A72;padding-top:22px}
-.foot nav{display:flex;flex-wrap:wrap;gap:6px 22px}
-.foot a{color:var(--dim)}
-.foot a:hover{color:#fff}
-.foot .fine{font-size:20px;max-width:72ch}
-</style>
+<link rel="preload" href="../../assets/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=c20f1999">
+<script src="../../assets/site.js?v=ce03030c" defer></script>
 </head>
 <body>
 <div class="wrap">
-<header class="hud">
+<header class="hud" id="top">
   <a class="mark" href="../../">ITSBROKE.WTF</a>
-  <nav aria-label="Site"><a href="../../#quests">QUESTS</a><a href="../../tips/">TIPS</a><a href="../../guides/">GUIDES</a><a href="../../#continue">CONTACT</a></nav>
+  <nav aria-label="Site"><a href="../../#quests">QUESTS</a><a href="../../tips/">TIPS</a><a href="../../guides/">GUIDES</a><a href="../../#continue">CONTACT</a><button type="button" id="snd" aria-pressed="false" hidden><canvas id="eq" width="20" height="12" aria-hidden="true"></canvas><span id="snd-label">MUSIC: OFF</span></button></nav>
 </header>
-<section><p class="meta"><a href="../#set-up">SET IT UP</a> &nbsp; UPDATED DECEMBER 2026</p><h1>THE FIRST HOUR WITH A NEW COMPUTER</h1>
+<section><p class="meta"><a href="../#set-up">SET IT UP</a><span>UPDATED DECEMBER 2026</span></p><h1>THE FIRST HOUR WITH A NEW COMPUTER</h1>
 <p>A new computer has been sitting in a box for months. It’s out of date, half of them are loaded with trial software, and nothing on it is backed up yet. An hour now saves a bad weekend later.</p>
 <p class="jump">Jump to your system: <a href="#windows">WINDOWS</a> <a href="#mac">MAC</a> <a href="#linux">LINUX</a></p>
 </section>
@@ -118,7 +73,7 @@ section[id]{scroll-margin-top:16px}
   <li>Disk encryption is chosen when Linux is installed. If you skipped it, the clean way to get it is to reinstall before you settle in.</li>
   <li>Ubuntu and Mint: <code>sudo ufw enable</code> turns the firewall on. Fedora’s is on already.</li>
   <li>Nvidia graphics card? Install the maker’s driver from Additional Drivers on Ubuntu and Mint, or from the third-party repositories on Fedora.</li>
-  <li>Take a Timeshift snapshot once everything works, so a bad update can be undone.</li>
+  <li>Take a <a href="https://github.com/linuxmint/timeshift" target="_blank" rel="noopener">Timeshift</a> snapshot once everything works, so a bad update can be undone.</li>
 </ul>
 </div>
 </div>
@@ -129,9 +84,11 @@ section[id]{scroll-margin-top:16px}
 </section>
 <section><a class="go" href="../../#continue">RATHER HAND IT OFF? START A JOB</a></section>
 <footer class="foot">
-  <nav aria-label="Legal"><a href="../../privacy/">Privacy Policy</a><a href="../../terms/">Terms of Service</a></nav>
-  <p>&copy; 2026 Hooked &amp; Loaded LLC. All rights reserved. It&rsquo;s Broke is a service of Hooked &amp; Loaded LLC, North Dakota.</p>
-  <p class="fine">Independent repair service. Not affiliated with or endorsed by Apple, Samsung, Sony, Microsoft, Nintendo or any other brand named on this site. Product names are trademarks of their owners.</p>
+  <div class="footrow">
+    <nav aria-label="Legal"><a href="../../privacy/">Privacy Policy</a><a href="../../terms/">Terms of Service</a></nav>
+    <a class="totop" href="#top"><svg viewBox="0 0 7 7" width="14" height="14" aria-hidden="true"><path d="M3 0h1v1h1v1h1v1h1v1H5v3H2V4H0V3h1V2h1V1h1z"/></svg>BACK TO TOP</a>
+  </div>
+  <p><img class="life" src="../../favicon.svg" alt="" width="16" height="16">&copy; 2026 Hooked &amp; Loaded LLC. All rights reserved. It&rsquo;s Broke is a service of Hooked &amp; Loaded LLC, North Dakota.</p>
 </footer>
 </div>
 </body>

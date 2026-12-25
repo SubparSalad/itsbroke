@@ -315,8 +315,61 @@ for name, items in T:
     tb.append(f"<section>\n<h2>{name}</h2>\n<ul>\n" + "\n".join(f"  <li>{typo(i)}</li>" for i in items) + "\n</ul>\n</section>")
 tb.append('<section>\n<h2>PRIVACY</h2>\n<p>What this site does and doesn&rsquo;t collect is on the <a href="../privacy/">privacy page</a>.</p>\n</section>')
 write("terms/index.html", page("../", "Terms of service", "Plain-language terms for using itsbroke.wtf.", "\n".join(tb)))
-write("404.html", page("/", "Page not found",  "That page doesn't exist.",
-      '<section class="e404"><h1>GAME OVER</h1><p class="lede">Error 404. That page is broke, and not the fixable kind. It either moved or never existed.</p><a class="go" href="/">CONTINUE FROM THE START</a></section>'))
+# The 404 page: a large alien "hiding" behind a small houseplant. Mostly met by people poking at addresses that don't exist.
+ALIEN = """
+....g.........g....
+.....g.......g.....
+......ggggggg......
+....ggggggggggg....
+...ggggggggggggg...
+..ggggggggggggggg..
+..gwwwwgggggwwwwg..
+..gwwwwgggggwwwwg..
+..gwwwwgggggwwwwg..
+..ggggggggggggggg..
+...ggggggggggggg...
+....ggggdddgggg....
+.....ggggggggg.....
+.......ggggg.......
+....ggggggggggg....
+...ggggggggggggg...
+..ggg.ggggggg.ggg..
+..gg..ggggggg..gg..
+......ggggggg......
+......ggg.ggg......
+.....gggg.gggg.....""".split()
+PLANT = """
+....l....
+.ll.l.ll.
+..lllll..
+ll..s..ll
+.lllslll.
+....s....
+.rrrrrrr.
+..ppppp..
+..ppppp..
+..ppppp..""".split()
+def pixels(rows, x0, y0, colors):
+    out = []
+    for key, color in colors.items():
+        d = "".join(f"M{x0+m.start()} {y0+y}h{len(m.group())}v1h-{len(m.group())}z" for y, row in enumerate(rows) for m in re.finditer(key + "+", row))
+        out.append(f'<path fill="{color}" d="{d}"/>')
+    return "".join(out)
+asset("404.js", min_js(read("js", "404.js")))
+hideout = ('<svg class="hideout" viewBox="0 0 44 25" shape-rendering="crispEdges" role="img" aria-label="A tall green alien standing behind a very small potted plant, hoping you have not noticed">'
+           '<g class="alien">' + pixels(ALIEN, 12, 2, {"g": "#7CFF6B", "w": "#F5F0FF", "d": "#0B0620"})
+           + '<g class="eyes"><path fill="#0B0620" d="M16 9h2v2h-2zM25 9h2v2h-2z"/></g>'
+           '<path class="lids" fill="#4FC442" d="M15 8h4v3h-4zM24 8h4v3h-4z"/></g>'
+           + '<g stroke="#140B2E" stroke-width="1.4">' + pixels(PLANT, 23, 13, {"[a-z]": "#140B2E"}) + "</g>"
+           + pixels(PLANT, 23, 13, {"l": "#17A878", "s": "#0E6B50", "p": "#E8743B", "r": "#FFA05C"}) + '<path fill="#5A49A6" d="M0 23h44v1H0z"/></svg>')
+write("404.html", page("/", "Page not found", "That page doesn't exist.",
+      f"""<section class="e404"><h1>404: NOTHING HERE</h1>
+<p class="lede">No page. No secret door. And definitely nobody behind that plant.</p>
+{hideout}
+<p class="scan" id="scan-out" role="status">SCAN RESULT: 1 PLANT. 0 ALIENS.</p>
+<p class="acts"><button type="button" class="scanbtn" id="scan" hidden>SCAN AGAIN</button><a class="go" href="/">BACK TO EARTH</a></p>
+<p class="lede">Followed a link to get here? It&rsquo;s broke. Poking around for a way in? He&rsquo;s been watching you type.</p></section>
+<script src="/assets/404.js?v={VER["404.js"]}" defer></script>"""))
 
 # ---------- sitemap + robots ----------
 urls = ["", "tips/", "guides/"] + [f"guides/{g[0]}/" for g in G] + ["privacy/", "terms/"]
@@ -325,5 +378,5 @@ if not DRAFT:
         "\n".join(f"  <url><loc>https://itsbroke.wtf/{u}</loc></url>" for u in urls) + "\n</urlset>\n")
   write("robots.txt", "User-agent: *\nAllow: /\nDisallow: /backup/\n\nSitemap: https://itsbroke.wtf/sitemap.xml\n")
 if DRAFT:
-    os.remove(os.path.join(OUT, "404.html"))
+    os.remove(os.path.join(OUT, "404.html")); os.remove(os.path.join(OUT, "assets", "404.js"))
 print(len(tips), "tips,", len(GUIDES), "guides,", sum(len(f) for _, _, f in os.walk(OUT)), "files in dist/", "(draft)" if DRAFT else "")

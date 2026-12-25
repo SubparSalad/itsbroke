@@ -2,75 +2,28 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
 <title>Prices | It's Broke</title>
-<meta name="description" content="Draft price list for It's Broke: phone, console and PC repair, custom builds and home network setup in southeast North Dakota.">
+<meta name="description" content="Draft price list for It&#x27;s Broke: phone, console and PC repair, custom builds and home network setup in southeast North Dakota.">
+<meta name="robots" content="noindex">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
 <meta name="theme-color" content="#140B2E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
-<style>
-/* The item shop: same arcade world as the home page, laid out as a shop menu with prices on the right. */
-:root{
-  color-scheme:dark;
-  --screen:#140B2E; --panel:#1B1040; --ink:#0B0620; --text:#F5F0FF; --dim:#C9BFEA;
-  --coin:#FFE14D; --hot:#FF6FB5; --shadow:#D6257F; --cyan:#3DE8FF; --oneup:#7CFF6B;
-  --pixel:"Press Start 2P","Courier New",monospace; --term:VT323,"Courier New",monospace;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--screen);color:var(--text);font:400 26px/1.25 var(--term);position:relative;font-variant-ligatures:none}
-body::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) 3px,rgba(0,0,0,.22) 3px,rgba(0,0,0,.22) 4px)}
-h1,h2,h3{font-family:var(--pixel);font-weight:400;margin:0}
-p{margin:0}
-a{color:inherit}
-a:hover{color:#fff}
-:focus-visible{outline:3px solid var(--coin);outline-offset:4px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 24px 48px;display:flex;flex-direction:column;gap:44px}
-.hud{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding-top:26px;font:400 13px/1.6 var(--pixel)}
-.hud .mark{color:var(--coin);text-decoration:none;font-size:16px}
-.hud nav{display:flex;flex-wrap:wrap;gap:8px 26px}
-.hud nav a{color:var(--cyan);text-decoration:none}
-.draft{border:3px dashed var(--coin);padding:14px 18px;font:400 12px/1.8 var(--pixel);color:var(--coin)}
-.top{display:flex;flex-direction:column;gap:18px;padding-top:8px}
-.top h1{font-size:clamp(22px,5vw,52px);line-height:1.35;color:var(--coin);text-shadow:4px 4px 0 var(--shadow)}
-.top p{max-width:52ch}
-.shop{border:4px solid var(--cyan);background:var(--panel);padding:clamp(18px,4vw,32px);display:flex;flex-direction:column;gap:14px}
-.shop h2{font-size:clamp(16px,2.4vw,22px);line-height:1.5;color:var(--coin)}
-.items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.items li{display:grid;grid-template-columns:1fr auto;gap:4px 24px;align-items:baseline;padding:12px 0;border-top:2px solid #3B2A72}
-.items li:first-child{border-top:0}
-.items h3{font-size:13px;line-height:1.7;color:var(--cyan)}
-.items .price{font:400 14px/1.7 var(--pixel);color:var(--oneup);text-align:right;white-space:nowrap}
-.items p{grid-column:1/-1;color:var(--dim);font-size:24px;max-width:60ch}
-.rules{display:flex;flex-direction:column;gap:12px}
-.rules h2{font-size:clamp(16px,2.4vw,22px);line-height:1.5;color:var(--hot)}
-.rules ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px;max-width:60ch}
-.go{align-self:flex-start;font:400 15px/1.4 var(--pixel);background:var(--coin);color:var(--screen);text-decoration:none;padding:16px 22px;box-shadow:6px 6px 0 var(--shadow)}
-.go:hover{color:var(--screen);background:#FFEC85}
-.foot{display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:10px;font-size:22px;color:var(--dim);border-top:2px solid #3B2A72;padding-top:22px}
-.foot nav{display:flex;flex-wrap:wrap;gap:6px 22px}
-.foot a{color:var(--dim)}
-.foot a:hover{color:#fff}
-.foot .fine{font-size:20px;max-width:72ch}
-@media (max-width:520px){.items li{grid-template-columns:1fr}.items .price{text-align:left}}
-</style>
+<link rel="preload" href="../assets/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=c20f1999">
+<script src="../assets/site.js?v=ce03030c" defer></script>
 </head>
 <body>
 <div class="wrap">
-
-<header class="hud">
+<header class="hud" id="top">
   <a class="mark" href="../">ITSBROKE.WTF</a>
-  <nav aria-label="Site">
-    <a href="../#quests">QUESTS</a>
-    <a href="../#continue">CONTACT</a>
-  </nav>
+  <nav aria-label="Site"><a href="../#quests">QUESTS</a><a href="../tips/">TIPS</a><a href="../guides/">GUIDES</a><a href="../#continue">CONTACT</a><button type="button" id="snd" aria-pressed="false" hidden><canvas id="eq" width="20" height="12" aria-hidden="true"></canvas><span id="snd-label">MUSIC: OFF</span></button></nav>
 </header>
-
 <p class="draft">DRAFT PRICES. NOT FINAL, NOT LINKED FROM THE HOME PAGE YET.</p>
 
 <section class="top">
@@ -124,13 +77,13 @@ a:hover{color:#fff}
   </ul>
   <a class="go" href="../#continue">START A JOB</a>
 </section>
-
 <footer class="foot">
-  <nav aria-label="Legal"><a href="../privacy/">Privacy Policy</a><a href="../terms/">Terms of Service</a></nav>
-  <p>&copy; 2026 Hooked &amp; Loaded LLC. All rights reserved. It&rsquo;s Broke is a service of Hooked &amp; Loaded LLC, North Dakota.</p>
-  <p class="fine">Independent repair service. Not affiliated with or endorsed by Apple, Samsung, Sony, Microsoft, Nintendo or any other brand named on this site. Product names are trademarks of their owners.</p>
+  <div class="footrow">
+    <nav aria-label="Legal"><a href="../privacy/">Privacy Policy</a><a href="../terms/">Terms of Service</a></nav>
+    <a class="totop" href="#top"><svg viewBox="0 0 7 7" width="14" height="14" aria-hidden="true"><path d="M3 0h1v1h1v1h1v1h1v1H5v3H2V4H0V3h1V2h1V1h1z"/></svg>BACK TO TOP</a>
+  </div>
+  <p><img class="life" src="../favicon.svg" alt="" width="16" height="16">&copy; 2026 Hooked &amp; Loaded LLC. All rights reserved. It&rsquo;s Broke is a service of Hooked &amp; Loaded LLC, North Dakota.</p>
 </footer>
-
 </div>
 </body>
 </html>

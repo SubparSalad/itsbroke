@@ -8,6 +8,7 @@ Every release is kept as a branch, so any version can be browsed or downloaded a
 
 | Version | Branch |
 | --- | --- |
+| 3.0.0 | `backup/v3.0.0` |
 | 3.0 draft (snapshot) | `backup/v3.0.0-draft` |
 | 2.5.1 | `backup/v2.5.1` |
 | 2.5.0 | `backup/v2.5.0` |
@@ -21,11 +22,11 @@ Every release is kept as a branch, so any version can be browsed or downloaded a
 
 The older `v1-backup` and `v2-backup` branches are the same as `backup/v1.1.0` and `backup/v2.5.0`.
 
-## [Unreleased] - version 3 draft, previewed at /v3/
-
-Not live. The preview is hidden from search engines and not linked from the live pages.
+## [3.0.0] - 2026-12-25
 
 ### Added
+- Pro tips are shuffled on every load of the home page.
+- New 404 page: an alien hiding behind a houseplant, with a scanner that insists there is no alien.
 - Build from source: `src/build.py` turns `src/content`, `src/templates`, `src/css` and `src/js` into static files.
 - Reload-free page changes: links between pages are fetched and swapped in, so the music keeps playing from page to page. Back, Forward and links to a section of another page all work. Anything unexpected falls back to an ordinary page load.
 - MUSIC button and level meter in the top bar of every page.
