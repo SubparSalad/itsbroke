@@ -9,7 +9,7 @@ a:hover{color:#fff}
 .wrap{max-width:860px;margin:0 auto;padding:0 24px 56px;display:flex;flex-direction:column;gap:36px}
 .hud{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding-top:26px;font:400 13px/1.6 var(--pixel)}
 .hud .mark{color:var(--coin);text-decoration:none;font-size:16px}
-.hud nav{display:flex;flex-wrap:wrap;gap:8px 24px}
+.hud nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
 .hud nav a{text-decoration:none}
 h1{font-size:clamp(20px,4.6vw,40px);line-height:1.4;color:var(--coin);text-shadow:4px 4px 0 var(--shadow)}
 .lede{max-width:56ch}
@@ -29,8 +29,12 @@ h3{font-size:13px;line-height:1.8;color:var(--cyan)}
 code{font:400 .68em/1.5 ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;background:var(--ink);border:1px solid #3B2A72;padding:2px 6px;overflow-wrap:anywhere;color:#EDE8FF}
 .meta{font:400 11px/1.8 var(--pixel);color:var(--hot)}
 .jump{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline}
-.jump a,.cats a{font:400 12px/1.8 var(--pixel);text-decoration:none}
-.cats{display:flex;flex-wrap:wrap;gap:6px 22px}
+.jump a{font:400 12px/1.8 var(--pixel);text-decoration:none}
+/* guide categories: a tidy grid of labelled keys, each with its guide count */
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.cats a{display:flex;align-items:center;justify-content:space-between;gap:10px;font:400 11px/1.5 var(--pixel);text-decoration:none;color:var(--cyan);background:var(--panel);border:2px solid currentColor;padding:12px;transition:transform .1s steps(2),box-shadow .1s steps(2)}
+.cats a:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--shadow)}
+.cats span{font-size:10px;opacity:.75}
 .os{display:flex;flex-direction:column;gap:22px}
 .os>div{display:flex;flex-direction:column;gap:10px;border-left:4px solid var(--cyan);padding:2px 0 2px 18px;scroll-margin-top:16px}
 .os>div:nth-child(2){border-color:var(--hot)}
@@ -75,8 +79,8 @@ body::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
 .go:active{transform:translate(6px,6px);box-shadow:0 0 0 var(--shadow)}
 .tiplist li{transition:padding-left .1s steps(2),color .1s steps(2)}
 .tiplist li:hover{padding-left:10px;color:var(--coin)}
-.cats a,.jump a{transition:color .1s steps(2)}
-.cats a:hover,.jump a:hover{color:var(--coin)}
+.jump a{transition:color .1s steps(2)}
+.jump a:hover{color:var(--coin)}
 .os>div:target{animation:hit 1s steps(1)}
 @keyframes hit{0%,40%{background:rgba(61,232,255,.16)}20%,60%,100%{background:none}}
 .e404 h1{animation:raster 2.8s steps(14) infinite,flick 4s steps(1) infinite}

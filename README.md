@@ -27,6 +27,11 @@ The next version of the site is previewed at [itsbroke.wtf/v3/](https://itsbroke
 
 To build: `pip install segno`, optionally `npm install` (for minified scripts), then `python3 src/build.py`. Output goes to `dist/`.
 
+## Release history
+
+- [PATCH_NOTES.md](PATCH_NOTES.md): what changed in each release, in plain language.
+- [CHANGELOG.md](CHANGELOG.md): the full technical list.
+
 ## What's in the repository
 
 | Path | What it is |

@@ -43,8 +43,8 @@ def asset(name, text):
     VER[name] = hashlib.sha256(text.encode()).hexdigest()[:8]
 asset("home.css", min_css(read("css", "base.css") + read("css", "home.css")))
 asset("site.css", min_css(read("css", "base.css") + read("css", "site.css")))
-asset("home.js", min_js(read("js", "base.js") + read("js", "home.js")))
-asset("site.js", min_js(read("js", "base.js")))
+asset("site.js", min_js(read("js", "base.js")))     # every page
+asset("home.js", min_js(read("js", "home.js")))     # the home page only, loaded after site.js
 
 # ---------- the pieces every page shares ----------
 BOOT = 'document.documentElement.className="js"'   # the one inline script; the policy below allows it by its hash
@@ -57,9 +57,11 @@ def assets(root, kind):
     return (f'<link rel="preload" href="{root}assets/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>\n'
             f'<link rel="preload" href="{root}assets/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>\n'
             f'<link rel="stylesheet" href="{root}assets/{kind}.css?v={VER[kind + ".css"]}">\n'
-            f'<script src="{root}assets/{kind}.js?v={VER[kind + ".js"]}" defer></script>')
+            f'<script src="{root}assets/site.js?v={VER["site.js"]}" defer></script>'
+            + (f'\n<script src="{root}assets/home.js?v={VER["home.js"]}" defer></script>' if kind == "home" else ""))
 def life(root): return f'<img class="life" src="{root}favicon.svg" alt="" width="16" height="16">'
 NOINDEX = '<meta name="robots" content="noindex">\n'
+SND = '<button type="button" id="snd" aria-pressed="false" hidden><canvas id="eq" width="20" height="12" aria-hidden="true"></canvas><span id="snd-label">MUSIC: OFF</span></button>'
 TOTOP = '<a class="totop" href="#top"><svg viewBox="0 0 7 7" width="14" height="14" aria-hidden="true"><path d="M3 0h1v1h1v1h1v1h1v1H5v3H2V4H0V3h1V2h1V1h1z"/></svg>BACK TO TOP</a>'
 def footer(root):
     return f"""<footer class="foot">
@@ -89,7 +91,7 @@ def page(root, title, desc, body, noindex=False):
 <div class="wrap">
 <header class="hud" id="top">
   <a class="mark" href="{root}">ITSBROKE.WTF</a>
-  <nav aria-label="Site"><a href="{root}#quests">QUESTS</a><a href="{root}tips/">TIPS</a><a href="{root}guides/">GUIDES</a><a href="{root}#continue">CONTACT</a></nav>
+  <nav aria-label="Site"><a href="{root}#quests">QUESTS</a><a href="{root}tips/">TIPS</a><a href="{root}guides/">GUIDES</a><a href="{root}#continue">CONTACT</a>{SND}</nav>
 </header>
 {body}
 {footer(root)}
@@ -232,8 +234,8 @@ for gd in GUIDES:
     gd["words"] = words
     write(f'guides/{gd["slug"]}/index.html', page("../../", sentence(gd["title"]), gd["desc"], "\n".join(out)))
 G = [(gd["slug"],) for gd in GUIDES]
-idx = ['<section><h1>GUIDES</h1><p class="lede">Plain-language how-tos for Windows, Mac and Linux. No sign-up and no fluff.</p>\n<p class="cats">'
-       + " ".join(f'<a href="#{slug}">{html.escape(name)}</a>' for name, slug, _ in CATS) + "</p></section>"]
+idx = ['<section><h1>GUIDES</h1><p class="lede">Plain-language how-tos for Windows, Mac and Linux. No sign-up and no fluff.</p>\n<nav class="cats" aria-label="Guide categories">'
+       + "".join(f'<a href="#{slug}">{html.escape(name)}<span>{sum(1 for gd in GUIDES if gd["cat"] == name)}</span></a>' for name, slug, _ in CATS) + "</nav></section>"]
 for name, slug, blurb in CATS:
     cards = "\n".join(f'  <li><a href="{gd["slug"]}/">{html.escape(gd["title"])}</a><p>{typo(gd["desc"])}</p></li>' for gd in GUIDES if gd["cat"] == name)
     idx.append(f'<section id="{slug}">\n<h2>{html.escape(name)}</h2>\n<p>{typo(blurb)}</p>\n<ul class="cards">\n{cards}\n</ul>\n</section>')

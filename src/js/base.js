@@ -1,9 +1,115 @@
-/* Shared by every page: the motion preference, the starfield, and section reveals. */
+/* Shared by every page: motion preference, starfield, music, page-to-page loading, reveals and back-to-top. */
 (function(){
 'use strict';
 var d=document,
     calm=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches),
-    IB=window.IB={calm:calm,boost:0};   /* home.js raises boost in time with the music */
+    IB=window.IB={calm:calm,leave:null};
+d.documentElement.classList.add('js');
+
+/* ---------- Chiptune: an original loop in D minor, 138 BPM, built from oscillators ---------- */
+var AC=window.AudioContext||window.webkitAudioContext;
+var STEP=60/138/4;
+var CHORD=[[62,65,69],[58,62,65],[55,58,62],[57,61,64]],ROOT=[38,34,31,33];
+var BASS=[0,null,12,0,null,0,12,null,0,null,12,0,null,0,12,7];
+var ARP='x.xx.xx.x.xx.xxx';
+var LEAD={};
+[[0,81,3],[3,77,1],[4,74,2],[6,76,2],[8,77,3],[11,76,1],[12,74,2],[14,69,2],
+ [16,70,3],[19,74,1],[20,77,4],[24,79,2],[26,77,2],[28,74,2],[30,77,2],
+ [32,79,3],[35,82,1],[36,81,2],[38,79,2],[40,74,3],[43,79,1],[44,82,2],[46,81,2],
+ [48,81,4],[52,76,2],[54,73,2],[56,76,2],[58,81,2],[60,85,4]].forEach(function(n){LEAD[n[0]]=n});
+var RUN=[[0,12],[1,12],[2,12],[0,24],[2,12],[1,12],[0,12],[2,0],[0,24],[2,12],[1,12],[0,12],[1,12],[2,12],[0,24],[1,24]];
+function hz(m){return 440*Math.pow(2,(m-69)/12)}
+
+function Engine(ctx){
+  var out=ctx.createGain(),comp=ctx.createDynamicsCompressor(),lp=ctx.createBiquadFilter(),an=ctx.createAnalyser(),
+      bus=ctx.createGain(),bf=ctx.createBiquadFilter(),lead=ctx.createGain(),dl=ctx.createDelay(1),fb=ctx.createGain(),wet=ctx.createGain();
+  lp.type='lowpass';lp.frequency.value=8500;an.fftSize=256;an.smoothingTimeConstant=.6;
+  out.connect(comp);comp.connect(lp);lp.connect(an);an.connect(ctx.destination);
+  bus.connect(out);
+  bf.type='lowpass';bf.frequency.value=950;bf.Q.value=6;bf.connect(bus);
+  lead.connect(bus);lead.connect(dl);dl.delayTime.value=STEP*3;dl.connect(fb);fb.gain.value=.34;fb.connect(dl);dl.connect(wet);wet.gain.value=.3;wet.connect(bus);
+  var len=ctx.sampleRate,nb=ctx.createBuffer(1,len,ctx.sampleRate),d=nb.getChannelData(0);
+  for(var i=0;i<len;i++)d[i]=Math.random()*2-1;
+  function pulse(duty){var n=24,re=new Float32Array(n),im=new Float32Array(n);for(var k=1;k<n;k++)re[k]=2/(k*Math.PI)*Math.sin(k*Math.PI*duty);return ctx.createPeriodicWave(re,im)}
+  var p25=pulse(.25),p12=pulse(.125);
+  function voice(wave,f,t,dur,vol,dest){
+    var o=ctx.createOscillator(),g=ctx.createGain();
+    if(typeof wave==='string')o.type=wave;else o.setPeriodicWave(wave);
+    o.frequency.setValueAtTime(f,t);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.004);g.gain.setValueAtTime(vol,t+dur*.78);g.gain.linearRampToValueAtTime(0,t+dur);
+    o.connect(g);g.connect(dest);o.start(t);o.stop(t+dur+.02);return o;
+  }
+  function kick(t){
+    var o=ctx.createOscillator(),g=ctx.createGain();
+    o.frequency.setValueAtTime(165,t);o.frequency.exponentialRampToValueAtTime(42,t+.11);
+    g.gain.setValueAtTime(.62,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);
+    o.connect(g);g.connect(out);o.start(t);o.stop(t+.26);
+    bus.gain.setValueAtTime(.6,t);bus.gain.linearRampToValueAtTime(1,t+STEP*1.8);
+  }
+  function hit(t,dur,vol,type,freq){
+    var s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();
+    s.buffer=nb;f.type=type;f.frequency.value=freq;
+    g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+    s.connect(f);f.connect(g);g.connect(out);s.start(t,Math.random()*.5);s.stop(t+dur+.02);
+  }
+  function sched(n,t){
+    var bar=Math.floor(n/16)%16,s=n%16,sec=bar>>2,c=bar%4,ch=CHORD[c],root=ROOT[c];
+    if(s%4===0||(c===3&&s===14))kick(t);
+    if(sec>=1&&(s===4||s===12)){hit(t,.14,.5,'bandpass',1800);voice('triangle',190,t,.06,.2,out)}
+    if(bar===15&&s>=12)hit(t,.07,.22,'bandpass',2400);
+    if(s%4===2)hit(t,.04,.2,'highpass',7000);else if(sec>=2&&s%2===1)hit(t,.025,.1,'highpass',8000);
+    var b=BASS[s];
+    if(b!==null){voice('sawtooth',hz(root+b),t,STEP*.92,.3,bf);voice('sine',hz(root),t,STEP*.92,.17,bus)}
+    if(sec!==2&&ARP.charAt(s)==='x'){
+      var o=voice(p25,hz(ch[0]),t,STEP*.95,.12,bus),up=(s%4===2)?12:0;
+      for(var k=0;k<3;k++)o.frequency.setValueAtTime(hz(ch[k]+up),t+k*STEP/3);
+    }
+    if(sec===1||sec===3){var L=LEAD[c*16+s];if(L){var lo=voice(p12,hz(L[1]),t,STEP*L[2]*.96,.2,lead);if(L[2]>2){lo.detune.setValueAtTime(0,t+STEP*1.5);lo.detune.linearRampToValueAtTime(22,t+STEP*2.2);lo.detune.linearRampToValueAtTime(-12,t+STEP*3)}}}
+    if(sec===2){var r=RUN[s];voice(p12,hz(ch[r[0]]+r[1]),t,STEP*.9,.15,lead)}
+  }
+  this.out=out;this.an=an;this.sched=sched;this.voice=voice;this.p25=p25;
+}
+window.itsbrokeTune={Engine:Engine,STEP:STEP};
+
+/* ---------- Music control: lives here so it keeps playing from page to page ---------- */
+var ctx,eng,timer,step=0,next=0,on=false,freq,eqx=null,BINS=[[0,1],[2,3],[4,8],[9,20],[21,44]];
+function pump(){while(next<ctx.currentTime+.12){eng.sched(step,next);next+=STEP;step=(step+1)%256}}
+function paint(){
+  var b=d.getElementById('snd'),l=d.getElementById('snd-label'),c=d.getElementById('eq');
+  eqx=c?c.getContext('2d'):null;
+  if(!b)return;
+  b.hidden=!AC;b.setAttribute('aria-pressed',on?'true':'false');if(l)l.textContent='MUSIC: '+(on?'ON':'OFF');
+  drawEq();
+}
+function musicOn(){
+  if(!ctx){ctx=new AC();eng=new Engine(ctx);freq=new Uint8Array(eng.an.frequencyBinCount)}
+  ctx.resume();step=0;next=ctx.currentTime+.08;
+  var t=ctx.currentTime;eng.out.gain.cancelScheduledValues(t);eng.out.gain.setValueAtTime(0,t);eng.out.gain.linearRampToValueAtTime(.5,t+.4);
+  clearInterval(timer);timer=setInterval(pump,25);on=true;paint();
+}
+function musicOff(){
+  clearInterval(timer);on=false;
+  var t=ctx.currentTime;eng.out.gain.cancelScheduledValues(t);eng.out.gain.setValueAtTime(eng.out.gain.value,t);eng.out.gain.linearRampToValueAtTime(0,t+.2);
+  setTimeout(function(){if(!on)ctx.suspend()},320);paint();
+}
+function level(){if(!on)return 0;eng.an.getByteFrequencyData(freq);return (freq[0]+freq[1])/510}
+function drawEq(){
+  if(!eqx)return;
+  eqx.clearRect(0,0,20,12);eqx.fillStyle=on?'#7CFF6B':'#FF6FB5';
+  for(var b=0;b<5;b++){
+    var h=1;
+    if(on){var sum=0,r=BINS[b];for(var k=r[0];k<=r[1];k++)sum+=freq[k];h=1+Math.round(sum/(r[1]-r[0]+1)/255*11)}
+    eqx.fillRect(b*4,12-h,3,h);
+  }
+}
+IB.blip=function(m){if(on)eng.voice(eng.p25,hz(m),ctx.currentTime,.05,.09,eng.out)};
+IB.level=level;
+IB.playing=function(){return on&&ctx.state==='running'};
+d.addEventListener('visibilitychange',function(){
+  if(!on)return;
+  if(d.hidden){clearInterval(timer);ctx.suspend()}
+  else{ctx.resume();next=Math.max(next,ctx.currentTime+.06);clearInterval(timer);timer=setInterval(pump,25)}
+});
 
 /* ---------- Starfield: one third-resolution canvas behind the page ---------- */
 var sc=d.createElement('canvas'),sx=sc.getContext('2d'),SW=0,SH=0,stars=[],TINT=['#32266A','#5A49A6','#9C8BE0'];
@@ -15,62 +121,130 @@ function size(){
   for(var i=0;i<Math.round(w*h/1300);i++)stars.push({x:Math.random()*w,y:Math.random()*h,z:1+(i%3)});
 }
 function draw(){
+  var boost=level();
   sx.clearRect(0,0,SW,SH);
   for(var i=0;i<stars.length;i++){
-    var s=stars[i];s.x-=s.z*.12*(1+IB.boost*5);if(s.x<0){s.x+=SW;s.y=Math.random()*SH}
+    var s=stars[i];s.x-=s.z*.12*(1+boost*5);if(s.x<0){s.x+=SW;s.y=Math.random()*SH}
     sx.fillStyle=TINT[s.z-1];sx.fillRect(s.x|0,s.y|0,1,1);
   }
+  if(on)drawEq();
 }
 function loop(){draw();requestAnimationFrame(loop)}
 addEventListener('resize',function(){size();if(calm)draw()});
 size();if(calm)draw();else requestAnimationFrame(loop);
 
+/* ---------- Per-page setup: runs on first load and again after every page change ---------- */
+var wrap,rest,show,hues={};
+function setupPage(){
+  wrap=d.querySelector('.wrap');paint();
+  /* Menu lights: every menu item breathes in its own randomly picked colour, kept for the visit. */
+  if(!calm)[].forEach.call(d.querySelectorAll('.hud nav a,.cats a'),function(a){
+    var k=a.textContent,h=hues[k]||(hues[k]=[Math.floor(Math.random()*360),(3.2+Math.random()*2.6).toFixed(2),(-Math.random()*6).toFixed(2)]);
+    a.classList.add('rgb');a.style.setProperty('--h0',h[0]);a.style.setProperty('--dur',h[1]+'s');a.style.setProperty('--off',h[2]+'s');
+  });
+  if(!('IntersectionObserver' in window))return;
+  /* Off-screen blocks pause their animations. */
+  rest=new IntersectionObserver(function(es){
+    es.forEach(function(e){e.target.classList.toggle('off',!e.isIntersecting)});
+  },{rootMargin:'120px 0px'});
+  [].forEach.call(d.querySelectorAll('.wrap>*:not(header)'),function(b){rest.observe(b)});
+  if(calm)return;
+  /* Blocks that start below the fold scan in the first time they're reached. What's on screen is left alone. */
+  show=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');show.unobserve(e.target)}});
+  },{rootMargin:'0px 0px -48px 0px'});
+  [].forEach.call(d.querySelectorAll('.wrap>*:not(header),.cards>li,.os>div'),function(b){
+    if(b.getBoundingClientRect().top>innerHeight*.94){b.classList.add('rv');show.observe(b)}
+  });
+}
+function leavePage(){
+  if(IB.leave){try{IB.leave()}catch(e){}IB.leave=null}
+  if(rest)rest.disconnect();if(show)show.disconnect();rest=show=null;
+}
+
 /* ---------- Back to top: power the screen off here, power it on at the top ---------- */
-var wrap=d.querySelector('.wrap'),busy=false;
-function jump(){
+var busy=false;
+function jump(y){
   var r=d.documentElement,was=r.style.scrollBehavior;
   /* 'instant' overrides the page's smooth scrolling; the style swap covers browsers that don't know the word */
   r.style.scrollBehavior='auto';
-  try{scrollTo({top:0,left:0,behavior:'instant'})}catch(e){scrollTo(0,0)}
+  try{scrollTo({top:y||0,left:0,behavior:'instant'})}catch(e){scrollTo(0,y||0)}
   requestAnimationFrame(function(){r.style.scrollBehavior=was});
-  var m=d.querySelector('.hud .mark');if(m)try{m.focus({preventScroll:true})}catch(e){}
 }
+function focusTop(){var m=d.querySelector('.hud .mark');if(m)try{m.focus({preventScroll:true})}catch(e){}}
 function origin(){wrap.style.transformOrigin='50% '+Math.round(scrollY+innerHeight/2-wrap.offsetTop)+'px'}
-[].forEach.call(d.querySelectorAll('.totop'),function(a){
-  a.addEventListener('click',function(e){
-    e.preventDefault();
-    if(busy)return;
-    if(calm||!wrap||!wrap.animate){jump();return}
-    busy=true;origin();
-    /* off: squash to a bright line, then pinch the line to a dot */
-    wrap.animate([{transform:'none',filter:'none'},
-                  {transform:'scale(1,.004)',filter:'brightness(5)',offset:.55},
-                  {transform:'scale(0,.004)',filter:'brightness(8)'}],{duration:360,easing:'cubic-bezier(.4,0,.8,.2)',fill:'forwards'})
-    .onfinish=function(){
-      jump();origin();
-      /* on: the dot opens to a line, the line opens to the page */
-      var up=wrap.animate([{transform:'scale(0,.004)',filter:'brightness(8)'},
-                           {transform:'scale(1,.004)',filter:'brightness(5)',offset:.4},
-                           {transform:'none',filter:'none'}],{duration:480,easing:'cubic-bezier(.2,.8,.2,1)'});
-      up.onfinish=function(){wrap.getAnimations().forEach(function(x){x.cancel()});wrap.style.transformOrigin='';busy=false};
-    };
-  });
+function toTop(){
+  if(busy)return;
+  if(calm||!wrap||!wrap.animate){jump();focusTop();return}
+  busy=true;origin();
+  var w=wrap;
+  /* off: squash to a bright line, then pinch the line to a dot */
+  w.animate([{transform:'none',filter:'none'},
+             {transform:'scale(1,.004)',filter:'brightness(5)',offset:.55},
+             {transform:'scale(0,.004)',filter:'brightness(8)'}],{duration:360,easing:'cubic-bezier(.4,0,.8,.2)',fill:'forwards'})
+  .onfinish=function(){
+    jump();focusTop();origin();
+    /* on: the dot opens to a line, the line opens to the page */
+    var up=w.animate([{transform:'scale(0,.004)',filter:'brightness(8)'},
+                      {transform:'scale(1,.004)',filter:'brightness(5)',offset:.4},
+                      {transform:'none',filter:'none'}],{duration:480,easing:'cubic-bezier(.2,.8,.2,1)'});
+    up.onfinish=function(){w.getAnimations().forEach(function(x){x.cancel()});w.style.transformOrigin='';busy=false};
+  };
+}
+
+/* ---------- Page changes without a reload, so the music never stops ----------
+   A link to another page of this site is fetched and its content swapped in. Anything unexpected
+   (a failed fetch, a page built differently, an old browser) falls back to an ordinary page load. */
+var soft=!!(window.fetch&&window.DOMParser&&window.URL&&history.pushState),here=location.pathname,moving=false;
+/* The head's links (icon, fonts, stylesheet) are written relative to the first page. Pin them to full addresses so they still point at the right files once the address changes. */
+[].forEach.call(d.querySelectorAll('head link[href]'),function(l){l.href=l.href});
+try{history.replaceState(history.state,'',location.href)}catch(e){soft=false}
+function abs(doc,sel,attr,base){var n=doc.querySelector(sel);return n?new URL(n.getAttribute(attr),base).href:''}
+function go(href,push,y){
+  if(moving)return;moving=true;
+  var u=new URL(href,location.href);
+  fetch(u.href).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(text){
+    var doc=new DOMParser().parseFromString(text,'text/html'),nw=doc.querySelector('.wrap'),
+        css=abs(doc,'link[rel="stylesheet"]','href',u),homejs=abs(doc,'script[src*="assets/home.js"]','src',u),
+        cur=d.querySelector('link[rel="stylesheet"]'),fresh=null;
+    if(!nw||!css||!cur)throw 0;
+    function swap(){
+      leavePage();
+      if(push){try{history.replaceState({y:scrollY},'')}catch(e){}history.pushState({},'',u.href)}
+      here=location.pathname;d.title=doc.title;
+      if(fresh){fresh.media='all';cur.parentNode.removeChild(cur)}
+      var old=d.querySelector('.wrap');old.parentNode.replaceChild(d.importNode(nw,true),old);
+      [].forEach.call(d.querySelectorAll('script[data-page]'),function(s){s.parentNode.removeChild(s)});
+      var t=u.hash&&d.getElementById(u.hash.slice(1));
+      if(t){jump(0);t.scrollIntoView()}else jump(y||0);
+      setupPage();focusTop();
+      if(homejs){var s=d.createElement('script');s.src=homejs;s.setAttribute('data-page','');d.head.appendChild(s)}
+      moving=false;
+    }
+    function run(){if(!calm&&d.startViewTransition)d.startViewTransition(swap);else swap()}
+    if(cur.href===css)run();
+    else{
+      /* the other kind of page has its own stylesheet: fetch it switched off, then switch over in one step */
+      fresh=d.createElement('link');fresh.rel='stylesheet';fresh.media='not all';fresh.href=css;
+      fresh.onload=run;fresh.onerror=function(){location.href=u.href};d.head.appendChild(fresh);
+    }
+  }).catch(function(){location.href=u.href});
+}
+d.addEventListener('click',function(e){
+  if(e.defaultPrevented||e.button)return;
+  var t=e.target.closest?e.target:e.target.parentNode;if(!t||!t.closest)return;
+  if(t.closest('#snd')){if(AC)on?musicOff():musicOn();return}
+  if(t.closest('.totop')){e.preventDefault();toTop();return}
+  if(!soft||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  var a=t.closest('a[href]');if(!a||a.target||a.hasAttribute('download'))return;
+  var u=new URL(a.href,location.href);
+  if(u.origin!==location.origin||u.pathname===location.pathname||!/(\/|\.html)$/.test(u.pathname))return;
+  e.preventDefault();go(u.href,true);
+});
+addEventListener('popstate',function(e){
+  if(!soft||location.pathname===here)return;      /* a jump within the page: the browser handles it */
+  go(location.href,false,e.state&&e.state.y);
 });
 
-/* ---------- Reveals and rest ---------- */
-if(!('IntersectionObserver' in window))return;
-var blocks=d.querySelectorAll('.wrap>*:not(header)');
-/* Off-screen blocks pause their animations. */
-var rest=new IntersectionObserver(function(es){
-  es.forEach(function(e){e.target.classList.toggle('off',!e.isIntersecting)});
-},{rootMargin:'120px 0px'});
-[].forEach.call(blocks,function(b){rest.observe(b)});
-if(calm)return;
-/* Blocks that start below the fold scan in the first time they're reached. What's on screen at load is left alone. */
-var show=new IntersectionObserver(function(es){
-  es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');show.unobserve(e.target)}});
-},{rootMargin:'0px 0px -48px 0px'});
-[].forEach.call(d.querySelectorAll('.wrap>*:not(header),.cards>li,.os>div'),function(b){
-  if(b.getBoundingClientRect().top>innerHeight*.94){b.classList.add('rv');show.observe(b)}
-});
+setupPage();
 })();

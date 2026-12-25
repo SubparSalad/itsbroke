@@ -1,0 +1,119 @@
+# Changelog
+
+Every notable change to itsbroke.wtf, newest first. Dates are US Central. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Plain-language notes for each release are in [PATCH_NOTES.md](PATCH_NOTES.md).
+
+## [Unreleased] - version 3 draft, previewed at /v3/
+
+Not live. The preview is hidden from search engines and not linked from the live pages.
+
+### Added
+- Build from source: `src/build.py` turns `src/content`, `src/templates`, `src/css` and `src/js` into static files.
+- Reload-free page changes: links between pages are fetched and swapped in, so the music keeps playing from page to page. Back, Forward and links to a section of another page all work. Anything unexpected falls back to an ordinary page load.
+- MUSIC button and level meter in the top bar of every page.
+- Starfield behind every page, sections that scan in when first reached, screen-change transitions, and animations that pause off screen.
+- BACK TO TOP button on every page: the screen powers off where you are and powers back on at the top.
+- Menu lights: every top-menu and guide-category item breathes in its own randomly picked color.
+- Deeper quest pop-outs for all seven services, with two explainer blocks each and links to related guides. Text lives in `src/content/quests.txt`.
+- Made to Order: where to find 3D models (Printables, MakerWorld, Thingiverse, Thangs) and a filament primer.
+- Content security policy on every page; fonts served from this site; no requests to other companies.
+
+### Changed
+- How to Play moved above Select Your Quest and given its own bordered panel.
+- Guide categories shown as a grid of keys with guide counts.
+- One stylesheet and one shared script for all pages, plus a small script for the home page. Home page HTML is about 20 KB, down from about 100 KB; the 1,000 tips load after first paint.
+- Quest pop-outs lay out in two columns on wide screens.
+- Privacy policy updated: nothing is loaded from Google Fonts any more.
+
+### Removed
+- Brand disclaimer line from the footer. The Terms of Service page still carries the trademark notice.
+- Inline styles and all but one inline script.
+
+### Fixed
+- Music stopped whenever a visitor opened another page.
+- Site icon was requested from the wrong address after a reload-free page change.
+
+## [2.5.1] - 2026-12-25
+
+### Added
+- `.well-known/security.txt` with a contact for security reports.
+- DMARC record on the domain (`p=reject`), so mail pretending to come from an @itsbroke.wtf address is refused.
+
+### Changed
+- Footers hold legal links only: Privacy Policy and Terms of Service.
+
+### Removed
+- Back to top, Home, Contact and All guides links from the bottom of pages.
+
+## [2.5.0] - 2026-12-24
+
+### Added
+- 18 how-to guides, 22 in total, in seven categories: Set It Up, Useful PC Tools, Privacy, Email, Security, How-To, and Fix + Decide. Most have separate Windows, Mac and Linux steps.
+- Guides index grouped by category.
+
+## [2.4.0] - 2026-12-24
+
+### Added
+- Copyright footer on every page, Terms of Service page and a 404 page.
+- Site icon (a cracked 8-bit heart) in SVG, ICO and phone sizes, with a web manifest.
+- Share-preview image and metadata; structured data for search engines.
+
+### Changed
+- Quest pop-outs reset in a larger monospace face with plain lists.
+- README rewritten.
+
+## [2.3.0] - 2026-12-24
+
+### Added
+- Quests open into detail windows.
+- Tips archive at `/tips/` with all 1,000 tips grouped by topic.
+- Four repair guides under `/guides/`.
+- Privacy policy, `sitemap.xml` and `robots.txt`.
+
+### Removed
+- Test screenshots that had been committed by mistake.
+
+## [2.2.0] - 2026-12-24
+
+### Added
+- 900 more pro tips, 1,000 in total.
+- Draft price list at `/pricing/`, unlinked and hidden from search engines.
+
+### Changed
+- Contact section reads "World: North Dakota" and "Home base: The 701 Area Code".
+
+## [2.1.0] - 2026-12-24
+
+### Added
+- Tips advance by themselves after seven seconds and wait while the pointer is over them.
+- Tip jar QR code drawn as a coffee cup.
+- Arcade cabinet in the contact section, with the email QR code as its screen.
+
+### Changed
+- New headline text under the title.
+
+## [2.0.0] - 2026-12-24
+
+### Added
+- Starfield, scrolling banner, color-cycling title and typed-out tips.
+- Original chiptune soundtrack generated in the browser, off until the MUSIC button is pressed.
+- 100 pro tips.
+- Tip jar linking to Buy Me a Coffee.
+- Version 1 kept at `/backup/` and on the `v1-backup` branch.
+
+### Removed
+- YouTube line.
+
+## [1.1.0] - 2026-12-24
+
+### Added
+- Rotating pro tips panel.
+- Contact address help@itsbroke.wtf and a QR code that starts an email to it.
+- Home base line and two built-in ad spots, switched off.
+
+### Removed
+- Game quote panel.
+
+## [1.0.0] - 2026-12-24
+
+### Added
+- First version of the site: one retro arcade page listing services, hosted on GitHub Pages at itsbroke.wtf.

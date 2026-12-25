@@ -1,0 +1,78 @@
+# Patch notes
+
+What changed, in plain language. The technical list is in [CHANGELOG.md](CHANGELOG.md).
+
+## PATCH 3.0 "CONTINUE?" (in testing, not live)
+
+Preview: [itsbroke.wtf/v3/](https://itsbroke.wtf/v3/)
+
+**New**
+- The music follows you. Turn it on once and it keeps playing while you move between the home page, tips and guides. There is a MUSIC button at the top of every page.
+- BACK TO TOP is back, at the bottom of every page. Press it and the screen switches off like an old TV, then switches on at the top.
+- Every service under Select Your Quest opens into a fuller briefing: what's usually wrong, what the parts and terms mean, what to bring, and which guides to read.
+- Made to Order now points to the big 3D model libraries and explains the common filaments.
+- The top menu and the guide categories glow, each item in its own color, picked fresh on every visit.
+- Stars behind every page, and each section powers on as you reach it.
+
+**Changed**
+- How to Play comes first now, in its own panel.
+- The guide categories are a tidy grid, each with a count of its guides.
+- Pages load faster. The home page is about a fifth of its old size.
+
+**Security**
+- Pages refuse any script, style or font that doesn't come from this site.
+- Nothing is loaded from Google or any other company.
+
+**Fixed**
+- The music no longer cuts out when you open another page.
+
+**Known issues**
+- Tested in Chrome only so far.
+- If the music is playing and you reload the page yourself, it stops. Press MUSIC again.
+- The price list is still a draft and isn't linked.
+- Ad spots are built in but switched off.
+
+## PATCH 2.5.1 (live)
+
+- The bottom of every page now has just the Privacy Policy and Terms of Service links.
+- Added a security contact file and a rule that stops scammers sending email as @itsbroke.wtf.
+
+## PATCH 2.5 "THE GUIDE UPDATE"
+
+- 18 new how-to guides, 22 in total: setting up Steam and controllers, useful PC tools, privacy, email, security, backups and everyday how-tos.
+- Most guides have separate steps for Windows, Mac and Linux.
+
+## PATCH 2.4
+
+- A site icon: a cracked 8-bit heart.
+- Copyright footer, Terms of Service and a proper "page not found" screen.
+- Quest pop-outs are easier to read.
+- Links shared in messages and on social media now show a preview picture.
+
+## PATCH 2.3
+
+- Click a quest to open its details.
+- A page with all 1,000 tips, the first four guides and a privacy policy.
+
+## PATCH 2.2 "ONE THOUSAND"
+
+- 1,000 pro tips, up from 100.
+
+## PATCH 2.1
+
+- Tips move on by themselves.
+- The tip jar's QR code is a coffee cup. The contact QR code is the screen of an arcade cabinet.
+
+## PATCH 2.0 "CRACKTRO"
+
+- Animated starfield, scrolling banner and a color-cycling title.
+- An original chiptune soundtrack, off until you ask for it.
+- 100 pro tips and a tip jar.
+
+## PATCH 1.1
+
+- Pro tips, a contact email and a QR code to reach it.
+
+## PATCH 1.0
+
+- The site goes live.

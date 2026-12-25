@@ -4,6 +4,20 @@
 #stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1;image-rendering:pixelated;pointer-events:none}
 @keyframes blink{50%{opacity:0}}
 
+/* The music switch, in every page's top bar. */
+#snd{display:inline-flex;align-items:center;gap:10px;font:400 12px/1.4 var(--pixel);background:var(--ink);color:var(--hot);border:3px solid var(--hot);padding:9px 12px;cursor:pointer}
+#snd:hover{color:#fff;border-color:#fff}
+#snd[aria-pressed="true"]{color:var(--oneup);border-color:var(--oneup)}
+#eq{width:20px;height:12px;image-rendering:pixelated}
+
+/* Menu lights: each item drifts round the colour wheel from its own random start and breathes at its own pace.
+   base.js picks the start, speed and offset. Without scripts, or with reduced motion, the menu keeps its plain colour. */
+@property --hh{syntax:"<number>";inherits:false;initial-value:0}
+.rgb{color:hsl(calc(var(--h0,190) + var(--hh)) 100% 72%)!important;animation:hue 26s linear infinite,breathe var(--dur,4s) ease-in-out infinite;animation-delay:0s,var(--off,0s)}
+.rgb:hover,.rgb:focus-visible{animation-play-state:paused,paused;opacity:1;text-shadow:0 0 12px currentColor}
+@keyframes hue{to{--hh:360}}
+@keyframes breathe{0%,100%{opacity:.62;text-shadow:0 0 0 transparent}50%{opacity:1;text-shadow:0 0 12px currentColor}}
+
 /* Sections below the fold power on once, the first time they scroll into view. */
 .rv{opacity:0}
 .rv.in{opacity:1;animation:rv .42s steps(7) backwards}

@@ -26,10 +26,6 @@ button{font-family:inherit}
 .hud nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px}
 .hud nav a{color:var(--cyan);text-decoration:none}
 .hud nav a:hover{color:#fff}
-#snd{display:inline-flex;align-items:center;gap:10px;font:400 12px/1.4 var(--pixel);background:var(--ink);color:var(--hot);border:3px solid var(--hot);padding:9px 12px;cursor:pointer}
-#snd:hover{color:#fff;border-color:#fff}
-#snd[aria-pressed="true"]{color:var(--oneup);border-color:var(--oneup)}
-#eq{width:20px;height:12px;image-rendering:pixelated}
 
 .title{display:flex;flex-direction:column;align-items:center;text-align:center;gap:28px;padding:clamp(16px,5vw,56px) 0 8px;animation:crt .6s cubic-bezier(.2,.8,.2,1) both}
 @keyframes crt{0%{transform:scale(.3,.006);filter:brightness(5)}35%{transform:scale(1,.006);filter:brightness(5)}100%{transform:none;filter:none}}
