@@ -2,6 +2,25 @@
 
 Every notable change to itsbroke.wtf, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Plain-language notes for each release are in [PATCH_NOTES.md](PATCH_NOTES.md).
 
+## Backups
+
+Every release is kept as a branch, so any version can be browsed or downloaded as a ZIP from GitHub, or restored by resetting `main` to it.
+
+| Version | Branch |
+| --- | --- |
+| 3.0 draft (snapshot) | `backup/v3.0.0-draft` |
+| 2.5.1 | `backup/v2.5.1` |
+| 2.5.0 | `backup/v2.5.0` |
+| 2.4.0 | `backup/v2.4.0` |
+| 2.3.0 | `backup/v2.3.0` |
+| 2.2.0 | `backup/v2.2.0` |
+| 2.1.0 | `backup/v2.1.0` |
+| 2.0.0 | `backup/v2.0.0` |
+| 1.1.0 | `backup/v1.1.0` |
+| 1.0.0 | `backup/v1.0.0` |
+
+The older `v1-backup` and `v2-backup` branches are the same as `backup/v1.1.0` and `backup/v2.5.0`.
+
 ## [Unreleased] - version 3 draft, previewed at /v3/
 
 Not live. The preview is hidden from search engines and not linked from the live pages.
@@ -12,6 +31,7 @@ Not live. The preview is hidden from search engines and not linked from the live
 - MUSIC button and level meter in the top bar of every page.
 - Starfield behind every page, sections that scan in when first reached, screen-change transitions, and animations that pause off screen.
 - BACK TO TOP button on every page: the screen powers off where you are and powers back on at the top.
+- Warp jumps: a link to a section of the same page (menu items, START A JOB, guide categories, Jump to your system) no longer scrolls. The page rushes toward you and fades, the stars streak, and the section pulls into place and blinks. Back returns to where you were.
 - Menu lights: every top-menu and guide-category item breathes in its own randomly picked color.
 - Deeper quest pop-outs for all seven services, with two explainer blocks each and links to related guides. Text lives in `src/content/quests.txt`.
 - Made to Order: where to find 3D models (Printables, MakerWorld, Thingiverse, Thangs) and a filament primer.
@@ -20,6 +40,7 @@ Not live. The preview is hidden from search engines and not linked from the live
 ### Changed
 - How to Play moved above Select Your Quest and given its own bordered panel.
 - Guide categories shown as a grid of keys with guide counts.
+- Formatting pass over every page at desktop and phone widths: category labels no longer wrap on wide screens, and a guide's "updated" date stays on one line.
 - One stylesheet and one shared script for all pages, plus a small script for the home page. Home page HTML is about 20 KB, down from about 100 KB; the 1,000 tips load after first paint.
 - Quest pop-outs lay out in two columns on wide screens.
 - Privacy policy updated: nothing is loaded from Google Fonts any more.

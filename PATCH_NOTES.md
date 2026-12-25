@@ -9,6 +9,7 @@ Preview: [itsbroke.wtf/v3/](https://itsbroke.wtf/v3/)
 **New**
 - The music follows you. Turn it on once and it keeps playing while you move between the home page, tips and guides. There is a MUSIC button at the top of every page.
 - BACK TO TOP is back, at the bottom of every page. Press it and the screen switches off like an old TV, then switches on at the top.
+- Menu jumps warp. Click a menu item that leads further down the same page and you fly there: the page rushes at you, the stars streak, and the section lands with a blink.
 - Every service under Select Your Quest opens into a fuller briefing: what's usually wrong, what the parts and terms mean, what to bring, and which guides to read.
 - Made to Order now points to the big 3D model libraries and explains the common filaments.
 - The top menu and the guide categories glow, each item in its own color, picked fresh on every visit.

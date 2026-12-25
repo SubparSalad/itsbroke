@@ -112,7 +112,7 @@ d.addEventListener('visibilitychange',function(){
 });
 
 /* ---------- Starfield: one third-resolution canvas behind the page ---------- */
-var sc=d.createElement('canvas'),sx=sc.getContext('2d'),SW=0,SH=0,stars=[],TINT=['#32266A','#5A49A6','#9C8BE0'];
+var warp=0,sc=d.createElement('canvas'),sx=sc.getContext('2d'),SW=0,SH=0,stars=[],TINT=['#32266A','#5A49A6','#9C8BE0'];
 sc.id='stars';sc.setAttribute('aria-hidden','true');d.body.insertBefore(sc,d.body.firstChild);
 function size(){
   var w=Math.ceil(innerWidth/3),h=Math.ceil(innerHeight/3);
@@ -121,11 +121,12 @@ function size(){
   for(var i=0;i<Math.round(w*h/1300);i++)stars.push({x:Math.random()*w,y:Math.random()*h,z:1+(i%3)});
 }
 function draw(){
-  var boost=level();
+  var boost=Math.max(level(),warp),streak=1+Math.round(warp*6);
+  if(warp>0&&!busy)warp=Math.max(0,warp-.06);      /* ease back to cruising speed after a jump */
   sx.clearRect(0,0,SW,SH);
   for(var i=0;i<stars.length;i++){
     var s=stars[i];s.x-=s.z*.12*(1+boost*5);if(s.x<0){s.x+=SW;s.y=Math.random()*SH}
-    sx.fillStyle=TINT[s.z-1];sx.fillRect(s.x|0,s.y|0,1,1);
+    sx.fillStyle=TINT[s.z-1];sx.fillRect(s.x|0,s.y|0,streak,1);
   }
   if(on)drawEq();
 }
@@ -192,6 +193,28 @@ function toTop(){
   };
 }
 
+/* ---------- Jumps within a page: warp there instead of scrolling ----------
+   Back to Top switches the screen off and on. A jump to a section is its own thing: the page rushes
+   toward you and fades, the stars streak past, and the destination pulls into place and blinks. */
+function warpTo(dest,hash){
+  if(busy)return;
+  busy=true;
+  var w=wrap,y=Math.max(0,Math.round(dest.getBoundingClientRect().top+scrollY-16));   /* measured before anything moves */
+  origin();warp=1.3;
+  w.animate([{transform:'none',opacity:1},{transform:'scale(1.4)',opacity:0}],{duration:240,easing:'steps(6)',fill:'forwards'})
+  .onfinish=function(){
+    try{history.pushState(null,'',hash)}catch(e){}
+    jump(y);origin();
+    var inn=w.animate([{transform:'scale(.7)',opacity:0},{transform:'none',opacity:1}],{duration:320,easing:'steps(8)'});
+    inn.onfinish=function(){
+      w.getAnimations().forEach(function(x){x.cancel()});w.style.transformOrigin='';busy=false;
+      dest.classList.remove('landed');void dest.offsetWidth;dest.classList.add('landed');
+      if(!dest.hasAttribute('tabindex'))dest.setAttribute('tabindex','-1');
+      try{dest.focus({preventScroll:true})}catch(e){}
+    };
+  };
+}
+
 /* ---------- Page changes without a reload, so the music never stops ----------
    A link to another page of this site is fetched and its content swapped in. Anything unexpected
    (a failed fetch, a page built differently, an old browser) falls back to an ordinary page load. */
@@ -235,10 +258,18 @@ d.addEventListener('click',function(e){
   var t=e.target.closest?e.target:e.target.parentNode;if(!t||!t.closest)return;
   if(t.closest('#snd')){if(AC)on?musicOff():musicOn();return}
   if(t.closest('.totop')){e.preventDefault();toTop();return}
-  if(!soft||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
   var a=t.closest('a[href]');if(!a||a.target||a.hasAttribute('download'))return;
   var u=new URL(a.href,location.href);
-  if(u.origin!==location.origin||u.pathname===location.pathname||!/(\/|\.html)$/.test(u.pathname))return;
+  if(u.origin!==location.origin)return;
+  if(u.pathname===location.pathname){                       /* a jump within this page */
+    if(calm||!wrap||!wrap.animate||u.hash.length<2)return;
+    if(u.hash==='#top'){e.preventDefault();toTop();return}
+    var dest=d.getElementById(decodeURIComponent(u.hash.slice(1)));
+    if(dest){e.preventDefault();warpTo(dest,u.hash)}
+    return;
+  }
+  if(!soft||!/(\/|\.html)$/.test(u.pathname))return;
   e.preventDefault();go(u.href,true);
 });
 addEventListener('popstate',function(e){

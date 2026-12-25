@@ -214,7 +214,7 @@ CHECKED = "UPDATED DECEMBER 2026"
 for gd in GUIDES:
     assert gd["os"] is None or set(gd["os"]) == {"win", "mac", "linux"}, gd["slug"]
     catslug = dict((c[0], c[1]) for c in CATS)[gd["cat"]]
-    out = [f'<section><p class="meta"><a href="../#{catslug}">{html.escape(gd["cat"])}</a> &nbsp; {CHECKED}</p><h1>{html.escape(gd["title"])}</h1>']
+    out = [f'<section><p class="meta"><a href="../#{catslug}">{html.escape(gd["cat"])}</a><span>{CHECKED}</span></p><h1>{html.escape(gd["title"])}</h1>']
     intro = blocks_html(gd["parts"][0][1])
     out.append(intro)
     if gd["os"]: out.append('<p class="jump">Jump to your system: <a href="#windows">WINDOWS</a> <a href="#mac">MAC</a> <a href="#linux">LINUX</a></p>')

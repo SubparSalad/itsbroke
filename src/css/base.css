@@ -13,10 +13,10 @@
 /* Menu lights: each item drifts round the colour wheel from its own random start and breathes at its own pace.
    base.js picks the start, speed and offset. Without scripts, or with reduced motion, the menu keeps its plain colour. */
 @property --hh{syntax:"<number>";inherits:false;initial-value:0}
-.rgb{color:hsl(calc(var(--h0,190) + var(--hh)) 100% 72%)!important;animation:hue 26s linear infinite,breathe var(--dur,4s) ease-in-out infinite;animation-delay:0s,var(--off,0s)}
+.rgb{color:hsl(calc(var(--h0,190) + var(--hh)) 100% 78%)!important;animation:hue 26s linear infinite,breathe var(--dur,4s) ease-in-out infinite;animation-delay:0s,var(--off,0s)}
 .rgb:hover,.rgb:focus-visible{animation-play-state:paused,paused;opacity:1;text-shadow:0 0 12px currentColor}
 @keyframes hue{to{--hh:360}}
-@keyframes breathe{0%,100%{opacity:.62;text-shadow:0 0 0 transparent}50%{opacity:1;text-shadow:0 0 12px currentColor}}
+@keyframes breathe{0%,100%{opacity:.72;text-shadow:0 0 0 transparent}50%{opacity:1;text-shadow:0 0 12px currentColor}}
 
 /* Sections below the fold power on once, the first time they scroll into view. */
 .rv{opacity:0}
@@ -24,6 +24,11 @@
 @keyframes rv{from{opacity:1;clip-path:inset(0 0 100% 0);filter:brightness(1.7)}to{opacity:1;clip-path:inset(0 0 0 0);filter:none}}
 /* Anything off screen stops animating, so the page only moves where you're looking. */
 .off,.off *,.off *::before,.off *::after{animation-play-state:paused!important}
+
+/* Where a jump within the page lands: the section blinks a frame around itself. */
+.landed{animation:landed .9s steps(1)}
+.landed:focus{outline:none}
+@keyframes landed{0%,40%{outline:3px solid #FFE14D;outline-offset:8px}20%,60%,100%{outline:3px solid transparent;outline-offset:8px}}
 
 /* Moving between pages: the old screen cuts out, the new one scans in. */
 @view-transition{navigation:auto}
