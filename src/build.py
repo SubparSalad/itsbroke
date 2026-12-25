@@ -10,6 +10,8 @@ writes plain static files. Needs `pip install segno` for the QR codes. If terser
 """
 import os, re, sys, html, json, shutil, hashlib, base64, subprocess
 import segno
+sys.dont_write_bytecode = True
+import sprites
 
 SRC = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(SRC)
@@ -41,8 +43,8 @@ VER = {}
 def asset(name, text):
     write("assets/" + name, text)
     VER[name] = hashlib.sha256(text.encode()).hexdigest()[:8]
-asset("home.css", min_css(read("css", "base.css") + read("css", "home.css")))
-asset("site.css", min_css(read("css", "base.css") + read("css", "site.css")))
+asset("home.css", min_css(read("css", "base.css") + read("css", "home.css") + read("css", "phone.css")))
+asset("site.css", min_css(read("css", "base.css") + read("css", "site.css") + read("css", "phone.css")))
 asset("site.js", min_js(read("js", "base.js")))     # every page
 asset("home.js", min_js(read("js", "home.js")))     # the home page only, loaded after site.js
 
@@ -59,7 +61,7 @@ def assets(root, kind):
             f'<link rel="stylesheet" href="{root}assets/{kind}.css?v={VER[kind + ".css"]}">\n'
             f'<script src="{root}assets/site.js?v={VER["site.js"]}" defer></script>'
             + (f'\n<script src="{root}assets/home.js?v={VER["home.js"]}" defer></script>' if kind == "home" else ""))
-def life(root): return f'<img class="life" src="{root}favicon.svg" alt="" width="16" height="16">'
+def life(root): return f'<img class="life" src="{root}favicon.svg?v=2" alt="" width="16" height="16">'
 NOINDEX = '<meta name="robots" content="noindex">\n'
 SND = '<button type="button" id="snd" aria-pressed="false" hidden><canvas id="eq" width="20" height="12" aria-hidden="true"></canvas><span id="snd-label">MUSIC: OFF</span></button>'
 TOTOP = '<a class="totop" href="#top"><svg viewBox="0 0 7 7" width="14" height="14" aria-hidden="true"><path d="M3 0h1v1h1v1h1v1h1v1H5v3H2V4H0V3h1V2h1V1h1z"/></svg>BACK TO TOP</a>'
@@ -80,9 +82,9 @@ def page(root, title, desc, body, noindex=False):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)} | It's Broke</title>
 <meta name="description" content="{html.escape(desc)}">
-{NOINDEX if (noindex or DRAFT) else ""}<link rel="icon" href="{root}favicon.ico" sizes="any">
-<link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="{root}apple-touch-icon.png">
+{NOINDEX if (noindex or DRAFT) else ""}<link rel="icon" href="{root}favicon.ico?v=2" sizes="any">
+<link rel="icon" href="{root}favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{root}apple-touch-icon.png?v=2">
 <link rel="manifest" href="{root}site.webmanifest">
 <meta name="theme-color" content="#140B2E">
 {assets(root, "site")}
@@ -91,9 +93,11 @@ def page(root, title, desc, body, noindex=False):
 <div class="wrap">
 <header class="hud" id="top">
   <a class="mark" href="{root}">ITSBROKE.WTF</a>
-  <nav aria-label="Site"><a href="{root}#quests">QUESTS</a><a href="{root}tips/">TIPS</a><a href="{root}guides/">GUIDES</a><a href="{root}#continue">CONTACT</a>{SND}</nav>
+  <nav aria-label="Site"><a href="{root}#how">HOW TO PLAY</a><a href="{root}#quests">QUESTS</a><a href="{root}tips/">TIPS</a><a href="{root}guides/">GUIDES</a><a href="{root}#continue">CONTINUE</a>{SND}</nav>
 </header>
+<main>
 {body}
+</main>
 {footer(root)}
 </div>
 </body>
@@ -131,7 +135,7 @@ for k, (start, name) in enumerate(starts):
     end = starts[k + 1][0] if k + 1 < len(starts) else len(tips)
     items = "\n".join(f"    <li>{typo(t)}</li>" for t in tips[start:end])
     body.append(f'<section>\n  <h2>{html.escape(name)}</h2>\n  <ul class="tiplist">\n{items}\n  </ul>\n</section>')
-body.append('<section><a class="go" href="../#continue">STILL BROKE? START A JOB</a></section>')
+body.append('<section class="more-help"><h2>CONTINUE?</h2><p>Still broke? Tell me what it&rsquo;s doing.</p><a class="go" href="../#continue">START A JOB</a></section>')
 write("tips/index.html", page("../", "1,000 pro tips for phones, PCs, Wi-Fi and consoles",
       "A thousand short, blunt tech tips: wet phones, slow PCs, Wi-Fi dead zones, scams, consoles, backups, 3D printing and more.", "\n".join(body)))
 
@@ -217,7 +221,7 @@ for gd in GUIDES:
     out = [f'<section><p class="meta"><a href="../#{catslug}">{html.escape(gd["cat"])}</a><span>{CHECKED}</span></p><h1>{html.escape(gd["title"])}</h1>']
     intro = blocks_html(gd["parts"][0][1])
     out.append(intro)
-    if gd["os"]: out.append('<p class="jump">Jump to your system: <a href="#windows">WINDOWS</a> <a href="#mac">MAC</a> <a href="#linux">LINUX</a></p>')
+    if gd["os"]: out.append('<p class="jump"><span>Jump to your system:</span> <a href="#windows">WINDOWS</a> <a href="#mac">MAC</a> <a href="#linux">LINUX</a></p>')
     out.append("</section>")
     words = len(re.sub(r"<[^>]+>", " ", intro).split())
     for head, lines in gd["parts"][1:]:
@@ -230,7 +234,7 @@ for gd in GUIDES:
         else:
             b = blocks_html(lines); words += len(re.sub(r"<[^>]+>", " ", b).split())
             out.append(f"<section>\n<h2>{html.escape(head)}</h2>\n{b}\n</section>")
-    out.append('<section><a class="go" href="../../#continue">RATHER HAND IT OFF? START A JOB</a></section>')
+    out.append('<section class="more-help"><h2>CONTINUE?</h2><p>Rather hand it off? That&rsquo;s what I&rsquo;m here for.</p><a class="go" href="../../#continue">START A JOB</a></section>')
     gd["words"] = words
     write(f'guides/{gd["slug"]}/index.html', page("../../", sentence(gd["title"]), gd["desc"], "\n".join(out)))
 G = [(gd["slug"],) for gd in GUIDES]
@@ -283,13 +287,30 @@ for chunk in re.split(r"^@ ", read("content", "quests.txt"), flags=re.M)[1:]:
         else: blocks[-1][1].append(ln)
     i = len(quests)
     body = "\n".join(f'          <section class="blk"><h4>{html.escape(head)}</h4>\n{blocks_html(ls)}\n          </section>' for head, ls in blocks)
-    quests.append(f'    <li><h3><button type="button" class="q" aria-expanded="false" aria-controls="q{i}"><span aria-hidden="true">&gt; </span>{html.escape(name)}</button></h3><p>{typo(short)}</p>\n'
+    quests.append(f'    <li>\n      <div class="tile"><span class="screen">{sprites.two_frame(sprites.ICONS[i])}</span><h3><button type="button" class="q" aria-expanded="false" aria-controls="q{i}">{html.escape(name)}</button></h3><p>{typo(short)}</p></div>\n'
                   f'      <div class="more" id="q{i}">\n        <p class="path" aria-hidden="true">C:\\QUESTS\\{exe}.EXE</p>\n        <div class="cols">\n{body}\n        </div>\n      </div></li>')
+# The last tile is a puzzle. secret.json holds only scrambled text: see secret.mjs.
+lock = json.loads(read("content", "secret.json"))
+quests.append(f"""    <li class="secret">
+      <div class="tile"><span class="screen">{sprites.two_frame(sprites.secret)}</span><h3><button type="button" class="q" aria-expanded="false" aria-controls="q11">SECRET LEVEL</button></h3><p>Crack the code. Open the chest.</p></div>
+      <div class="more" id="q11" data-salt="{lock['salt']}" data-iv="{lock['iv']}" data-prize="{lock['prize']}">
+        <p class="path" aria-hidden="true">C:\\QUESTS\\SECRET.EXE</p>
+        <div class="vault" id="vault">
+          <h4>MESSAGE INTERCEPTED</h4>
+          <p>Every letter has been pushed the same number of places down the alphabet. Turn the wheel until it reads like English. Then answer the riddle.</p>
+          <p class="cipher" id="cipher">{html.escape(lock['text'])}</p>
+          <div class="wheel" id="wheel" hidden><button type="button" id="turn-back" aria-label="Turn the wheel back one letter">&lt;</button><output id="turned">SHIFT 0</output><button type="button" id="turn-on" aria-label="Turn the wheel forward one letter">&gt;</button></div>
+          <div class="guess" id="guess" hidden><label for="answer">YOUR ANSWER</label><input id="answer" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" id="unlock">OPEN CHEST</button></div>
+          <button type="button" id="ask" hidden>ASK THE ALIEN</button>
+          <p class="verdict" id="verdict" role="status"></p>
+        </div>
+      </div></li>""")
+assert len(quests) == len(sprites.ICONS) == 12, "the quest grid is laid out for twelve tiles"
 GUIDE_ROOT = "../"
 h = read("templates", "home.html")
 for key, val in (("<!--SIZERS-->", "\n".join(f"      <li>{typo(t)}</li>" for t in sorted(tips, key=len)[-6:])),
                  ("<!--TIP1-->", typo(tips[0])), ("<!--TIP1B-->", typo(tips[0])), ("<!--TOTAL-->", str(len(tips))),
-                 ("<!--QUESTS-->", "\n".join(quests)), ("<!--QR-->", qr_svg), ("<!--CUP-->", cup), ("<!--LIFE-->", life("")), ("<!--TOTOP-->", TOTOP),
+                 ("<!--QUESTS-->", "\n".join(quests)), ("<!--QR-->", qr_svg), ("<!--TV-->", sprites.scene()), ("<!--CUP-->", cup), ("<!--LIFE-->", life("")), ("<!--TOTOP-->", TOTOP),
                  ("<!--CSP-->", csp(BOOT)), ("<!--BOOT-->", "<script>" + BOOT + "</script>" + ("\n" + NOINDEX.strip() if DRAFT else "")),
                  ("<!--ASSETS-->", assets("", "home").replace('data-src="assets/tips.txt"', ""))):
     assert h.count(key) == 1, key
@@ -376,7 +397,7 @@ urls = ["", "tips/", "guides/"] + [f"guides/{g[0]}/" for g in G] + ["privacy/", 
 if not DRAFT:
   write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "\n".join(f"  <url><loc>https://itsbroke.wtf/{u}</loc></url>" for u in urls) + "\n</urlset>\n")
-  write("robots.txt", "User-agent: *\nAllow: /\nDisallow: /backup/\n\nSitemap: https://itsbroke.wtf/sitemap.xml\n")
+  write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: https://itsbroke.wtf/sitemap.xml\n")
 if DRAFT:
     os.remove(os.path.join(OUT, "404.html")); os.remove(os.path.join(OUT, "assets", "404.js"))
 print(len(tips), "tips,", len(GUIDES), "guides,", sum(len(f) for _, _, f in os.walk(OUT)), "files in dist/", "(draft)" if DRAFT else "")

@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /backup/
 
 Sitemap: https://itsbroke.wtf/sitemap.xml

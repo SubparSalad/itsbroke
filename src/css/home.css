@@ -9,7 +9,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--screen);color:var(--text);font:400 26px/1.25 var(--term);position:relative;font-variant-ligatures:none}
-body::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) 3px,rgba(0,0,0,.22) 3px,rgba(0,0,0,.22) 4px)}
+body::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) 3px,rgba(0,0,0,.18) 3px,rgba(0,0,0,.18) 4px)}
 h1,h2,h3{font-family:var(--pixel);font-weight:400;margin:0}
 p{margin:0}
 a{color:inherit}
@@ -21,16 +21,31 @@ button{font-family:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
-.hud{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding-top:26px;font:400 13px/1.6 var(--pixel)}
-.hud .mark{color:var(--coin);text-decoration:none;font-size:16px}
-.hud nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px}
-.hud nav a{color:var(--cyan);text-decoration:none}
-.hud nav a:hover{color:#fff}
 
-.title{display:flex;flex-direction:column;align-items:center;text-align:center;gap:28px;padding:clamp(16px,5vw,56px) 0 8px;animation:crt .6s cubic-bezier(.2,.8,.2,1) both}
+.title{display:grid;grid-template-columns:1fr;justify-items:center;gap:24px;padding:clamp(16px,4vw,44px) 0 8px;animation:crt .6s cubic-bezier(.2,.8,.2,1) both}
+.title .say{display:flex;flex-direction:column;align-items:center;text-align:center;gap:28px}
+/* The TV: broken until START A JOB (or a tap on it) zaps it. */
+.tv{display:block;width:min(100%,300px);height:auto;order:-1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tv .happy,.tv .bolt{visibility:hidden}
+.tv .face{animation:glitch 3.2s steps(1) infinite}
+.tv .static{animation:static 2.2s steps(9) infinite}
+.tv .puff{animation:puff 2.4s steps(8) infinite;transform-box:fill-box}
+.tv .puff:nth-of-type(2n){animation-delay:-.8s}.tv .puff:nth-of-type(3n){animation-delay:-1.6s}
+@keyframes glitch{0%,86%,94%,100%{transform:none}84%,90%{transform:translateX(2px)}88%,92%{transform:translateX(-2px)}}
+@keyframes static{to{transform:translateY(19px)}}
+@keyframes puff{0%{transform:none;opacity:0}20%{opacity:.9}100%{transform:translate(2px,-9px);opacity:0}}
+.tv.zap{animation:rattle .4s steps(2) infinite}
+.tv.zap .bolt{animation:strike .4s steps(1) both}
+@keyframes rattle{0%{transform:translate(-3px,0)}50%{transform:translate(3px,-2px)}}
+@keyframes strike{0%,50%{visibility:visible;filter:brightness(1.8)}25%,75%,100%{visibility:hidden}}
+.tv.fixed .sad{visibility:hidden}
+.tv.fixed .happy{visibility:visible;animation:wake .3s steps(4)}
+.tv.fixed .spark{animation:blink .5s steps(1) infinite}
+@keyframes wake{from{filter:brightness(3)}}
 @keyframes crt{0%{transform:scale(.3,.006);filter:brightness(5)}35%{transform:scale(1,.006);filter:brightness(5)}100%{transform:none;filter:none}}
 .stage{font:400 13px/1.6 var(--pixel);color:var(--hot);animation:blink 1.4s steps(1) infinite}
 .title h1{font-size:clamp(20px,5vw,60px);line-height:1.35;color:var(--coin);text-shadow:4px 4px 0 var(--shadow);max-width:16ch}
+@media (min-width:900px){.title{grid-template-columns:1fr minmax(0,370px);align-items:center;gap:40px}.title .say{align-items:flex-start;text-align:left}.tv{order:0;width:100%}.title h1{font-size:46px;max-width:12ch}.title .pitch{max-width:36ch;text-wrap:pretty}}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){
   .title h1{background:repeating-linear-gradient(to bottom,#FFE14D 0 16px,#FFC53D 16px 24px,#FF9A4D 24px 32px,#FF6FB5 32px 40px,#FF9A4D 40px 48px,#FFC53D 48px 56px);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(clamp(2px,.45vw,4px) clamp(2px,.45vw,4px) 0 var(--shadow));animation:raster 1.4s steps(7) infinite}
 }
@@ -43,24 +58,50 @@ button{font-family:inherit}
 
 .box{border:4px solid var(--cyan);background:var(--panel);padding:clamp(20px,4vw,36px);display:flex;flex-direction:column;gap:22px}
 .label{font-size:clamp(18px,2.6vw,26px);line-height:1.4;color:var(--coin)}
-.quests{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-.quests>li{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;padding:6px 10px;margin:0 -10px;animation:pick 9.6s steps(1) infinite;animation-delay:calc(var(--i)*1.2s)}
-.quests h3{flex:0 0 330px;max-width:100%;font-size:14px;line-height:1.6;color:var(--cyan)}
-.quests h3 span{color:var(--hot)}
-.quests p{flex:1 1 380px}
-.quests .secret h3,.quests .secret a{color:var(--oneup)}
-@keyframes pick{0%{background:rgba(61,232,255,.10);box-shadow:inset 4px 0 0 var(--coin)}12.5%,100%{background:none;box-shadow:none}}
-.quests:hover li{animation:none}
-.quests>li:hover,.quests>li:focus-within{background:rgba(61,232,255,.14);box-shadow:inset 4px 0 0 var(--coin)}
-.quests>li:hover h3 span{animation:blink .5s steps(1) infinite}
+/* Quest select: twelve tiles, each in its own colour (--c). A detail window opens across the full row under its tile. */
+.quests{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:row dense;gap:16px}
+.quests>li{display:contents}
+.quests>li:nth-child(1){--c:#FF6FB5}.quests>li:nth-child(2){--c:#3DE8FF}.quests>li:nth-child(3){--c:#8FB0FF}.quests>li:nth-child(4){--c:#FFE14D}
+.quests>li:nth-child(5){--c:#7CFF6B}.quests>li:nth-child(6){--c:#FF9A4D}.quests>li:nth-child(7){--c:#C39BFF}.quests>li:nth-child(8){--c:#4DFFC3}
+.quests>li:nth-child(9){--c:#7FD0FF}.quests>li:nth-child(10){--c:#FFC53D}.quests>li:nth-child(11){--c:#B8F25A}.quests>li:nth-child(12){--c:#F5F0FF}
+.tile{position:relative;display:flex;flex-direction:column;gap:10px;padding:0 12px 14px;border:3px solid #3B2A72;background:var(--ink);transition:transform .1s steps(2),box-shadow .1s steps(2)}
+.tile .screen{display:grid;place-items:center;margin:0 -12px 4px;padding:18px 0 14px;border-bottom:3px solid var(--c);background:radial-gradient(#3B2A72 1.5px,transparent 2px) 0 0/12px 12px,var(--panel)}
+.tile .icon{width:96px;height:96px;overflow:visible}
+.tile .f2{visibility:hidden}
+.tile h3{font-size:12px;line-height:1.5;color:var(--c)}
+.tile p{font-size:22px;line-height:1.15}
+.tile a{color:var(--c)}
 .quests .q{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer}
-.quests .q[aria-expanded="true"]{color:var(--coin)}
-.js .quests>li:has(.q){cursor:pointer}
-.more{flex:1 1 100%;margin:10px 0 8px;border:3px solid var(--oneup);background:var(--ink);padding:18px 22px 22px;cursor:auto;position:relative;z-index:3;font:400 17px/1.6 ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;color:#EDE8FF}
+.quests .q::after{content:"";position:absolute;inset:-3px}
+.quests .q:focus-visible{outline:none}
+.quests .q:focus-visible::after{outline:3px solid var(--coin);outline-offset:3px}
+/* the selection cursor: corner brackets in the tile's colour */
+.tile::before{content:"";position:absolute;inset:-9px;pointer-events:none;opacity:0;background:linear-gradient(var(--c) 0 0) 0 0/18px 4px,linear-gradient(var(--c) 0 0) 0 0/4px 18px,linear-gradient(var(--c) 0 0) 100% 0/18px 4px,linear-gradient(var(--c) 0 0) 100% 0/4px 18px,linear-gradient(var(--c) 0 0) 0 100%/18px 4px,linear-gradient(var(--c) 0 0) 0 100%/4px 18px,linear-gradient(var(--c) 0 0) 100% 100%/18px 4px,linear-gradient(var(--c) 0 0) 100% 100%/4px 18px;background-repeat:no-repeat}
+.tile.pick::before,.tile:has(.q[aria-expanded="true"])::before,.tile:focus-within::before{opacity:1}
+.tile:has(.q[aria-expanded="true"]){border-color:var(--c)}
+.tile:has(.q[aria-expanded="true"]) .screen{background:#3B2A72;background:color-mix(in srgb,var(--c) 30%,var(--ink))}
+/* only the tile being picked plays its two frames */
+.tile.pick .f1,.tile:focus-within .f1,.tile:has(.q[aria-expanded="true"]) .f1{animation:fr1 .7s steps(1) infinite}
+.tile.pick .f2,.tile:focus-within .f2,.tile:has(.q[aria-expanded="true"]) .f2{animation:fr2 .7s steps(1) infinite}
+@media (hover:hover){
+  .tile:hover{transform:translateY(-4px);box-shadow:0 6px 0 var(--c)}
+  .tile:hover::before{opacity:1}
+  .tile:hover .f1{animation:fr1 .7s steps(1) infinite}.tile:hover .f2{animation:fr2 .7s steps(1) infinite}
+}
+@keyframes fr1{0%{visibility:visible}50%,100%{visibility:hidden}}
+@keyframes fr2{0%{visibility:hidden}50%,100%{visibility:visible}}
+@media (max-width:900px){.quests{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.more{grid-column:1/-1;margin:4px 0 8px;border:3px solid var(--c);background:var(--ink);padding:18px 22px 22px;cursor:auto;position:relative;z-index:3;font:400 17px/1.6 ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;color:#EDE8FF}
 .js .more{display:none}
 .js .more.open{display:block;animation:boot .4s steps(8) both}
+/* the window prints its blocks one after another, and rolls back up when closed */
+.js .more.open .blk{animation:print .3s steps(4) backwards}
+.js .more.open .blk:nth-child(1){animation-delay:.18s}.js .more.open .blk:nth-child(2){animation-delay:.26s}.js .more.open .blk:nth-child(3){animation-delay:.34s}.js .more.open .blk:nth-child(n+4){animation-delay:.42s}
+@keyframes print{from{opacity:0;transform:translateY(10px)}}
+.js .more.shut{display:block;pointer-events:none;animation:shut .2s steps(5) both}
+@keyframes shut{to{clip-path:inset(0 0 100% 0)}}
 @keyframes boot{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
-.more .path{font:400 11px/1.8 var(--pixel);color:var(--oneup);overflow-wrap:anywhere}
+.more .path{font:400 11px/1.8 var(--pixel);color:var(--c);overflow-wrap:anywhere}
 .more .path::after{content:"_";animation:blink 1s steps(1) infinite}
 .more h4{font:400 12px/1.6 var(--pixel);color:var(--hot);margin:0 0 8px}
 .cols{margin-top:16px}
@@ -69,12 +110,11 @@ button{font-family:inherit}
 @media (min-width:900px){.cols{columns:2;column-gap:44px}}
 .more ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
 .more li{padding-left:2ch;text-indent:-2ch;max-width:70ch}
-.more li::before{content:"> ";color:var(--oneup)}
+.more li::before{content:"> ";color:var(--c)}
 .more p{max-width:70ch}
 .more p+ul{margin-top:8px}
 .more a{color:var(--cyan)}
 .more a:hover{color:#fff}
-.quests .q[aria-expanded="true"] span{display:inline-block;transform:rotate(90deg) translateX(-2px);margin-right:.9em}
 @media (max-width:600px){.more{padding:14px 14px 18px;font-size:16px}.more .path{font-size:8px}}
 
 .tip{border:4px solid var(--text);background:var(--ink);padding:clamp(20px,4vw,32px);display:flex;flex-direction:column;align-items:flex-start;gap:16px}
@@ -171,7 +211,31 @@ a.coin:hover{background:var(--coin);color:var(--screen)}
 .foot a{color:var(--dim)}
 .foot a:hover{color:#fff}
 
-.quests>li:nth-child(1){--i:0}.quests>li:nth-child(2){--i:1}.quests>li:nth-child(3){--i:2}.quests>li:nth-child(4){--i:3}.quests>li:nth-child(5){--i:4}.quests>li:nth-child(6){--i:5}.quests>li:nth-child(7){--i:6}.quests>li:nth-child(8){--i:7}
 .steps li:nth-child(1) .n{--i:0}.steps li:nth-child(2) .n{--i:1}.steps li:nth-child(3) .n{--i:2}
 
 @media (max-width:310px){.continue{padding:16px 10px}.continue h2{font-size:15px}}
+
+.unlisted a{color:var(--oneup)}
+/* Secret level: the code wheel and the chest */
+.vault{display:flex;flex-direction:column;align-items:flex-start;gap:16px;margin-top:16px}
+.vault h4{margin:0}
+.cipher{align-self:stretch;max-width:none;font:400 15px/2 var(--pixel);color:var(--oneup);border:2px dashed #3B2A72;padding:16px 18px;min-height:8em}
+.vault [hidden]{display:none}
+.wheel,.guess{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.vault button,.vault .mail{font:400 12px/1.4 var(--pixel);color:var(--coin);background:none;border:3px solid currentColor;padding:12px 14px;min-height:46px;cursor:pointer;text-decoration:none;display:inline-block}
+.vault button:hover,.vault .mail:hover{background:var(--coin);border-color:var(--coin);color:var(--ink)}
+.wheel button{min-width:52px}
+.wheel output{font:400 13px/1 var(--pixel);min-width:9em;text-align:center;color:var(--text)}
+.guess label{font:400 12px/1.6 var(--pixel);color:var(--hot)}
+.guess input{font:400 16px/1 var(--pixel);width:14em;max-width:100%;min-height:46px;padding:8px 12px;color:var(--text);background:var(--panel);border:3px solid #5A49A6;border-radius:0;text-transform:uppercase}
+.verdict{min-height:1.6em;color:var(--coin)}
+.loot{display:flex;flex-direction:column;align-items:flex-start;gap:16px;animation:boot .5s steps(10) both}
+.loot .prize{font:400 clamp(20px,4vw,34px)/1.4 var(--pixel);color:var(--coin);border:4px dashed var(--coin);padding:14px 20px;user-select:all}
+.loot .row{display:flex;flex-wrap:wrap;gap:12px}
+.vault.nope .cipher{animation:rattle .3s steps(2) 1}
+@media (max-width:640px){.cipher{font-size:12px;padding:14px 12px;min-height:14em}.guess{align-self:stretch}.guess input{width:100%}.guess button{width:100%}}
+
+.vault #ask{color:var(--oneup)}
+.vault #ask:hover{background:var(--oneup);border-color:var(--oneup);color:var(--ink)}
+@media (max-width:640px){.vault #ask{width:100%}.wheel{align-self:stretch;justify-content:space-between}}
+.loot h4:focus{outline:none}

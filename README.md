@@ -34,7 +34,6 @@ Plain HTML, CSS and JavaScript, with no framework and no tracking script. A smal
 | `src/` | **Edit here.** Page text, templates, styles, scripts and the build script. |
 | `assets/` | Built stylesheets, scripts, fonts and the tips list. |
 | `.well-known/security.txt` | Where to report a security problem. |
-| `backup/` | The first version of the site, kept for reference. Not indexed. |
 | `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-*.png`, `site.webmanifest` | The site icon in each size browsers and phones ask for. |
 | `og.png` | The preview image shown when the site is shared. |
 | `sitemap.xml`, `robots.txt` | Page list and crawl rules for search engines. |

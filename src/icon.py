@@ -1,30 +1,31 @@
-# It's Broke icon: a cracked 8-bit heart (a "life" that's broken) on the site's dark purple.
+# It's Broke icon: a cracked 8-bit gold coin on the site's dark purple.
 from PIL import Image
-BG,PINK,SHADE,GLINT=(20,11,46),(255,111,181),(214,37,127),(255,255,255)
-H=["..XXX....XXX..",
-   ".XXXXX..XXXXX.",
-   "XXXXXXXXXXXXXX",
-   "XXXXXXXXXXXXXX",
-   "XXXXXXXXXXXXXX",
-   ".XXXXXXXXXXXX.",
+BG,GOLD,SHADE,GLINT=(20,11,46),(255,225,77),(232,133,43),(255,255,255)
+H=["....XXXXXX....",
    "..XXXXXXXXXX..",
-   "...XXXXXXXX...",
-   "....XXXXXX....",
-   ".....XXXX.....",
-   "......XX......"]
-GAP=[7,7,8,8,7,7,8,8,7,7,8,8,7,7]          # crack column on grid rows 2..15: a clean zigzag
+   "..XXXXXXXXXX..",
+   ".XXXXooooXXXX.",
+   ".XXXoXXXXoXXX.",
+   ".XXXoXXXXoXXX.",
+   ".XXXoXXXXoXXX.",
+   ".XXXoXXXXoXXX.",
+   ".XXXXooooXXXX.",
+   "..XXXXXXXXXX..",
+   "..XXXXXXXXXX..",
+   "....XXXXXX...."]          # o is the stamped ring that makes it a coin
+GAP=[7,7,8,8,7,7,8,8,7,7,8,8,7,7]          # crack column, row by row: a clean zigzag
 def grid():
     g=[[None]*16 for _ in range(16)]
     for y,row in enumerate(H):
         for x,c in enumerate(row):
-            if c!="X": continue
-            gx=1+x
-            if gx<GAP[y]: g[2+y][gx]=PINK        # left half stays put
-            if gx>GAP[y+1]: g[3+y][gx]=PINK      # right half has dropped a pixel
+            if c==".": continue
+            gx=1+x; col=SHADE if c=="o" else GOLD
+            if gx<GAP[y]: g[1+y][gx]=col         # left half stays put
+            if gx>GAP[y+1]: g[2+y][gx]=col       # right half has dropped a pixel
     for y in range(16):                          # shade the right half's lower edge
         for x in range(8,16):
-            if g[y][x]==PINK and y>=8 and (y==15 or g[y+1][x] is None): g[y][x]=SHADE
-    g[4][3]=GLINT;g[4][4]=GLINT;g[5][3]=GLINT
+            if g[y][x]==GOLD and y>=8 and (y==15 or g[y+1][x] is None): g[y][x]=SHADE
+    g[3][4]=GLINT;g[3][5]=GLINT;g[4][4]=GLINT
     return g
 G=grid()
 def png(size,round_corners=True,pad=0):
@@ -48,7 +49,7 @@ def svg():
     out=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">',
          '<title>It\'s Broke</title>',
          f'<path fill="{hexc(BG)}" d="M2 0h12v1h1v1h1v12h-1v1h-1v1H2v-1H1v-1H0V2h1V1h1z"/>']
-    for col in (PINK,SHADE,GLINT):
+    for col in (GOLD,SHADE,GLINT):
         d=[]
         for y in range(16):
             x=0
@@ -80,4 +81,4 @@ if __name__=="__main__":
             sheet.paste(im,(bx+x,30),im); x+=s+24
         big=png(16).resize((64,64),Image.NEAREST); sheet.paste(big,(bx+20,220),big)
     sheet.save("icons/sheet.png")
-    for r in G: print("".join("#" if c==PINK else "s" if c==SHADE else "o" if c==GLINT else "." for c in r))
+    for r in G: print("".join("#" if c==GOLD else "s" if c==SHADE else "o" if c==GLINT else "." for c in r))

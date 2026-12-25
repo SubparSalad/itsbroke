@@ -2,7 +2,33 @@
 
 What changed, in plain language. The technical list is in [CHANGELOG.md](CHANGELOG.md).
 
-## PATCH 3.0 "CONTINUE?" (live)
+## PATCH 3.3 "INSERT COIN" (live)
+
+- Everything from the patches below is now live.
+- New icon: a cracked gold coin. The heart has been traded in.
+
+## PATCH 3.2.1
+
+- Bug hunt and security check. Smoother after long visits, and the alien found the Guides page.
+
+## PATCH 3.2
+
+- Pick your quest from twelve tiles, each with its own color and moving pixel art.
+- New quests: Coding and Websites. 3D printing, glass and plants, Minecraft and retro games each get room of their own.
+- The Secret Level is now a real secret. Crack it and the chest opens.
+- There's a broken TV on the home page. START A JOB fixes it.
+- Something green is living behind the panels. His jokes are worth listening to.
+- There is a cheat code. That's all we're saying.
+
+## PATCH 3.1
+
+- Phones get their own layout: big menu keys, larger text, nothing squished.
+- Every page now shares the same menu, panels and buttons.
+- The menu stays put while pages slide past underneath it.
+- Quest windows print open line by line and roll shut.
+- A health bar at the top fills as you read.
+
+## PATCH 3.0 "CONTINUE?"
 
 **New**
 - Pro tips come up in a fresh random order every time you load the home page.

@@ -102,7 +102,6 @@ function drawEq(){
     eqx.fillRect(b*4,12-h,3,h);
   }
 }
-IB.blip=function(m){if(on)eng.voice(eng.p25,hz(m),ctx.currentTime,.05,.09,eng.out)};
 IB.level=level;
 IB.playing=function(){return on&&ctx.state==='running'};
 d.addEventListener('visibilitychange',function(){
@@ -116,8 +115,9 @@ var warp=0,sc=d.createElement('canvas'),sx=sc.getContext('2d'),SW=0,SH=0,stars=[
 sc.id='stars';sc.setAttribute('aria-hidden','true');d.body.insertBefore(sc,d.body.firstChild);
 function size(){
   var w=Math.ceil(innerWidth/3),h=Math.ceil(innerHeight/3);
-  if(w===SW&&h===SH)return;
-  SW=sc.width=w;SH=sc.height=h;stars=[];
+  if(w===SW&&h<=SH)return;      /* a phone's address bar sliding away changes the height: leave the stars alone */
+  h=Math.max(h,Math.ceil((window.screen&&w===Math.ceil(screen.width/3)?screen.height:0)/3));
+  SW=sc.width=w;SH=sc.height=h;sc.style.width=w*3+'px';sc.style.height=h*3+'px';stars=[];
   for(var i=0;i<Math.round(w*h/1300);i++)stars.push({x:Math.random()*w,y:Math.random()*h,z:1+(i%3)});
 }
 function draw(){
@@ -137,7 +137,12 @@ size();if(calm)draw();else requestAnimationFrame(loop);
 /* ---------- Per-page setup: runs on first load and again after every page change ---------- */
 var wrap,rest,show,hues={};
 function setupPage(){
+  peekSoon(5000+Math.random()*4000);
   wrap=d.querySelector('.wrap');paint();
+  [].forEach.call(d.querySelectorAll('.hud nav a'),function(a){
+    var p=norm(a.pathname);
+    if(!a.hash&&norm(location.pathname).indexOf(p)===0)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  });
   /* Menu lights: every menu item breathes in its own randomly picked colour, kept for the visit. */
   if(!calm)[].forEach.call(d.querySelectorAll('.hud nav a,.cats a'),function(a){
     var k=a.textContent,h=hues[k]||(hues[k]=[Math.floor(Math.random()*360),(3.2+Math.random()*2.6).toFixed(2),(-Math.random()*6).toFixed(2)]);
@@ -148,17 +153,83 @@ function setupPage(){
   rest=new IntersectionObserver(function(es){
     es.forEach(function(e){e.target.classList.toggle('off',!e.isIntersecting)});
   },{rootMargin:'120px 0px'});
-  [].forEach.call(d.querySelectorAll('.wrap>*:not(header)'),function(b){rest.observe(b)});
+  [].forEach.call(d.querySelectorAll('main>*,.foot'),function(b){rest.observe(b)});
   if(calm)return;
   /* Blocks that start below the fold scan in the first time they're reached. What's on screen is left alone. */
   show=new IntersectionObserver(function(es){
     es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');show.unobserve(e.target)}});
   },{rootMargin:'0px 0px -48px 0px'});
-  [].forEach.call(d.querySelectorAll('.wrap>*:not(header),.cards>li,.os>div'),function(b){
+  [].forEach.call(d.querySelectorAll('main>*,.foot,.cards>li,.os>div'),function(b){
     if(b.getBoundingClientRect().top>innerHeight*.94){b.classList.add('rv');show.observe(b)}
   });
 }
+/* ---------- Announcements, the visitor and the cheat code ---------- */
+var toast,toastT;
+function say(msg){
+  if(!toast){toast=d.createElement('p');toast.className='toast';toast.setAttribute('role','status');d.body.appendChild(toast)}
+  clearTimeout(toastT);toast.classList.remove('on');toast.textContent=msg;void toast.offsetWidth;toast.classList.add('on');
+  toastT=setTimeout(function(){toast.classList.remove('on')},Math.max(4200,msg.length*95));
+}
+var HEAD='<svg viewBox="0 0 19 13" shape-rendering="crispEdges" aria-hidden="true"><path fill="#7CFF6B" d="M4 0h1v1H4zM14 0h1v1h-1zM5 1h1v1H5zM13 1h1v1h-1zM6 2h7v1H6zM4 3h11v1H4zM3 4h13v1H3zM2 5h15v5H2zM3 10h13v1H3zM4 11h11v1H4zM5 12h9v1H5z"/><path fill="#F5F0FF" d="M3 6h4v3H3zM12 6h4v3h-4z"/><path class="eye" fill="#0B0620" d="M4 7h2v2H4zM13 7h2v2h-2z"/><path fill="#0B0620" d="M8 11h3v1H8z"/></svg>',
+    /* His jokes are the hints for the Secret Level: the wheel first, the riddle once the wheel is right, then gloating. */
+    HINTS=[[
+      'YOU SAW NOTHING. ESPECIALLY NOT THE CHEST IN SECRET LEVEL.',
+      'HE TURNS THE WHEEL ONCE FOR EVERY DAY OF THE WEEK. SAYS IT HELPS.',
+      'JULIUS CAESAR SENT HIS MAIL LIKE THIS. THE SALAD CAME LATER.',
+      'HIS LUCKY NUMBER RHYMES WITH HEAVEN.',
+      'HE SAYS WHEN THE FIRST WORD IS JUST "I", STOP TURNING.'
+    ],[
+      'HE TRIED HIS HOUSE KEYS ON THE CHEST. WRONG KIND OF KEYS.',
+      'HE SPILLED COFFEE ON THE ANSWER ONCE. NOW THE E STICKS.',
+      'HIS CAT SLEEPS ON THE ANSWER. IT HAS SENT SEVERAL EMAILS.',
+      'HE HAS OVER A HUNDRED OF THESE KEYS AND STILL GETS LOCKED OUT.',
+      'THE ANSWER IS UNDER YOUR FINGERS. OR YOUR THUMBS, ON A PHONE.'
+    ],[
+      'YOU ROBBED HIS CHEST. HE IS NOT MAD, JUST DISAPPOINTED.',
+      'HE WANTS HIS SPACESHIP FIXED. HE HEARD YOU HAVE A DISCOUNT.'
+    ]],told=[0,0,0],
+    peek,peekT;
+IB.stage=0;
+IB.hint=function(){var h=HINTS[IB.stage];return h[told[IB.stage]++%h.length]};
+function hidePeek(){clearTimeout(peekT);if(peek&&peek.parentNode)peek.parentNode.removeChild(peek);peek=null}
+function peekSoon(ms){clearTimeout(peekT);peekT=setTimeout(peekNow,ms)}
+/* He picks a panel whose top edge is on screen right now, somewhere different each time. */
+function peekNow(){
+  if(d.hidden||busy||moving||!wrap||d.querySelector('.e404')){peekSoon(6000);return}
+  hidePeek();
+  var spots=[].filter.call(d.querySelectorAll('main>section:not(.title):not(.jar),.cards>li'),function(b){
+    var r=b.getBoundingClientRect();return parseFloat(getComputedStyle(b).borderTopWidth)>1&&r.top>70&&r.top<innerHeight-60&&!(b.classList.contains('rv')&&!b.classList.contains('in'));
+  });
+  if(!spots.length){peekSoon(3000);return}
+  var b=spots[Math.floor(Math.random()*spots.length)];
+  peek=d.createElement('button');peek.type='button';peek.className='peek up'+(calm?' calm':'');peek.tabIndex=-1;peek.setAttribute('aria-hidden','true');peek.innerHTML=HEAD;
+  peek.style.setProperty('--x',Math.round(6+Math.random()*72)+'%');
+  b.classList.add('peekhost');b.appendChild(peek);
+  var me=peek;
+  me.addEventListener('click',function(){
+    if(me.classList.contains('got'))return;
+    me.classList.remove('up');me.style.visibility='visible';me.classList.add('got');say(IB.hint());
+    setTimeout(function(){if(peek===me)hidePeek();peekSoon(20000)},calm?0:260);
+  });
+  clearTimeout(peekT);peekT=setTimeout(function(){hidePeek();peekSoon(14000+Math.random()*12000)},4700);
+}
+/* Up up down down left right left right B A. On a phone: five quick taps on the arcade cabinet's control panel. */
+var CODE='ArrowUp ArrowUp ArrowDown ArrowDown ArrowLeft ArrowRight ArrowLeft ArrowRight b a'.split(' '),keyAt=0,taps=0,tapT;
+function cheat(){var on=d.documentElement.classList.toggle('cheat');say(on?'CHEAT ACTIVATED: GREEN SCREEN MODE':'CHEAT OFF. BACK TO COLOR.');return on}
+IB.cheat=cheat;
+d.addEventListener('keydown',function(e){
+  if(e.target&&e.target.tagName==='INPUT')return;
+  var k=e.key&&e.key.length===1?e.key.toLowerCase():e.key;
+  keyAt=k===CODE[keyAt]?keyAt+1:(k===CODE[0]?(keyAt===2?2:1):0);
+  if(keyAt===CODE.length){keyAt=0;cheat()}
+});
+d.addEventListener('click',function(e){
+  if(!e.target.closest||!e.target.closest('.deck'))return;
+  clearTimeout(tapT);tapT=setTimeout(function(){taps=0},1500);
+  if(++taps===5){taps=0;cheat()}
+});
 function leavePage(){
+  hidePeek();
   if(IB.leave){try{IB.leave()}catch(e){}IB.leave=null}
   if(rest)rest.disconnect();if(show)show.disconnect();rest=show=null;
 }
@@ -221,10 +292,16 @@ function warpTo(dest,hash){
 var soft=!!(window.fetch&&window.DOMParser&&window.URL&&window.Promise&&history.pushState),here=norm(location.pathname),moving=false,
     idx=(history.state&&history.state.i)||0;      /* this page's place in the visit, so Back and Forward slide the right way */
 /* The head's links (icon, fonts, stylesheet) are written relative to the first page. Pin them to full addresses so they still point at the right files once the address changes. */
-[].forEach.call(d.querySelectorAll('head link[href]'),function(l){l.href=l.href});
+[].forEach.call(d.querySelectorAll('head link[href],.hud a[href]'),function(l){l.href=l.classList.contains('mark')?l.href.split('#')[0]:l.href});
 try{history.replaceState(history.state,'',location.href)}catch(e){soft=false}
 function norm(p){return p.replace(/index\.html$/,'')}
 function abs(doc,sel,attr,base){var n=doc.querySelector(sel);return n?new URL(n.getAttribute(attr),base).href:''}
+var leaving=[];
+function slideAll(w,frames,opt,done){
+  var parts=[].filter.call(w.querySelectorAll('main>*,.foot'),function(e){return e.getClientRects().length}),last;
+  parts.forEach(function(e){last=e.animate(frames,opt);if(opt.fill)leaving.push(last)});
+  if(last)last.onfinish=done;else done();
+}
 function go(href,push,y,back){
   if(moving||busy)return;moving=true;
   var u=new URL(href,location.href),dir=back?1:-1,old=wrap,slide=!calm&&old&&old.animate,fresh=null,
@@ -232,7 +309,7 @@ function go(href,push,y,back){
   /* The old screen scrolls off (left going forward, right going back) while the next page is fetched. */
   d.documentElement.classList.add('moving');
   var out=slide?new Promise(function(done){
-    old.animate([{transform:'none'},{transform:'translateX('+dir*110+'vw)'}],{duration:220,easing:'steps(8)',fill:'forwards'}).onfinish=done;
+    slideAll(old,[{transform:'none'},{transform:'translateX('+dir*110+'vw)'}],{duration:240,easing:'steps(9)',fill:'forwards'},done);
   }):Promise.resolve();
   var page=fetch(u.href).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(text){
     var doc=new DOMParser().parseFromString(text,'text/html'),nw=doc.querySelector('.wrap'),
@@ -251,7 +328,8 @@ function go(href,push,y,back){
     leavePage();
     if(push){try{history.replaceState({y:scrollY,i:idx},'')}catch(e){}idx++;history.pushState({i:idx},'',u.href)}
     here=norm(u.pathname);d.title=got.doc.title;
-    if(fresh){fresh.media='all';cur.parentNode.removeChild(cur)}
+    /* clearing the handlers matters: each one remembers the page it was made on, and so on back to the first */
+    if(fresh){fresh.onload=fresh.onerror=null;fresh.media='all';cur.parentNode.removeChild(cur)}
     /* Its links and pictures are written relative to its own address: spell them out, in case the address bar has moved on. */
     ['href','src','data-src'].forEach(function(k){
       [].forEach.call(got.nw.querySelectorAll('['+k+']'),function(n){
@@ -259,7 +337,13 @@ function go(href,push,y,back){
       });
     });
     var next=d.importNode(got.nw,true);
+    /* the top bar is the same everywhere, so the one already on screen stays */
+    var bar=old.querySelector('.hud'),spare=next.querySelector('.hud');
+    if(bar&&spare)next.replaceChild(bar,spare);
     old.parentNode.replaceChild(next,old);
+    /* a finished slide still holds on to what it moved: let go, so the old page can be cleared from memory */
+    if(old.getAnimations)old.getAnimations({subtree:true}).forEach(function(x){x.cancel()});
+    leaving.forEach(function(x){x.cancel()});leaving=[];
     [].forEach.call(d.querySelectorAll('script[data-page]'),function(s){s.parentNode.removeChild(s)});
     var t=u.hash&&d.getElementById(decodeURIComponent(u.hash.slice(1)));
     if(t){jump(0);jump(Math.max(0,Math.round(t.getBoundingClientRect().top+scrollY-16)))}else jump(y||0);
@@ -267,7 +351,7 @@ function go(href,push,y,back){
     if(got.homejs){var s=d.createElement('script');s.src=got.homejs;s.setAttribute('data-page','');d.head.appendChild(s)}
     function done(){d.documentElement.classList.remove('moving');moving=false;catchUp()}
     /* ...and the new screen scrolls in from the other side. */
-    if(slide&&next.animate)next.animate([{transform:'translateX('+(-dir*110)+'vw)'},{transform:'none'}],{duration:280,easing:'steps(10)'}).onfinish=done;
+    if(slide)slideAll(next,[{transform:'translateX('+(-dir*110)+'vw)'},{transform:'none'}],{duration:300,easing:'steps(11)'},done);
     else done();
   }).catch(function(){location.href=u.href});
 }
@@ -276,7 +360,7 @@ function catchUp(){if(soft&&!moving&&!busy&&norm(location.pathname)!==here)go(lo
 /* The browser can bring back a page frozen halfway through leaving. Put its content back on screen. */
 addEventListener('pageshow',function(e){
   if(!e.persisted)return;
-  if(wrap&&wrap.getAnimations)wrap.getAnimations().forEach(function(x){x.cancel()});
+  if(wrap&&wrap.getAnimations)wrap.getAnimations({subtree:true}).filter(function(x){return !x.animationName}).forEach(function(x){x.cancel()});
   d.documentElement.classList.remove('moving');moving=busy=false;
 });
 d.addEventListener('click',function(e){

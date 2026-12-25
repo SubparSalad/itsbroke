@@ -1,8 +1,37 @@
 /* Shared by every page: fonts, the starfield, section reveals and page-to-page transitions. */
 @font-face{font-family:"Press Start 2P";src:url(fonts/press-start-2p.woff2) format("woff2");font-display:swap}
 @font-face{font-family:VT323;src:url(fonts/vt323.woff2) format("woff2");font-display:swap}
-#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1;image-rendering:pixelated;pointer-events:none}
+#stars{position:fixed;left:0;top:0;z-index:-1;image-rendering:pixelated;pointer-events:none}
 @keyframes blink{50%{opacity:0}}
+
+::selection{background:#FF6FB5;color:#140B2E}
+html{scrollbar-color:#D6257F #140B2E}
+
+/* The landmark is for screen readers; its sections lay out as if it weren't there. */
+main{display:contents}
+/* The top bar: identical on every page, and it stays put while pages slide underneath. */
+.hud{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:26px;font:400 13px/1.6 var(--pixel);position:relative;z-index:1}
+.hud .mark{color:var(--coin);text-decoration:none;font-size:16px}
+.hud .mark:hover{color:#fff}
+.hud nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+.hud nav a{color:var(--cyan);text-decoration:none;position:relative}
+/* a cursor drops in under the item you point at, and stays under the page you're on */
+.hud nav a::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:4px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .16s steps(6)}
+.hud nav a:hover::after,.hud nav a:focus-visible::after,.hud nav a[aria-current]::after{transform:none}
+@media (max-width:600px){.hud nav a::after{bottom:3px}}
+
+/* Health bar: fills along the top as you read. Browsers without scroll timelines simply don't show it. */
+@supports (animation-timeline:scroll()){
+  html::before{content:"";position:fixed;left:0;top:0;width:100%;height:5px;z-index:5;pointer-events:none;background:repeating-linear-gradient(to right,#7CFF6B 0 14px,#140B2E 14px 17px);clip-path:inset(0 100% 0 0);animation:hp linear both;animation-timeline:scroll(root)}
+  @keyframes hp{to{clip-path:inset(0 0 0 0)}}
+}
+
+/* Every button is the same kind of button: it lifts toward you, then presses flat. */
+.start,.go,.coin,.tip button,.totop,.scanbtn{transition:transform .1s steps(2),box-shadow .1s steps(2),background-color .1s steps(2),color .1s steps(2)}
+.coin:hover,.tip button:hover,.totop:hover,.scanbtn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 #D6257F}
+.start:hover,.go:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 #D6257F}
+.start:active,.go:active{transform:translate(6px,6px);box-shadow:0 0 0 #D6257F}
+.coin:active,.tip button:active,.totop:active,.scanbtn:active{transform:translate(2px,2px);box-shadow:0 0 0 #D6257F}
 
 /* The music switch, in every page's top bar. */
 #snd{display:inline-flex;align-items:center;gap:10px;font:400 12px/1.4 var(--pixel);background:var(--ink);color:var(--hot);border:3px solid var(--hot);padding:9px 12px;cursor:pointer}
@@ -23,7 +52,8 @@
 .rv.in{opacity:1;animation:rv .42s steps(7) backwards}
 @keyframes rv{from{opacity:1;clip-path:inset(0 0 100% 0);filter:brightness(1.7)}to{opacity:1;clip-path:inset(0 0 0 0);filter:none}}
 /* Anything off screen stops animating, so the page only moves where you're looking. */
-.off,.off *,.off *::before,.off *::after{animation-play-state:paused!important}
+/* (Only what's inside a block pauses. Pausing the block's own power-on could freeze it half drawn.) */
+.off *,.off *::before,.off *::after{animation-play-state:paused!important}
 
 /* Where a jump within the page lands: the section blinks a frame around itself. */
 .landed{animation:landed .9s steps(1)}
@@ -63,10 +93,31 @@ html.moving::after{content:"LOADING...";position:fixed;left:0;right:0;top:45%;te
 /* On paper: dark text on white, and none of the arcade furniture. */
 @media print{
   .rv{opacity:1}
-  #stars,.hud nav,.totop,.scroller,.cats,.jump,.go,body::before{display:none!important}
+  html::before,.peek,.toast,#stars,.hud nav,.totop,.scroller,.cats,.jump,.go,body::before{display:none!important}
   html,body,.wrap *{background:none!important;color:#111!important;text-shadow:none!important;box-shadow:none!important;filter:none!important;animation:none!important}
   .wrap a{text-decoration:underline}
 }
 
 /* Phones: menu links big enough for a thumb. */
 @media (max-width:600px){.hud nav a,.foot nav a,.jump a{display:inline-block;padding:10px 0}.totop{padding:14px 12px}}
+
+/* The visitor behind the panels: he rises over a top edge, looks around and ducks. */
+.peekhost{position:relative}
+.peek.peek{position:absolute;bottom:100%;left:var(--x,20%);width:66px;height:44px;margin:0 0 3px;padding:0;border:0;background:none;overflow:hidden;cursor:pointer;visibility:hidden;-webkit-tap-highlight-color:transparent}
+.peek svg{display:block;width:57px;height:39px;margin:5px auto 0;transform:translateY(44px)}
+.peek.up.up{visibility:visible}
+.peek.peek:hover{background:none;transform:none;box-shadow:none}
+.peek.up svg{animation:peek 4.6s steps(9) both}
+.peek.calm svg{transform:none;animation:none!important}
+.peek .eye{animation:look 2.3s steps(1) infinite}
+.peek.got svg{animation:duck .2s steps(4) both}
+@keyframes peek{0%,100%{transform:translateY(44px)}14%,86%{transform:none}}
+@keyframes look{0%{transform:none}40%{transform:translateX(2px)}75%{transform:translateX(-1px)}}
+@keyframes duck{from{transform:none}to{transform:translateY(44px)}}
+@media (max-width:640px){.peek.peek{width:48px;height:29px}.peek svg{width:38px;height:26px;margin-top:3px}}
+/* One-line announcements: catching him, or the cheat code. */
+.toast{position:fixed;left:50%;bottom:22px;z-index:20;transform:translate(-50%,0);width:max-content;max-width:calc(100vw - 32px);padding:14px 18px;font:400 12px/1.7 "Press Start 2P","Courier New",monospace;text-align:center;color:#7CFF6B;background:#0B0620;border:3px solid currentColor;visibility:hidden}
+.toast.on{visibility:visible;animation:toast .25s steps(4)}
+@keyframes toast{from{transform:translate(-50%,90px)}}
+/* The cheat: everything on a green phosphor monitor. */
+html.cheat body::after{content:"";position:fixed;inset:0;z-index:30;pointer-events:none;background:#38FF5B;mix-blend-mode:color}

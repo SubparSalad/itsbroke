@@ -8,6 +8,10 @@ Every release is kept as a branch, so any version can be browsed or downloaded a
 
 | Version | Branch |
 | --- | --- |
+| 3.3.0 | `backup/v3.3.0` |
+| 3.2.1 draft | `backup/v3.2.1-draft` |
+| 3.2.0 draft | `backup/v3.2.0-draft` |
+| 3.1.0 draft | `backup/v3.1.0-draft` |
 | 3.0.0 | `backup/v3.0.0` |
 | 3.0 draft (snapshot) | `backup/v3.0.0-draft` |
 | 2.5.1 | `backup/v2.5.1` |
@@ -21,6 +25,55 @@ Every release is kept as a branch, so any version can be browsed or downloaded a
 | 1.0.0 | `backup/v1.0.0` |
 
 The older `v1-backup` and `v2-backup` branches are the same as `backup/v1.1.0` and `backup/v2.5.0`.
+
+## [3.3.0] - 2026-12-25
+
+Live. Includes everything from the 3.1.0, 3.2.0 and 3.2.1 drafts below.
+
+### Changed
+- New icon: a cracked gold coin instead of the cracked heart, in every size and in the footer.
+
+## [3.2.1] - Draft, released in 3.3.0
+
+### Fixed
+- Old pages are cleared from memory after moving between pages.
+- The home title could stop halfway through its power-on if you scrolled away at once.
+- The alien now visits the Guides page.
+- Header, main content and footer are separate landmarks for screen readers.
+
+### Security
+- Removed the public copy of the version 1 page, the only page without a content security policy. It is still in `backup/v1.0.0`.
+- Build tool pinned to an exact version.
+
+## [3.2.0] - Draft, released in 3.3.0
+
+### Added
+- Quest select screen: twelve tiles with their own colors and two-frame pixel sprites (`src/sprites.py`).
+- New quests: Coding and Websites. Gaming + Servers and Made to Order are each split in two.
+- Secret Level: a cipher puzzle with a prize encrypted by its answer (`src/secret.mjs`).
+- Animated TV on the home page that START A JOB repairs before the jump to CONTINUE.
+- An alien that peeks over panels and gives hints, and a cheat code for green screen mode.
+
+### Removed
+- Interface blips on buttons and tips. Music is unchanged.
+
+### Fixed
+- Sections could stay blank after a fast scroll or a jump into the middle of them.
+- Main content is now marked for screen readers.
+
+## [3.1.0] - Draft, released in 3.3.0
+
+### Added
+- `src/css/phone.css`: a layout made for phones, used by every page.
+- Reading progress bar, title power-on, and quest windows that print open and roll shut.
+
+### Changed
+- One menu, page width, panel style and button behavior across all pages. The menu stays in place while page content slides.
+
+### Fixed
+- Stars no longer reshuffle when a phone's address bar hides or shows.
+- Tapped buttons no longer stay raised on touch screens.
+- Home page no longer runs wide on 280 px screens.
 
 ## [3.0.0] - 2026-12-25
 
