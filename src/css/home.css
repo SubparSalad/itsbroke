@@ -71,6 +71,9 @@ button{font-family:inherit}
 .more li{padding-left:2ch;text-indent:-2ch;max-width:70ch}
 .more li::before{content:"> ";color:var(--oneup)}
 .more p{max-width:70ch}
+.more p+ul{margin-top:8px}
+.more a{color:var(--cyan)}
+.more a:hover{color:#fff}
 .quests .q[aria-expanded="true"] span{display:inline-block;transform:rotate(90deg) translateX(-2px);margin-right:.9em}
 @media (max-width:600px){.more{padding:14px 14px 18px;font-size:16px}.more .path{font-size:8px}}
 

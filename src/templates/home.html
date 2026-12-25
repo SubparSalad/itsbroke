@@ -32,8 +32,8 @@
 <header class="hud" id="top">
   <a class="mark" href="#top">ITSBROKE.WTF</a>
   <nav aria-label="Sections">
-    <a href="#quests">QUESTS</a>
     <a href="#how">HOW TO PLAY</a>
+    <a href="#quests">QUESTS</a>
     <a href="#continue">CONTINUE</a>
     <a href="tips/">TIPS</a>
     <a href="guides/">GUIDES</a>
@@ -49,6 +49,15 @@
 </section>
 
 <canvas class="scroller" id="scroller" height="56" aria-hidden="true"></canvas>
+
+<section class="how" id="how">
+  <h2 class="label">HOW TO PLAY</h2>
+  <ol class="steps">
+    <li><span class="n">1</span><h3>TELL ME THE JOB</h3><p>What it is, what&rsquo;s wrong and when you need it.</p></li>
+    <li><span class="n">2</span><h3>GET THE PRICE</h3><p>Cost and timeline up front, before I start anything.</p></li>
+    <li><span class="n">3</span><h3>COLLECT YOUR LOOT</h3><p>Tested, working and explained in plain language.</p></li>
+  </ol>
+</section>
 
 <section class="box" id="quests">
   <h2 class="label">SELECT YOUR QUEST</h2>
@@ -98,9 +107,13 @@
     <li><h3><button type="button" class="q" aria-expanded="false" aria-controls="q6"><span aria-hidden="true">&gt; </span>MADE TO ORDER</button></h3><p>3D prints up to 300 mm a side, hand-blown glass and house plants.</p>
       <div class="more" id="q6">
         <p class="path" aria-hidden="true">C:\QUESTS\MADE_TO_ORDER.EXE</p>
-        <h4>WHAT YOU GET</h4><ul><li>3D printed parts up to 300 mm a side.</li><li>Brackets, knobs, clips, mounts and replacements nobody sells anymore.</li><li>Hand-blown glass pieces.</li><li>House plants.</li></ul>
+        <h4>WHAT YOU GET</h4><ul><li>3D printed parts up to 300 mm a side, made on an enclosed Creality K1 Max.</li><li>Brackets, knobs, clips, mounts and replacements nobody sells anymore.</li><li>Hand-blown glass pieces.</li><li>House plants.</li></ul>
         <h4>COMMON BOSSES</h4><ul><li>The broken plastic part with no part number.</li><li>The gift that has to be one of a kind.</li><li>The empty windowsill.</li></ul>
-        <h4>BRING</h4><p>A photo, a sketch, measurements or a model file. For glass and plants, just tell me what you have in mind.</p>
+        <h4>FIND A MODEL FIRST</h4><p>Somebody has probably already designed the thing you need. Search these, then send me the link.</p>
+        <ul><li><a href="https://www.printables.com" target="_blank" rel="noopener">Printables</a>: well-documented models, most of them free.</li><li><a href="https://makerworld.com" target="_blank" rel="noopener">MakerWorld</a>: huge and growing fast. Lots of everyday gadgets.</li><li><a href="https://www.thingiverse.com" target="_blank" rel="noopener">Thingiverse</a>: the oldest library. Good for parts for older gear.</li><li><a href="https://thangs.com" target="_blank" rel="noopener">Thangs</a>: searches many model sites at once.</li><li>Some designers don&rsquo;t allow their models to be printed for pay. I check the license before I quote.</li></ul>
+        <h4>PICK A FILAMENT</h4><p>Filament is the plastic the part is printed from. This printer is enclosed and runs hot, so it isn&rsquo;t stuck with the basic kind. Tell me where the part will live and I&rsquo;ll match it.</p>
+        <ul><li>PLA: the everyday one. Stiff, crisp detail, the most colors. Goes soft in a hot car.</li><li>PETG: tougher, with a little give. Handles water and weather better than PLA.</li><li>ABS and ASA: for heat. ASA also holds up to sun, so it&rsquo;s the outdoor pick.</li><li>TPU: rubbery. Bumpers, gaskets, feet and grips.</li><li>Nylon and carbon-fiber blends: the strongest and stiffest. For parts that carry a load.</li><li>Not every material is on hand every day. Ask, and I&rsquo;ll tell you what&rsquo;s loaded and what needs ordering.</li></ul>
+        <h4>BRING</h4><p>A link to a model, a model file, or a photo with measurements. For glass and plants, just tell me what you have in mind.</p>
       </div></li>
     <li class="secret"><h3><span aria-hidden="true">&gt; </span>SECRET LEVEL</h3><p>Not on the list? <a href="#continue">Ask anyway.</a></p></li>
   </ul>
@@ -119,15 +132,6 @@
     <button type="button" id="tip-next" hidden>NEXT TIP</button>
     <div class="timer" id="tip-timer" aria-hidden="true" hidden><i id="tip-bar"></i></div>
   </div>
-</section>
-
-<section class="how" id="how">
-  <h2 class="label">HOW TO PLAY</h2>
-  <ol class="steps">
-    <li><span class="n">1</span><h3>TELL ME THE JOB</h3><p>What it is, what&rsquo;s wrong and when you need it.</p></li>
-    <li><span class="n">2</span><h3>GET THE PRICE</h3><p>Cost and timeline up front, before I start anything.</p></li>
-    <li><span class="n">3</span><h3>COLLECT YOUR LOOT</h3><p>Tested, working and explained in plain language.</p></li>
-  </ol>
 </section>
 
 <aside class="ad" id="ad-1" aria-label="Advertisement" hidden>
