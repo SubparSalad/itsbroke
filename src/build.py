@@ -96,7 +96,7 @@ def page(root, title, desc, body, noindex=False):
 <div class="wrap">
 <header class="hud" id="top">
   <a class="mark" href="{root}">ITSBROKE.WTF</a>
-  <nav aria-label="Site"><a href="{root}#how">HOW TO PLAY</a><a href="{root}#quests">QUESTS</a><a href="{root}tips/">TIPS</a><a href="{root}guides/">GUIDES</a><a href="{root}#continue">CONTINUE</a>{SND}</nav>
+  <nav aria-label="Site"><a href="{root}#how">HOW TO PLAY</a><a href="{root}#quests">QUESTS</a><a href="{root}tips/">TIPS</a><a href="{root}guides/">GUIDES</a><a href="{root}cafe/">CAFE</a><a href="{root}#continue">CONTINUE</a>{SND}</nav>
 </header>
 <main>
 {body}
@@ -405,8 +405,18 @@ write("404.html", page("/", "Page not found", "That page doesn't exist.",
 <p class="lede">Followed a link to get here? It&rsquo;s broke. Poking around for a way in? He&rsquo;s been watching you type.</p></section>
 <script src="/assets/404.js?v={VER["404.js"]}" defer></script>"""))
 
+# ---------- the cafe: a read-only window onto what's being worked on ----------
+# Its stylesheet and scripts load on this page only. src/cafe/ scripts and data.json are refreshed by the Sweatshop website build.
+shutil.copytree(os.path.join(SRC, "cafe"), os.path.join(OUT, "cafe"), ignore=shutil.ignore_patterns("page.html", "cafe.css"))
+write("cafe/cafe.css", min_css(read("cafe", "cafe.css")))
+def stamp(*p): return hashlib.sha256(open(os.path.join(SRC, *p), "rb").read()).hexdigest()[:8]
+cafe = page("../", "The café", "A look inside the workshop: what is being built right now, and by which AI agents.", read("cafe", "page.html").strip())
+cafe = cafe.replace("</head>", f'<link rel="stylesheet" href="cafe.css?v={stamp("cafe", "cafe.css")}">\n</head>')
+cafe = cafe.replace("</body>", "".join(f'<script src="{n}?v={stamp("cafe", n)}" defer></script>\n' for n in ("three.min.js", "scene.js", "app.js")) + "</body>")
+write("cafe/index.html", cafe)
+
 # ---------- sitemap + robots ----------
-urls = ["", "tips/", "guides/"] + [f"guides/{g[0]}/" for g in G] + ["privacy/", "terms/"]
+urls = ["", "tips/", "guides/"] + [f"guides/{g[0]}/" for g in G] + ["privacy/", "terms/", "cafe/"]
 if not DRAFT:
   write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "\n".join(f"  <url><loc>https://itsbroke.wtf/{u}</loc></url>" for u in urls) + "\n</urlset>\n")

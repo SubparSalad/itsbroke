@@ -1,0 +1,29 @@
+<section data-full-load>
+  <h1>THE CAFE</h1>
+  <p class="lede">A look inside the workshop. Each figure is an AI agent working on my projects.</p>
+  <p id="lead" role="status">Opening the café</p>
+  <p id="when"></p>
+  <p id="sampleBar" hidden>Sample data. These agents and projects are invented to show how the page looks when filled.</p>
+</section>
+
+<section id="cafe" aria-label="Café">
+  <div id="stage"><canvas id="cv" aria-hidden="true"></canvas></div><div id="plates"></div>
+  <div id="tools"><button type="button" id="tl" aria-label="Turn left">&larr;</button><button type="button" id="tr" aria-label="Turn right">&rarr;</button><button type="button" id="zi" aria-label="Zoom in">+</button><button type="button" id="zo" aria-label="Zoom out">&minus;</button></div>
+</section>
+<nav id="zones" aria-label="Café areas"><button type="button" data-z="all">WHOLE CAFE</button><button type="button" data-z="floor">FLOOR</button><button type="button" data-z="wall">STATUS WALL</button><button type="button" data-z="gallery">PROJECTS</button><button type="button" data-z="barcade">BARCADE</button><button type="button" data-z="breakroom">BREAK ROOM</button><button type="button" data-z="pit">DEBUG PIT</button><button type="button" data-z="office">OFFICE</button></nav>
+
+<section>
+  <h2>WHO IS HERE</h2>
+  <ul class="list" id="agents"></ul>
+</section>
+
+<section>
+  <h2>ON THE BENCH</h2>
+  <ul class="list" id="projects"></ul>
+</section>
+
+<section>
+  <p class="small">Agents are placed by the status they last recorded. Green names are working or finished, yellow are stuck, pink hit an error. Looks, walking and habits are decoration. This is a snapshot, so it changes only when a new one is put up.</p>
+  <p id="sampleSwitch" hidden></p>
+</section>
+<div id="card" role="dialog" aria-label="Details" tabindex="-1" hidden></div>

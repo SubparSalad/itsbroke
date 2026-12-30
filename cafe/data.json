@@ -1,0 +1,266 @@
+{
+ "schema_version": 1,
+ "generated_at": "2026-12-30T20:40:57Z",
+ "counts": {
+  "agents_total": 33,
+  "agents_by_status": {
+   "complete": 18,
+   "working": 12,
+   "blocked": 2,
+   "idle": 1
+  }
+ },
+ "agents": [
+  {
+   "name": "Achievements",
+   "role": "Systems Designer",
+   "status": "complete",
+   "progress": 100,
+   "last_update": "2026-12-30T20:34:57Z"
+  },
+  {
+   "name": "Analytics",
+   "role": "Data Analyst",
+   "status": "complete",
+   "progress": 100,
+   "last_update": "2026-12-30T20:29:47Z"
+  },
+  {
+   "name": "Animator",
+   "role": "Animator",
+   "status": "complete",
+   "progress": 100,
+   "last_update": "2026-12-30T20:35:32Z"
+  },
+  {
+   "name": "Arcade",
+   "role": "Launcher Programmer",
+   "status": "working",
+   "progress": 100,
+   "last_update": "2026-12-30T19:45:16Z"
+  },
+  {
+   "name": "Props",
+   "role": "Artist and Sound Designer",
+   "status": "complete",
+   "progress": null,
+   "last_update": "2026-12-30T20:31:32Z"
+  },
+  {
+   "name": "Audio Director",
+   "role": "Sound Director",
+   "status": "complete",
+   "progress": null,
+   "last_update": "2026-12-30T20:40:18Z"
+  },
+  {
+   "name": "Builder",
+   "role": "Build Engineer",
+   "status": "blocked",
+   "progress": 50,
+   "last_update": "2026-12-30T19:40:25Z"
+  },
+  {
+   "name": "Colony",
+   "role": "AI Programmer",
+   "status": "working",
+   "progress": 20,
+   "last_update": "2026-12-30T20:24:14Z"
+  },
+  {
+   "name": "Command Desk",
+   "role": "UI Programmer",
+   "status": "working",
+   "progress": 100,
+   "last_update": "2026-12-30T20:31:13Z"
+  },
+  {
+   "name": "Concierge",
+   "role": "UI Programmer (Help and Search)",
+   "status": "working",
+   "progress": 0,
+   "last_update": "2026-12-30T20:31:16Z"
+  },
+  {
+   "name": "Coordinator",
+   "role": "Project Lead",
+   "status": "idle",
+   "progress": null,
+   "last_update": null
+  },
+  {
+   "name": "Felonious Intake",
+   "role": "Associate Producer",
+   "status": "complete",
+   "progress": null,
+   "last_update": "2026-12-30T18:39:40Z"
+  },
+  {
+   "name": "Foundation",
+   "role": "Lead Tools Programmer",
+   "status": "working",
+   "progress": 83,
+   "last_update": "2026-12-30T19:22:23Z"
+  },
+  {
+   "name": "Game Dev",
+   "role": "Gameplay Programmer",
+   "status": "blocked",
+   "progress": 40,
+   "last_update": "2026-12-30T19:41:21Z"
+  },
+  {
+   "name": "GitHub diagnosis",
+   "role": "DevOps Engineer",
+   "status": "complete",
+   "progress": 100,
+   "last_update": "2026-12-30T19:54:13Z"
+  },
+  {
+   "name": "Greenlight",
+   "role": "Producer",
+   "status": "complete",
+   "progress": 100,
+   "last_update": "2026-12-30T20:34:57Z"
+  },
+  {
+   "name": "Guide",
+   "role": "Technical Writer",
+   "status": "complete",
+   "progress": 100,
+   "last_update": "2026-12-30T19:38:01Z"
+  },
+  {
+   "name": "Level Designer",
+   "role": "Level Designer",
+   "status": "complete",
+   "progress": null,
+   "last_update": "2026-12-30T20:38:21Z"
+  },
+  {
+   "name": "Local Ops",
+   "role": "IT Lead",
+   "status": "complete",
+   "progress": null,
+   "last_update": "2026-12-30T19:05:34Z"
+  },
+  {
+   "name": "Cabinet",
+   "role": "Gameplay Programmer (Minigames)",
+   "status": "complete",
+   "progress": null,
+   "last_update": "2026-12-30T20:34:24Z"
+  },
+  {
+   "name": "Switchboard",
+   "role": "Site Reliability Engineer",
+   "status": "complete",
+   "progress": null,
+   "last_update": "2026-12-30T20:36:50Z"
+  },
+  {
+   "name": "Newspaper",
+   "role": "Communications Editor",
+   "status": "complete",
+   "progress": null,
+   "last_update": "2026-12-30T20:37:15Z"
+  },
+  {
+   "name": "Performance",
+   "role": "Performance Engineer",
+   "status": "working",
+   "progress": 0,
+   "last_update": "2026-12-30T20:27:43Z"
+  },
+  {
+   "name": "Acid Test",
+   "role": "QA Tester",
+   "status": "complete",
+   "progress": null,
+   "last_update": "2026-12-30T20:16:18Z"
+  },
+  {
+   "name": "Crash Test",
+   "role": "QA Lead",
+   "status": "working",
+   "progress": 0,
+   "last_update": "2026-12-30T20:31:13Z"
+  },
+  {
+   "name": "Replay",
+   "role": "Tools Programmer",
+   "status": "complete",
+   "progress": 100,
+   "last_update": "2026-12-30T20:39:45Z"
+  },
+  {
+   "name": "Night Condor",
+   "role": "Security Engineer",
+   "status": "working",
+   "progress": 85,
+   "last_update": "2026-12-30T20:38:16Z"
+  },
+  {
+   "name": "Technical Director",
+   "role": "Technical Director",
+   "status": "working",
+   "progress": 20,
+   "last_update": "2026-12-30T20:31:26Z"
+  },
+  {
+   "name": "UI Designer",
+   "role": "UX/UI Designer",
+   "status": "complete",
+   "progress": 100,
+   "last_update": "2026-12-30T20:38:01Z"
+  },
+  {
+   "name": "Viewer",
+   "role": "Web Developer",
+   "status": "complete",
+   "progress": 100,
+   "last_update": "2026-12-30T19:24:40Z"
+  },
+  {
+   "name": "Watercooler",
+   "role": "Narrative Designer",
+   "status": "working",
+   "progress": 100,
+   "last_update": "2026-12-30T20:34:11Z"
+  },
+  {
+   "name": "Web Hub",
+   "role": "Lead UI Programmer",
+   "status": "working",
+   "progress": 100,
+   "last_update": "2026-12-30T20:15:41Z"
+  },
+  {
+   "name": "Website",
+   "role": "Web Developer",
+   "status": "working",
+   "progress": 60,
+   "last_update": "2026-12-30T20:39:59Z"
+  }
+ ],
+ "projects": [
+  {
+   "title": "Felonious Activity",
+   "status": "prototype",
+   "public_summary": "An original crime empire sim for PC, in early prototype. It starts with one room and rent due on Sunday.",
+   "category": "game"
+  },
+  {
+   "title": "It's Broke website",
+   "status": "released",
+   "public_summary": "This website: tech repair and custom builds in southeast North Dakota.",
+   "category": "website"
+  },
+  {
+   "title": "Requiem: The Ten Kings",
+   "status": "prototype",
+   "public_summary": "A real-time action RPG in the PS1 tradition: pixel sprites, lit 3D scenes and a descent through seven realms of hell.",
+   "category": "game"
+  }
+ ]
+}

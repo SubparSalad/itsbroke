@@ -28,6 +28,17 @@ Every release is kept as a branch, so any version can be browsed or downloaded a
 
 The older `v1-backup` and `v2-backup` branches are the same as `backup/v1.1.0` and `backup/v2.5.0`.
 
+## [3.6.0] - 2026-12-30
+
+### Added
+
+- `cafe/`: a read-only 3D look at the projects being worked on and the AI agents working on them. It shows a snapshot, rebuilt by hand. Its scripts, including Three.js, load on that page only.
+- A CAFE menu link, a section on the home page that points to it, and a sitemap entry.
+
+### Changed
+
+- Going to or from the café is an ordinary page load, so the music stops there.
+
 ## [3.4.1] - 2026-12-30
 
 ### Added
