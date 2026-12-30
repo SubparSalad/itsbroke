@@ -2,6 +2,11 @@
 
 What changed, in plain language. The technical list is in [CHANGELOG.md](CHANGELOG.md).
 
+## PATCH 3.4.1
+
+- Visits are counted now, without cookies. The privacy page says exactly what that means.
+- The email address hides from spam bots. People can still see it and click it.
+
 ## PATCH 3.4 "READ THE MANUAL" (live)
 
 - 18 new guides, from laggy games to house plants in January. That makes 40.

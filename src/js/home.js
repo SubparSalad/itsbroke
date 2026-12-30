@@ -122,7 +122,7 @@ if(!calm){
       if(navigator.clipboard)navigator.clipboard.writeText(code).then(function(){copy.textContent='COPIED!'},function(){copy.textContent='COPY IT BY HAND'});
       else copy.textContent='COPY IT BY HAND';
     });
-    mail.href='mailto:help@itsbroke.wtf?subject='+encodeURIComponent("It's broke, and I cracked the code: "+code);
+    mail.href=IB.mail("It's broke, and I cracked the code: "+code);
     green.addEventListener('click',function(){name(IB.cheat())});
     var h=el('h4','','CHEST OPENED');h.tabIndex=-1;l.appendChild(h);
     l.appendChild(el('p','','Your secret discount code. Put it in your email when you start a job, and write it down: the chest locks again when you leave.'));

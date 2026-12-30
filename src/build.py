@@ -17,7 +17,7 @@ SRC = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(SRC)
 OUT = os.path.join(ROOT, "dist")
 DRAFT = "--draft" in sys.argv
-EMAIL_QR = "mailto:help@itsbroke.wtf?subject=It%27s%20broke"
+EMAIL_QR = "mailto:" + chr(64).join(("help", "itsbroke.wtf")) + "?subject=It%27s%20broke"
 TIP_JAR = "https://buymeacoffee.com/subpar"
 
 def read(*p): return open(os.path.join(SRC, *p), encoding="utf-8").read()
@@ -51,10 +51,13 @@ asset("home.js", min_js(read("js", "home.js")))     # the home page only, loaded
 # ---------- the pieces every page shares ----------
 BOOT = 'document.documentElement.className="js"'   # the one inline script; the policy below allows it by its hash
 def csp(inline=None):
-    script = "script-src 'self'" + (" 'sha256-" + base64.b64encode(hashlib.sha256(inline.encode()).digest()).decode() + "'" if inline else "")
+    script = "script-src 'self'" + ("" if DRAFT else " https://static.cloudflareinsights.com/beacon.min.js") + (" 'sha256-" + base64.b64encode(hashlib.sha256(inline.encode()).digest()).decode() + "'" if inline else "")
     rules = ["default-src 'none'", script, "style-src 'self'", "img-src 'self' data:", "font-src 'self'",
-             "connect-src 'self'", "manifest-src 'self'", "base-uri 'none'", "form-action 'none'"]
+             "connect-src 'self'" + ("" if DRAFT else " https://cloudflareinsights.com"), "manifest-src 'self'", "base-uri 'none'", "form-action 'none'"]
     return '<meta http-equiv="Content-Security-Policy" content="' + "; ".join(rules) + '">\n<meta name="referrer" content="strict-origin-when-cross-origin">'
+# Cloudflare Web Analytics counts visits, without cookies. It sits outside .wrap, so page changes leave it alone. Previews don't count.
+COUNTER = "" if DRAFT else """<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d98b56c05d624a4f92a9ae5f01d54587"}'></script><!-- End Cloudflare Web Analytics -->
+"""
 def assets(root, kind):
     return (f'<link rel="preload" href="{root}assets/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>\n'
             f'<link rel="preload" href="{root}assets/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>\n'
@@ -100,7 +103,7 @@ def page(root, title, desc, body, noindex=False):
 </main>
 {footer(root)}
 </div>
-</body>
+{COUNTER}</body>
 </html>
 """
 
@@ -259,7 +262,7 @@ print(len(GUIDES), "guides;", sum(g["words"] for g in GUIDES), "words;", {g["slu
 raw = ["".join(("\u201c" if (i % 2 == 1) else "\u201d") + seg if i else seg for i, seg in enumerate(t.split('"'))).replace("'", "\u2019") for t in tips]
 asset("tips.txt", "\n".join(raw) + "\n")
 qr = segno.make(EMAIL_QR, error="m", micro=False)
-qr_svg = qr.svg_inline(dark="#0B0620", light=None, border=4, omitsize=True).replace("<svg ", '<svg role="img" aria-label="QR code that starts an email to help@itsbroke.wtf" shape-rendering="crispEdges" ', 1)
+qr_svg = qr.svg_inline(dark="#0B0620", light=None, border=4, omitsize=True).replace("<svg ", '<svg role="img" aria-label="QR code that starts an email to me" shape-rendering="crispEdges" ', 1)
 def cup_svg(url):
     q=segno.make(url,error='q',micro=False)
     m=[list(r) for r in q.matrix]; n=len(m)
@@ -325,6 +328,8 @@ for key, val in (("<!--SIZERS-->", "\n".join(f"      <li>{typo(t)}</li>" for t i
     h = h.replace(key, val)
 h = h.replace('data-src="assets/tips.txt"', f'data-src="assets/tips.txt?v={VER["tips.txt"]}"')
 assert " style=" not in h and "<style" not in h, "inline styles would be blocked by the content security policy"
+assert h.count("</body>") == 1
+h = h.replace("</body>", COUNTER + "</body>")
 write("index.html", h)
 
 # ---------- terms + 404 ----------
@@ -338,7 +343,7 @@ T = [("USING THIS SITE", ["Read it, share it, link to it. It's free.",
      ("WHO OWNS WHAT", ["The words, design, artwork and music on this site belong to Hooked & Loaded LLC. Please don't republish them wholesale without asking.",
         "Product and company names mentioned here are trademarks of their owners. It's Broke is independent and isn't affiliated with or endorsed by any of them."]),
      ("LINKS AND ADS", ["Links and ads that lead to other sites aren't endorsements. Those sites have their own terms and privacy policies."]),
-     ("CHANGES", ["If these terms change, the date at the top changes with them. Questions go to help@itsbroke.wtf."])]
+     ("CHANGES", ["If these terms change, the date at the top changes with them. Questions go to the address on the front page."])]
 tb = ['<section><h1>TERMS OF SERVICE</h1><p class="lede">Last updated December 24, 2026. The short, plain version of the rules for using this website.</p></section>']
 for name, items in T:
     tb.append(f"<section>\n<h2>{name}</h2>\n<ul>\n" + "\n".join(f"  <li>{typo(i)}</li>" for i in items) + "\n</ul>\n</section>")

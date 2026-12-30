@@ -136,7 +136,12 @@ size();if(calm)draw();else requestAnimationFrame(loop);
 
 /* ---------- Per-page setup: runs on first load and again after every page change ---------- */
 var wrap,rest,show,hues={};
+/* The email address is put together here, in the browser. It isn't written out in any page, so bots that only read the HTML come away with nothing. */
+var BOX=['help','itsbroke.wtf'].join(String.fromCharCode(64));
+IB.mail=function(subject){return 'mail'+'to:'+BOX+(subject?'?subject='+encodeURIComponent(subject):'')};
+function addresses(){[].forEach.call(d.querySelectorAll('a[data-mail]'),function(a){a.href=IB.mail(a.getAttribute('data-mail'));a.textContent=BOX})}
 function setupPage(){
+  addresses();
   peekSoon(5000+Math.random()*4000);
   wrap=d.querySelector('.wrap');paint();
   [].forEach.call(d.querySelectorAll('.hud nav a'),function(a){

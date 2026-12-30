@@ -8,12 +8,12 @@ Phones, consoles, PCs and Wi-Fi fixed. Custom PCs, game servers and made-to-orde
 
 ## How it's built
 
-Plain HTML, CSS and JavaScript, with no framework and no tracking script. A small Python script builds the pages from the files in `src/`.
+Plain HTML, CSS and JavaScript, with no framework. Visits are counted by Cloudflare Web Analytics, without cookies. A small Python script builds the pages from the files in `src/`.
 
 - **Hosting:** GitHub Pages, served from the root of the `main` branch.
 - **Domain:** `itsbroke.wtf`, set in `CNAME`.
-- **Self-contained:** fonts, scripts and pictures are all served from this site. Fonts are Press Start 2P and VT323, under the SIL Open Font License (copies in `assets/fonts/`).
-- **Security:** every page carries a content security policy that only allows this site's own scripts, styles, fonts and images.
+- **Self-contained:** fonts, scripts and pictures are all served from this site, apart from the Cloudflare visit counter. Fonts are Press Start 2P and VT323, under the SIL Open Font License (copies in `assets/fonts/`).
+- **Security:** every page carries a content security policy that only allows this site's own scripts, styles, fonts and images, plus the visit counter.
 - **Accessibility:** keyboard-friendly, readable with scripts off, and still for visitors who ask their device for reduced motion. The music stays off until someone presses the button.
 
 ## Release history
@@ -27,7 +27,7 @@ Plain HTML, CSS and JavaScript, with no framework and no tracking script. A smal
 | --- | --- |
 | `index.html` | The home page: services, pro tips, how a job works, tip jar and contact. |
 | `tips/` | All 1,000 pro tips on one page, grouped by topic. |
-| `guides/` | An index and 22 how-to guides in seven categories (setup, PC tools, privacy, email, security, how-to, repairs), one folder each. Most have separate Windows, Mac and Linux steps. |
+| `guides/` | An index and 40 how-to guides in ten categories, one folder each. Most have separate Windows, Mac and Linux steps. |
 | `pricing/` | Draft price list. Not linked or indexed yet. |
 | `privacy/`, `terms/` | Privacy policy and website terms. |
 | `404.html` | The page visitors see for a missing address. |
@@ -67,7 +67,7 @@ Every release is kept as a `backup/` branch. The list is in [CHANGELOG.md](CHANG
 
 ## Contact
 
-[help@itsbroke.wtf](mailto:help@itsbroke.wtf)
+Email address: at the bottom of [itsbroke.wtf](https://itsbroke.wtf/#continue).
 
 ## Copyright
 

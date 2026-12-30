@@ -8,6 +8,7 @@ Every release is kept as a branch, so any version can be browsed or downloaded a
 
 | Version | Branch |
 | --- | --- |
+| 3.4.1 | `backup/v3.4.1` |
 | 3.4.0 | `backup/v3.4.0` |
 | 3.3.0 | `backup/v3.3.0` |
 | 3.2.1 draft | `backup/v3.2.1-draft` |
@@ -26,6 +27,15 @@ Every release is kept as a branch, so any version can be browsed or downloaded a
 | 1.0.0 | `backup/v1.0.0` |
 
 The older `v1-backup` and `v2-backup` branches are the same as `backup/v1.1.0` and `backup/v2.5.0`.
+
+## [3.4.1] - 2026-12-30
+
+### Added
+- Cloudflare Web Analytics on every page. The content security policy allows that one script and the address it reports to.
+
+### Changed
+- The contact address is put together in the browser and no longer appears in the HTML, the structured data or `security.txt`.
+- The privacy page explains the visit counter.
 
 ## [3.4.0] - 2026-12-25
 
@@ -197,7 +207,7 @@ Live. Includes everything from the 3.1.0, 3.2.0 and 3.2.1 drafts below.
 
 ### Added
 - Rotating pro tips panel.
-- Contact address help@itsbroke.wtf and a QR code that starts an email to it.
+- Contact address and a QR code that starts an email to it.
 - Home base line and two built-in ad spots, switched off.
 
 ### Removed

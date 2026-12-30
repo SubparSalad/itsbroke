@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy policy | It's Broke</title>
@@ -15,7 +15,7 @@
 <link rel="preload" href="../assets/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css?v=dad6832a">
-<script src="../assets/site.js?v=a8874d0f" defer></script>
+<script src="../assets/site.js?v=a22419af" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -26,15 +26,16 @@
 <main>
 <section>
   <h1>PRIVACY POLICY</h1>
-  <p class="updated">Last updated December 25, 2026</p>
+  <p class="updated">Last updated December 30, 2026</p>
   <p>It&rsquo;s Broke is run by Hooked &amp; Loaded LLC in southeast North Dakota. This page says what this website learns about you when you visit. The short version: almost nothing.</p>
 </section>
 
 <section>
   <h2>WHAT THIS SITE COLLECTS</h2>
   <ul>
-    <li>No accounts, no sign-up forms and no visitor tracking of my own.</li>
-    <li>The tips, music and animations run in your browser. Nothing about them is sent anywhere.</li>
+    <li>No accounts, no sign-up forms and no cookies of my own.</li>
+    <li>Visits are counted, so I know which pages get read. I see things like the page, the site you came from, your country, your type of browser and how fast the page loaded. I don&rsquo;t see who you are.</li>
+    <li>The tips, music and animations run in your browser. What you do with them isn&rsquo;t sent to me.</li>
     <li>If you email me, I get your email address and whatever you write. I use it to answer you and do the job, and for nothing else.</li>
   </ul>
 </section>
@@ -43,7 +44,8 @@
   <h2>OTHER COMPANIES INVOLVED</h2>
   <ul>
     <li>The site is hosted by GitHub, which may log visitors&rsquo; IP addresses to keep its service secure.</li>
-    <li>The lettering, pictures and scripts are all stored on this site. Reading a page doesn&rsquo;t contact any other company, apart from ads once they&rsquo;re switched on.</li>
+    <li>The lettering, pictures and scripts are all stored on this site. The one exception is the visit counter below, plus ads once they&rsquo;re switched on.</li>
+    <li>The counting is done by <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a>. Your browser loads a small script from Cloudflare and reports the visit to them. Cloudflare says it uses no cookies and doesn&rsquo;t fingerprint visitors. An ad blocker will stop it, and the site works the same.</li>
     <li>The tip jar links to Buy Me a Coffee. Payments happen on their site under their own privacy policy. I never see your card details.</li>
   </ul>
 </section>
@@ -65,7 +67,7 @@
 
 <section>
   <h2>QUESTIONS</h2>
-  <p>Email <a href="mailto:help@itsbroke.wtf">help@itsbroke.wtf</a>. If this page changes, the date at the top changes with it.</p>
+  <p>Email <a data-mail>the word help, an at sign, then itsbroke.wtf</a>. If this page changes, the date at the top changes with it.</p>
 </section>
 </main>
 <footer class="foot">
@@ -76,5 +78,6 @@
   <p><img class="life" src="../favicon.svg?v=2" alt="" width="16" height="16">&copy; 2026 Hooked &amp; Loaded LLC. All rights reserved. It&rsquo;s Broke is a service of Hooked &amp; Loaded LLC, North Dakota.</p>
 </footer>
 </div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d98b56c05d624a4f92a9ae5f01d54587"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
