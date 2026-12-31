@@ -2,7 +2,12 @@
 
 What changed, in plain language. The technical list is in [CHANGELOG.md](CHANGELOG.md).
 
-## PATCH 3.7 "ATTEMPTED HACKS" (live)
+## PATCH 3.7.1
+
+- Attempted Hacks is gone from the home page, with its alien, its cheat code and its password game. Your score is gone with it.
+- The broken TV still waits for START A JOB, and clicking it does nothing now. The Secret Level, the arcade cabinet and everything else work as before.
+
+## PATCH 3.7 "ATTEMPTED HACKS"
 
 - There's a game on the home page. Five pretend ways to break in, a light for each, and an ending. Your score stays in your browser tab. Nobody is keeping a file on you.
 - One effect everywhere: the screen switches off like an old TV and comes back on where you wanted to be. The warp and the slide have been unplugged.
@@ -17,7 +22,7 @@ What changed, in plain language. The technical list is in [CHANGELOG.md](CHANGEL
 - Visits are counted now, without cookies. The privacy page says exactly what that means.
 - The email address hides from spam bots. People can still see it and click it.
 
-## PATCH 3.4 "READ THE MANUAL"
+## PATCH 3.4 "READ THE MANUAL" (live)
 
 - 18 new guides, from laggy games to house plants in January. That makes 40.
 

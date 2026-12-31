@@ -8,6 +8,7 @@ Every release is kept as a branch, so any version can be browsed or downloaded a
 
 | Version | Branch |
 | --- | --- |
+| 3.7.1 | `backup/v3.7.1` |
 | 3.7.0 | `backup/v3.7.0` |
 | 3.5.0 analysis copy (not released) | `backup/v3.5.0-analysis-unoptimized` |
 | 3.5.0 draft (not released) | `backup/v3.5.0-draft` |
@@ -31,6 +32,13 @@ Every release is kept as a branch, so any version can be browsed or downloaded a
 | 1.0.0 | `backup/v1.0.0` |
 
 The older `v1-backup` and `v2-backup` branches are the same as `backup/v1.1.0` and `backup/v2.5.0`.
+
+## [3.7.1] - 2026-12-31
+
+### Removed
+
+- Attempted Hacks is gone from the home page: its section, its five clues (the alien who peeks over the panels, the cheat code and the arcade taps, the broken TV whack, the password login and the chest's score), its score and its tests. The Secret Level, the broken TV that START A JOB fixes and the arcade cabinet are unchanged.
+- The privacy page no longer mentions the game's score, and its date is updated.
 
 ## [3.7.0] - 2026-12-31
 

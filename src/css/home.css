@@ -1,8 +1,8 @@
-/* The home page: the broken TV, the quests, the tip box, the tip jar, the arcade cabinet and Attempted Hacks. */
+/* The home page: the broken TV, the quests, the tip box, the tip jar and the arcade cabinet. */
 .title{display:grid;grid-template-columns:1fr;justify-items:center;gap:24px;padding:clamp(16px,4vw,44px) 0 8px}
 .title .say{display:flex;flex-direction:column;align-items:center;text-align:center;gap:28px}
-/* The TV: broken until START A JOB (or a tap on it) zaps it. */
-.tv{display:block;width:min(100%,300px);height:auto;order:-1;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}      /* quick taps are whacks, not a zoom */
+/* The TV: broken until START A JOB zaps it. */
+.tv{display:block;width:min(100%,300px);height:auto;order:-1}
 .tv:focus:not(:focus-visible){outline:none}
 .tv .happy,.tv .bolt{visibility:hidden}
 .tv .face{animation:glitch 3.2s steps(1) infinite}
@@ -185,39 +185,9 @@
 @media (max-width:640px){.vault #ask{width:100%}.wheel{align-self:stretch;justify-content:space-between}}
 .loot h4:focus{outline:none}
 
-/* Attempted Hacks: five ways in, a login to break and an ending. */
-.hacks{border-color:#4A3790;--b:var(--oneup)}
-.hacks h3{font-size:12px;line-height:1.6;color:var(--hot)}
-.hacks-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px}
-.threat{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font:400 12px/1.6 var(--pixel)}
-.threat b,.hacks-end b{font-weight:400;color:var(--coin)}
-.meter{display:flex;gap:4px}
-.meter i{width:16px;height:14px;background:var(--line)}
-.meter i.lit:nth-child(-n+2){background:var(--oneup)}.meter i.lit:nth-child(3){background:var(--coin)}.meter i.lit:nth-child(4){background:#FF9A4D}.meter i.lit:nth-child(5){background:var(--hot)}
-.ways{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(168px,100%),1fr));gap:12px}
-.ways li{display:flex;flex-direction:column;gap:8px;padding:14px;background:var(--ink);border:2px solid var(--line)}
-.ways p{font-size:22px;line-height:1.2}
-.ways .state{margin-top:auto;padding-top:6px;font:400 10px/1.6 var(--pixel);color:var(--dim)}
-.ways .found{border-color:var(--oneup)}
-.ways .found h3,.ways .found .state{color:var(--oneup)}
-.decoy,.win{display:flex;flex-direction:column;gap:14px;padding:var(--pad);background:var(--ink);border:2px solid var(--line)}
-.words{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.hacks .words button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:58px;padding:8px 4px;font-size:12px}
-.words i{font-style:normal;font-size:10px;color:var(--coin)}
-.hacks .words button[aria-disabled]{color:var(--dim);border-color:var(--line);background:none;cursor:default;transform:none;box-shadow:none}
-.hacks .words button.right{background:var(--oneup);border-color:var(--oneup);color:var(--ink)}
-.win{border:var(--edge) dashed var(--coin)}
-.hacks .win h3{font-size:clamp(14px,2.4vw,20px);color:var(--coin)}
-.hacks-end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;min-height:46px;font:400 12px/1.6 var(--pixel)}
-.fine{max-width:none;font-size:22px;line-height:1.3;color:var(--dim)}
-@media (forced-colors:active){      /* high contrast drops background colours: outline the lights, fill the lit ones, double the frame of what's found */
-  .meter i{border:2px solid CanvasText}
-  .meter i.lit.lit{forced-color-adjust:none;background:Highlight;border-color:Highlight}
-  .ways .found{border:6px double Highlight;padding:10px}
-}
-/* Without scripts: no game, no wheel, nothing that looks like it can be pressed, and a line that says why. */
+/* Without scripts: no wheel, nothing that looks like it can be pressed, and a line that says why. */
 .js .nojs{display:none}
-html:not(.js) .hacks,html:not(.js) .scroller{display:none}
+html:not(.js) .scroller{display:none}
 html:not(.js) :is(.tv,.quests .q){cursor:default}
 html:not(.js) .tile:hover{transform:none;box-shadow:none}
 html:not(.js) .vault::after{content:"The wheel and the lock need JavaScript.";color:var(--coin)}

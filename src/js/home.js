@@ -1,7 +1,10 @@
 (function(){
 'use strict';
-var IB=window.IB||{},calm=!!IB.calm,relock=function(){};
-if(!document.getElementById('words')||document.getElementById('words').firstChild)return;
+var IB=window.IB||{},calm=!!IB.calm;
+/* The first run marks the quest grid, so a second run on the same page does nothing. */
+var liveRoot=document.querySelector('.quests');
+if(!liveRoot||liveRoot.hasAttribute('data-live'))return;
+liveRoot.setAttribute('data-live','');
 function $(id){return document.getElementById(id)}
 if(/[?&]ads=preview/.test(location.search))document.querySelectorAll('.ad').forEach(function(a){a.hidden=false});
 
@@ -100,58 +103,6 @@ if(!calm){
   },2100);
 }
 
-/* ---------- Attempted Hacks: the board, the decoy login and the ending. The score itself lives in base.js. ---------- */
-var RANKS=['HARMLESS','CURIOUS','SNEAKY','MENACE','DANGEROUS','MASTER HACKER'],hacks=$('hacks'),win=$('win');
-IB.board=function(k,first){
-  var s=IB.score,n=IB.found();
-  $('threat').textContent=RANKS[n];$('tries').textContent=s.tries;
-  [].forEach.call($('meter').children,function(e,i){e.className=i<n?'lit':''});
-  [].forEach.call(hacks.querySelectorAll('.ways li'),function(li){
-    var w=li.getAttribute('data-way'),c=s[w];
-    li.classList.toggle('found',c>0);
-    li.querySelector('.state').textContent=c?'FOUND'+(c>1?' X'+c:''):'NOT FOUND';
-    if(first&&w===k)IB.tvOn(li);
-  });
-  $('again').hidden=!s.tries&&!n;
-  if(win.hidden===(n===5)){win.hidden=n<5;if(first)IB.tvOn(win)}
-};
-/* The login: eight real passwords from the lists of most-used ones. A wrong guess says how many letters sit in the right
-   place, which is always enough to work it out in four. Used buttons stay in the tab order, so the keyboard never loses its place. */
-var SETS=['PASSWORD MIDNIGHT PRINCESS SUNSHINE JENNIFER MICHELLE VICTORIA WHATEVER','MAVERICK MERCEDES MICHELLE PASSWORD PRINCESS STARWARS SUNSHINE SUPERMAN',
-          'PASSWORD MIDNIGHT PRINCESS SUNSHINE MICHELLE VICTORIA WHATEVER STARWARS','PASSWORD MIDNIGHT PRINCESS SUNSHINE MICHELLE MAVERICK STARWARS SUPERMAN'],
-    words,secret,left,setAt=Math.floor(Math.random()*SETS.length),keys=$('words'),said=$('login-out');
-function guesses(){return left+(left===1?' GUESS':' GUESSES')+' LEFT.'}
-/* The line under the buttons goes live with the first thing the visitor does, so nobody hears "4 guesses left" just for arriving. */
-function tell(text){said.setAttribute('aria-live','polite');said.textContent=text}
-function newLogin(){
-  words=SETS[setAt++%SETS.length].split(' ');left=4;
-  for(var i=words.length-1;i>0;i--){var k=Math.floor(Math.random()*(i+1)),t=words[i];words[i]=words[k];words[k]=t}
-  secret=words[Math.floor(Math.random()*words.length)];
-  words.forEach(function(w,i){var b=keys.children[i];b.textContent=w;b.removeAttribute('aria-disabled');b.className=''});
-}
-function rule(b,text){b.setAttribute('aria-disabled','true');var i=document.createElement('i');i.textContent=' '+text;b.appendChild(i)}
-function guess(b){
-  if(b.getAttribute('aria-disabled'))return;
-  var w=words[[].indexOf.call(keys.children,b)],n=0;
-  if(w===secret){
-    [].forEach.call(keys.children,function(x){x.setAttribute('aria-disabled','true')});
-    b.className='right';tell('ACCESS GRANTED: '+w+'. INSIDE: ONE EMPTY FOLDER.');
-    var news=IB.bump('login');if(news)IB.say('YOU GUESSED THE PASSWORD.',news);return;
-  }
-  for(var i=0;i<w.length;i++)if(w.charAt(i)===secret.charAt(i))n++;
-  left--;IB.bump('tries');
-  if(!left){var was=secret;newLogin();tell('LOCKED OUT. IT WAS '+was+'. THERE IS A NEW PASSWORD NOW. '+guesses());return}
-  rule(b,n+' RIGHT');tell(w+': '+(n?n+(n===1?' LETTER':' LETTERS')+' IN THE RIGHT PLACE. ':'NOTHING IN THE RIGHT PLACE. ')+guesses());
-}
-for(var wi=0;wi<8;wi++){var wb=document.createElement('button');wb.type='button';keys.appendChild(wb)}
-keys.addEventListener('click',function(e){var b=e.target.closest('button');if(b)guess(b)});
-newLogin();said.textContent=guesses();
-$('again').addEventListener('click',function(){
-  IB.reset();relock();document.documentElement.classList.remove('cheat');endShow();newLogin();tell('STARTED OVER. '+guesses());tv.classList.remove('fixed');tvLabel();
-  $('hacks-h').tabIndex=-1;$('hacks-h').focus({preventScroll:true});
-});
-IB.board();
-
 /* ---------- Secret level: a shift cipher, then a riddle. The prize is encrypted with the answer, so it isn't in here. ---------- */
 (function(){
   var box=$('vault'),win=$('q11'),cip=$('cipher'),raw=cip.textContent,n=0,out=$('verdict'),ans=$('answer'),bad=0,working=false,
@@ -193,8 +144,8 @@ IB.board();
     l.appendChild(el('p','prize',code));
     row.appendChild(copy);row.appendChild(mail);row.appendChild(green);l.appendChild(row);
     l.appendChild(el('p','','You also unlocked green screen mode. And you just broke a Caesar cipher, about 2,000 years old. It only has 25 possible keys, which is why nobody trusts it with a password.'));
-    IB.stage=2;working=false;box.replaceWith(l);show();relock=function(){l.replaceWith(box);IB.green=null;relock=function(){};ans.value='';bad=0;IB.stage=0;turn(-n);out.textContent=''};IB.tvOn(l);try{h.focus({preventScroll:true})}catch(e){}
-    IB.say('CHEST OPENED.',IB.bump('chest'));
+    IB.stage=2;working=false;box.replaceWith(l);show();IB.tvOn(l);try{h.focus({preventScroll:true})}catch(e){}
+    IB.say('CHEST OPENED.');
     name(document.documentElement.classList.contains('cheat')||IB.cheat());
   }
   function check(){
@@ -206,7 +157,7 @@ IB.board();
     (function next(){
       if(dead)return;
       if(i>=words.length){
-        working=false;bad++;IB.bump('tries');
+        working=false;bad++;
         out.textContent=NOPE[(bad-1)%NOPE.length]+(bad>1?' HINT: '+IB.hint():'');
         box.classList.remove('nope');void box.offsetWidth;box.classList.add('nope');return;
       }
@@ -220,7 +171,7 @@ IB.board();
 /* ---------- The TV: START A JOB fixes it, you get to see it, and then the jump to CONTINUE happens ---------- */
 var tv=$('tv'),start=document.querySelector('.start'),label=start.textContent,zapping=false,pass=false,waits=[];
 function later(fn,ms){waits.push(setTimeout(fn,ms))}
-function zap(then,fixed){
+function zap(then){
   zapping=true;
   var r=tv.getBoundingClientRect(),hidden=r.top<0||r.bottom>innerHeight,wait=hidden?450:0;
   if(hidden)scrollTo({top:Math.max(0,scrollY+r.top-20),behavior:'smooth'});
@@ -228,7 +179,7 @@ function zap(then,fixed){
   later(function(){
     tv.classList.remove('zap');tv.classList.add('fixed');
     if(then)start.textContent='FIXED!';
-    tvLabel();if(fixed)fixed();
+    tvLabel();
   },wait+420);
   later(function(){zapping=false;if(then)then()},wait+(then?1750:500));
 }
@@ -248,18 +199,9 @@ start.addEventListener('click',function(e){
   e.preventDefault();waits.forEach(clearTimeout);waits=[];
   start.style.minWidth=start.offsetWidth+'px';start.style.textAlign='center';start.textContent='FIXING...';zap(leaveNow);
 });
-/* Whacking the TV: one of the five ways in. It works from the keyboard too. */
-function tvLabel(){tv.setAttribute('aria-label',tv.classList.contains('fixed')?'An old TV with a happy face. It works now. Whack it again.':'An old TV with a sad face, wired to a smoking game console. Whack it.')}
-function whack(){
-  if(zapping)return;
-  if(tv.classList.contains('fixed')&&IB.score.tv){tv.classList.remove('fixed');tvLabel();return}
-  function won(){if(!dead){var news=IB.bump('tv');if(news)IB.say('GOOD WHACK. THE TV WORKS.',news)}}
-  if(calm){tv.classList.add('fixed');tvLabel();won();return}
-  zap(null,won);
-}
-tv.setAttribute('role','button');tv.setAttribute('tabindex','0');tvLabel();
-tv.addEventListener('click',whack);
-tv.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)whack()}});
+/* The TV's label follows its state. START A JOB is the only thing that fixes it. */
+function tvLabel(){tv.setAttribute('aria-label',tv.classList.contains('fixed')?'An old TV with a happy face. It works now.':'An old TV with a sad face, wired to a smoking game console.')}
+tvLabel();
 
 /* ---------- Scroller (the starfield, music and level meter live in base.js) ---------- */
 var rc=$('scroller'),rx=rc.getContext('2d'),RW=0,dpr=1,seen=true,font='16px "Press Start 2P","Courier New",monospace',
@@ -292,6 +234,6 @@ if(calm){frame(0)}else requestAnimationFrame(frame);
 if(document.fonts&&document.fonts.load)document.fonts.load('16px "Press Start 2P"').then(function(){if(calm&&!dead)frame(0)});
 IB.land();      /* the pieces that needed a script are in place now: check that a jump here still lands where it should */
 /* Called by base.js when the visitor moves to another page: stop every timer this page started. */
-IB.leave=function(){dead=true;IB.board=IB.green=null;waits.forEach(clearTimeout);start.textContent=label;timers.forEach(clearInterval);watchers.forEach(function(o){o.disconnect()});removeEventListener('resize',resize);
+IB.leave=function(){dead=true;IB.green=null;waits.forEach(clearTimeout);start.textContent=label;timers.forEach(clearInterval);watchers.forEach(function(o){o.disconnect()});removeEventListener('resize',resize);
   document.removeEventListener('click',astray,true);removeEventListener('popstate',stay);removeEventListener('pagehide',stay)};
 })();

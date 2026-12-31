@@ -52,11 +52,6 @@
   ul,ol{padding-left:1.1em}
   .quests,.steps,.more ul,.tips,.cards,.tiplist,.items{padding-left:0}
   .foot{font-size:20px}
-  /* the hacking game */
-  .ways li{padding:12px 14px}
-  .words{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hacks .verdict{min-height:4em}
-  .hacks-end{justify-content:center;text-align:center}
   .footrow{flex-direction:column-reverse;align-items:stretch;gap:14px}
   .footrow nav{justify-content:center}
   .totop{justify-content:center;min-height:44px}
@@ -65,12 +60,11 @@
   .toast{left:10px;right:10px;bottom:12px;padding:10px 12px;font-size:10px;line-height:1.6;border-width:2px}
   .toast span{margin-top:4px}
 }
-/* The narrowest phones (320 wide): the wheel stays on one row, the password words keep their margin, CONTINUE? 9 stays on one line. */
+/* The narrowest phones (320 wide): the wheel stays on one row, CONTINUE? 9 stays on one line. */
 @media (max-width:350px){
   .wheel{flex-wrap:nowrap;gap:8px}
   .wheel output{min-width:0;flex:1;font-size:11px}
   .wheel button{min-width:48px}
-  .hacks .words button{font-size:10px}
   .continue h2{font-size:20px}
 }
 /* A finger needs 44 pixels whatever the width: tablets, and phones on their side, get the wide layout. */
@@ -96,8 +90,8 @@
 /* Touch screens have no hover: without this, a tapped button stays stuck in its raised pose. */
 @media (hover:none){
   .start:hover:not(:active),.go:hover:not(:active){transform:none;box-shadow:6px 6px 0 var(--shadow)}
-  :is(.coin,.scanbtn,.tip button,.vault button,.vault .mail,.hacks button,.totop):hover:not(:active){transform:none;box-shadow:none}
-  :is(.coin,.scanbtn,.tip button,.vault button,.vault .mail,.hacks button):hover{background:none;color:var(--b,var(--hot))}
+  :is(.coin,.scanbtn,.tip button,.vault button,.vault .mail,.totop):hover:not(:active){transform:none;box-shadow:none}
+  :is(.coin,.scanbtn,.tip button,.vault button,.vault .mail):hover{background:none;color:var(--b,var(--hot))}
   .tile:hover,.cards li:hover,.cats a:hover{transform:none;box-shadow:none}
 }
 @media (max-width:300px){.continue h2{font-size:20px}.title h1{font-size:21px}.continue{padding:24px 10px}}

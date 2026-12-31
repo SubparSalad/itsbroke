@@ -1,4 +1,4 @@
-/* Shared by every page: motion preference, starfield, music, page-to-page loading, the TV that switches off and on, the visitor and the hacking game's score. */
+/* Shared by every page: motion preference, starfield, music, page-to-page loading, the TV that switches off and on, and the announcements. */
 (function(){
 'use strict';
 var d=document,
@@ -170,7 +170,6 @@ IB.mail=function(subject){return 'mail'+'to:'+BOX+(subject?'?subject='+encodeURI
 function addresses(){[].forEach.call(d.querySelectorAll('a[data-mail]'),function(a){a.href=IB.mail(a.getAttribute('data-mail'));a.textContent=BOX})}
 function setupPage(){
   addresses();
-  peekSoon(5000+Math.random()*4000);
   wrap=d.querySelector('.wrap');paint();
   [].forEach.call(d.querySelectorAll('.hud nav a'),function(a){
     var p=norm(a.pathname);
@@ -198,7 +197,7 @@ function setupPage(){
     if(b.getBoundingClientRect().top>innerHeight*.94&&!b.querySelector('.cards>li,.os>div')){b.classList.add('rv');show.observe(b)}
   });
 }
-/* ---------- Announcements, the visitor and the cheat code ---------- */
+/* ---------- Announcements ---------- */
 var toast=d.createElement('p'),toastT;
 toast.className='toast';toast.setAttribute('role','status');d.body.appendChild(toast);
 function say(msg,note){
@@ -209,9 +208,7 @@ function say(msg,note){
   toastT=setTimeout(function(){tvOff(toast,function(){toast.classList.remove('on');toast.textContent='';tvClear(toast)})},Math.max(4200,toast.textContent.length*95));
 }
 IB.say=say;
-function hush(){clearTimeout(toastT);tvClear(toast);toast.classList.remove('on');toast.textContent=''}
-var HEAD='<svg viewBox="0 0 19 13" shape-rendering="crispEdges" aria-hidden="true"><path fill="#7CFF6B" d="M4 0h1v1H4zM14 0h1v1h-1zM5 1h1v1H5zM13 1h1v1h-1zM6 2h7v1H6zM4 3h11v1H4zM3 4h13v1H3zM2 5h15v5H2zM3 10h13v1H3zM4 11h11v1H4zM5 12h9v1H5z"/><path fill="#F5F0FF" d="M3 6h4v3H3zM12 6h4v3h-4z"/><path class="eye" fill="#0B0620" d="M4 7h2v2H4zM13 7h2v2h-2z"/><path fill="#0B0620" d="M8 11h3v1H8z"/></svg>',
-    /* His jokes are the hints for the Secret Level: the wheel first, the riddle once the wheel is right, then gloating. */
+var /* His jokes are the hints for the Secret Level: the wheel first, the riddle once the wheel is right, then gloating. */
     HINTS=[[
       'YOU SAW NOTHING. ESPECIALLY NOT THE CHEST IN SECRET LEVEL.',
       'HE TURNS THE WHEEL ONCE FOR EVERY DAY OF THE WEEK. SAYS IT HELPS.',
@@ -227,73 +224,13 @@ var HEAD='<svg viewBox="0 0 19 13" shape-rendering="crispEdges" aria-hidden="tru
     ],[
       'YOU ROBBED HIS CHEST. HE IS NOT MAD, JUST DISAPPOINTED.',
       'HE WANTS HIS SPACESHIP FIXED. HE HEARD YOU HAVE A DISCOUNT.'
-    ]],told=[0,0,0],
-    peek,peekT;
+    ]],told=[0,0,0];
 IB.stage=0;
-/* ---------- Attempted Hacks: five ways in, and which of them this visitor has found ----------
-   The score is kept in this tab (sessionStorage), so it survives page changes and a reload, and goes when the tab is closed. */
-var WAYS=['login','alien','cheat','tv','chest'],SAVE='itsbroke-hacks';
-function clean(){return {tries:0,login:0,alien:0,cheat:0,tv:0,chest:0}}
-function save(){try{sessionStorage.setItem(SAVE,JSON.stringify(IB.score))}catch(e){}}
-IB.score=clean();
-function load(){try{var kept=JSON.parse(sessionStorage.getItem(SAVE))||{},s=clean();for(var way in s){var v=Math.floor(+kept[way]);if(v>0&&v<1e6)s[way]=v}IB.score=s}catch(e){}}
-load();
-IB.found=function(){return WAYS.filter(function(k){return IB.score[k]>0}).length};
-IB.reset=function(){IB.score=clean();save();hush();if(IB.board)IB.board()};
-/* Count an attempt, or a way in. Returns the news to announce when it's the first time for that way in. */
-IB.bump=function(k){
-  var s=IB.score,first=k!=='tries'&&!s[k];
-  s.tries++;if(k!=='tries')s[k]++;
-  save();if(IB.board)IB.board(k,first);
-  if(!first)return '';
-  var n=IB.found();
-  return (n===5?'THAT\u2019S ALL FIVE WAYS IN. YOUR ENDING IS':'WAY IN '+n+' OF 5. YOUR SCORE IS')+(IB.board?' UNDER ATTEMPTED HACKS.':' ON THE HOME PAGE, UNDER ATTEMPTED HACKS.');
-};
 IB.hint=function(){var h=HINTS[IB.stage];return h[told[IB.stage]++%h.length]};
-function hidePeek(){clearTimeout(peekT);if(peek&&peek.parentNode)peek.parentNode.removeChild(peek);peek=null}
-function peekSoon(ms){clearTimeout(peekT);peekT=setTimeout(peekNow,ms)}
-/* He picks a panel whose top edge is on screen right now, somewhere different each time. */
-function peekNow(){
-  if(d.hidden||busy||moving||!wrap||d.querySelector('.e404')){peekSoon(6000);return}
-  hidePeek();
-  var spots=[].filter.call(d.querySelectorAll('main>section:not(.title):not(.jar),.cards>li'),function(b){
-    var r=b.getBoundingClientRect();return parseFloat(getComputedStyle(b).borderTopWidth)>1&&r.top>70&&r.top<innerHeight-60&&!(b.classList.contains('rv')&&!b.classList.contains('in'));
-  });
-  if(!spots.length){peekSoon(3000);return}
-  var b=spots[Math.floor(Math.random()*spots.length)];
-  peek=d.createElement('button');peek.type='button';peek.className='peek up'+(calm?' calm':'');peek.tabIndex=-1;peek.setAttribute('aria-hidden','true');peek.innerHTML=HEAD;
-  peek.style.setProperty('--x',Math.round(6+Math.random()*72)+'%');
-  b.classList.add('peekhost');b.appendChild(peek);
-  var me=peek;
-  me.addEventListener('click',function(){
-    if(me.classList.contains('got'))return;
-    me.classList.remove('up');me.style.visibility='visible';me.classList.add('got');say(IB.hint(),IB.bump('alien'));
-    setTimeout(function(){if(peek===me)hidePeek();peekSoon(20000)},calm?0:260);
-  });
-  clearTimeout(peekT);peekT=setTimeout(function(){hidePeek();peekSoon(14000+Math.random()*12000)},4700);
-}
-/* Up up down down left right left right B A. On a phone: five quick taps on the arcade cabinet's control panel. */
-var CODE='ArrowUp ArrowUp ArrowDown ArrowDown ArrowLeft ArrowRight ArrowLeft ArrowRight b a'.split(' '),keyAt=0,taps=0,tapT;
+/* The chest switches the green screen on and off. */
 function cheat(){var on=d.documentElement.classList.toggle('cheat');if(IB.green)IB.green(on);return on}
 IB.cheat=cheat;
-/* The chest switches the green screen on too. If the code's first use then switches it off, "CHEAT OFF" would sit oddly beside "WAY IN". */
-function code(){var on=cheat(),news=IB.bump('cheat');say(on?'CHEAT ACTIVATED: GREEN SCREEN MODE':news?'CHEAT CODE ACCEPTED. BACK TO COLOR.':'CHEAT OFF. BACK TO COLOR.',news)}
-d.addEventListener('keydown',function(e){
-  /* Typing somewhere, a shortcut such as Ctrl+B, or a key held down until it repeats: none of those is the code, or a grab. */
-  var at=e.target;
-  if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||(at&&(at.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(at.tagName))))return;
-  var k=e.key&&e.key.length===1?e.key.toLowerCase():e.key;
-  keyAt=k===CODE[keyAt]?keyAt+1:(k===CODE[0]?(keyAt===2?2:1):0);
-  if(keyAt===CODE.length){keyAt=0;code()}
-  if(k==='g'&&peek)peek.click();      /* G for grab: catching him without a mouse */
-});
-d.addEventListener('click',function(e){
-  if(!e.target.closest||!e.target.closest('.deck'))return;
-  clearTimeout(tapT);tapT=setTimeout(function(){taps=0},1500);
-  if(++taps===5){taps=0;code()}
-});
 function leavePage(){
-  hidePeek();
   if(IB.leave){try{IB.leave()}catch(e){}IB.leave=null}
   if(rest)rest.disconnect();if(show)show.disconnect();rest=show=null;
 }
@@ -314,7 +251,7 @@ function settle(){
 function cut(move,done,key){
   if(moving)return;
   if(busy){queued=key!==doing?function(){cut(move,done,key)}:null;return}
-  hidePeek();busy=true;doing=key;kept=null;
+  busy=true;doing=key;kept=null;
   var w=wrap;
   tvOff(w,function(){move();settle();tvOn(w,function(){settle();busy=false;if(done)done();catchUp()})});
 }
@@ -377,7 +314,7 @@ function go(href,push,was,a,dark){
   if(busy){if(push)queued=function(){go(href,push,was,a)};return}
   moving=true;kept=null;
   var from=location.href,u=new URL(href,from),old=wrap,fresh=null,cur=d.querySelector('link[rel="stylesheet"]');
-  hidePeek();d.documentElement.classList.add('moving');
+  d.documentElement.classList.add('moving');
   /* The old page switches off while the next one is fetched. (dark: it already has.) */
   var out=dark?Promise.resolve():new Promise(function(ok){tvOff(old,ok)});
   var page=fetch(u.href,limit(10000)).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(text){
@@ -456,7 +393,6 @@ addEventListener('pageshow',function(e){
   if(!e.persisted)return;
   if(wrap)tvClear(wrap);
   d.documentElement.classList.remove('moving');moving=busy=late=false;queued=null;
-  load();if(IB.board)IB.board();
 });
 d.addEventListener('click',function(e){
   if(e.defaultPrevented||e.button)return;

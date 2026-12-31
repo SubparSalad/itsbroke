@@ -26,7 +26,7 @@ Plain HTML, CSS and JavaScript, with no framework. Visits are counted by Cloudfl
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The home page: services, pro tips, the Attempted Hacks game, how a job works, tip jar and contact. |
+| `index.html` | The home page: services, pro tips, how a job works, tip jar and contact. |
 | `tips/` | All 1,000 pro tips on one page, grouped by topic. |
 | `guides/` | An index and 40 how-to guides in ten categories, one folder each. Most have separate Windows, Mac and Linux steps. |
 | `pricing/` | Draft price list. Not linked or indexed yet. |
