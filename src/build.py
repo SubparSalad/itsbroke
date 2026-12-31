@@ -101,7 +101,7 @@ def footer(root):
   <p>{life(root)}&copy; 2026 Hooked &amp; Loaded LLC. All rights reserved. It&rsquo;s Broke is a service of Hooked &amp; Loaded LLC, North Dakota.</p>
 </footer>"""
 SITE = "https://itsbroke.wtf/"
-UPDATED = "2026-12-30"      # goes in the sitemap and the guides' data: change it when the words change
+UPDATED = "2026-12-31"      # goes in the sitemap and the guides' data: change it when the words change
 def ld(data): return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>\n"
 def share(path, title, desc, about):
     """The page's one true address, what a shared link shows, and the same facts in the form search engines read."""
@@ -446,7 +446,7 @@ T = [("USING THIS SITE", ["Read it, share it, link to it. It's free.",
         "Product and company names mentioned here are trademarks of their owners. It's Broke is independent and isn't affiliated with or endorsed by any of them."]),
      ("LINKS", ["Links that lead to other sites aren't endorsements. Those sites have their own terms and privacy policies."]),
      ("CHANGES", ["If these terms change, the date at the top changes with them. Questions go to the address on the front page."])]
-tb = ['<section><h1>TERMS OF SERVICE</h1><p class="lede">Last updated December 30, 2026. The short, plain version of the rules for using this website.</p></section>']
+tb = ['<section><h1>TERMS OF SERVICE</h1><p class="lede">Last updated December 31, 2026. The short, plain version of the rules for using this website.</p></section>']
 for name, items in T:
     tb.append(f"<section>\n<h2>{name}</h2>\n<ul>\n" + "\n".join(f"  <li>{typo(i)}</li>" for i in items) + "\n</ul>\n</section>")
 tb.append('<section>\n<h2>PRIVACY</h2>\n<p>What this site does and doesn&rsquo;t collect is on the <a href="../privacy/">privacy page</a>.</p>\n</section>')
