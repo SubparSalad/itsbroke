@@ -2,11 +2,6 @@
 
 What changed, in plain language. The technical list is in [CHANGELOG.md](CHANGELOG.md).
 
-## PATCH 3.6 "THE CAFE"
-
-- New page: the café. Look around the workshop and see which projects are on the bench and which AI agents are on them.
-- The front page has a door to it.
-
 ## PATCH 3.4.1
 
 - Visits are counted now, without cookies. The privacy page says exactly what that means.

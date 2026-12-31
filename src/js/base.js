@@ -319,7 +319,7 @@ function go(href,push,y,back){
   var page=fetch(u.href).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(text){
     var doc=new DOMParser().parseFromString(text,'text/html'),nw=doc.querySelector('.wrap'),
         css=abs(doc,'link[rel="stylesheet"]','href',u),homejs=abs(doc,'script[src*="assets/home.js"]','src',u);
-    if(!nw||!css||!cur||nw.querySelector('[data-full-load]')||old.querySelector('[data-full-load]'))throw 0;
+    if(!nw||!css||!cur)throw 0;
     var got={doc:doc,nw:nw,homejs:homejs};
     if(cur.href===css)return got;
     /* the other kind of page has its own stylesheet: fetch it switched off, then switch over in one step */

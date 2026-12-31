@@ -239,6 +239,3 @@ a.coin:hover{background:var(--coin);color:var(--screen)}
 .vault #ask:hover{background:var(--oneup);border-color:var(--oneup);color:var(--ink)}
 @media (max-width:640px){.vault #ask{width:100%}.wheel{align-self:stretch;justify-content:space-between}}
 .loot h4:focus{outline:none}
-/* the pointer to the cafe page */
-.openhouse{border-color:var(--oneup)}
-.openhouse .start{align-self:flex-start}

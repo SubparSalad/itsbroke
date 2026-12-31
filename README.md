@@ -28,7 +28,6 @@ Plain HTML, CSS and JavaScript, with no framework. Visits are counted by Cloudfl
 | `index.html` | The home page: services, pro tips, how a job works, tip jar and contact. |
 | `tips/` | All 1,000 pro tips on one page, grouped by topic. |
 | `guides/` | An index and 40 how-to guides in ten categories, one folder each. Most have separate Windows, Mac and Linux steps. |
-| `cafe/` | A read-only view of current projects and the AI agents on them. Three.js loads on this page only. |
 | `pricing/` | Draft price list. Not linked or indexed yet. |
 | `privacy/`, `terms/` | Privacy policy and website terms. |
 | `404.html` | The page visitors see for a missing address. |
