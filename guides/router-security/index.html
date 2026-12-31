@@ -2,11 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js 'sha256-cvlem2Rlcb+inScVb7910PMAU98gRDEfAIUVUKXOWd4='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lock down your router | It's Broke</title>
 <meta name="description" content="Ten minutes of router settings that keep strangers out of your home network, and how to tell when a router is too old to trust.">
+<link rel="canonical" href="https://itsbroke.wtf/guides/router-security/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="It's Broke">
+<meta property="og:title" content="Lock down your router">
+<meta property="og:description" content="Ten minutes of router settings that keep strangers out of your home network, and how to tell when a router is too old to trust.">
+<meta property="og:url" content="https://itsbroke.wtf/guides/router-security/">
+<meta property="og:image" content="https://itsbroke.wtf/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="It's Broke: game over for broken tech.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"It's Broke","item":"https://itsbroke.wtf/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://itsbroke.wtf/guides/"},{"@type":"ListItem","position":3,"name":"Lock down your router","item":"https://itsbroke.wtf/guides/router-security/"}]},{"@type":"TechArticle","headline":"Lock down your router","description":"Ten minutes of router settings that keep strangers out of your home network, and how to tell when a router is too old to trust.","articleSection":"Security","dateModified":"2026-12-30","inLanguage":"en-US","mainEntityOfPage":"https://itsbroke.wtf/guides/router-security/","image":"https://itsbroke.wtf/og.png","author":{"@type":"Organization","@id":"https://itsbroke.wtf/#business","name":"It's Broke","url":"https://itsbroke.wtf/","logo":"https://itsbroke.wtf/icon-512.png"},"publisher":{"@type":"Organization","@id":"https://itsbroke.wtf/#business","name":"It's Broke","url":"https://itsbroke.wtf/","logo":"https://itsbroke.wtf/icon-512.png"}}]}</script>
 <link rel="icon" href="../../favicon.ico?v=2" sizes="any">
 <link rel="icon" href="../../favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=2">
@@ -14,8 +26,9 @@
 <meta name="theme-color" content="#140B2E">
 <link rel="preload" href="../../assets/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=dad6832a">
-<script src="../../assets/site.js?v=a22419af" defer></script>
+<link rel="stylesheet" href="../../assets/site.css?v=2c243933">
+<script>document.documentElement.className="js"</script>
+<script src="../../assets/site.js?v=91dd15bd" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -68,7 +81,38 @@
   <li>A factory reset puts the sticker password back. Do that with any used router, then start at step 1.</li>
 </ul>
 </section>
-<section class="more-help"><h2>CONTINUE?</h2><p>Rather hand it off? That&rsquo;s what I&rsquo;m here for.</p><a class="go" href="../../#continue">START A JOB</a></section>
+<section>
+<h2>CAN&#x27;T GET IN AT ALL?</h2>
+<ol>
+  <li>Find the router’s address. On Windows, open a terminal, run <code>ipconfig</code> and look for Default Gateway. On a phone, look in the Wi-Fi network’s details for Router or Gateway.</li>
+  <li>Type that in a browser, on a device that’s joined to the network.</li>
+  <li>Nobody knows the password? Hold the small reset button for ten seconds with a paper clip. Everything goes back to the sticker, so have ten minutes to set it up again. Give it the old Wi-Fi name and password, and your gadgets will come back by themselves.</li>
+</ol>
+</section>
+<section>
+<h2>SIGNS THAT SOMEBODY&#x27;S BEEN IN THERE</h2>
+<ul>
+  <li>The admin password doesn’t work, and you didn’t change it.</li>
+  <li>The DNS settings point somewhere you’ve never heard of. That sends you to fake sites. They should say automatic, or a name you chose.</li>
+  <li>Websites that you know send you somewhere odd, on every device in the house.</li>
+  <li>Port forwarding rules you didn’t make.</li>
+</ul>
+<p>Reset it, update it, set new passwords, then check your computers.</p>
+</section>
+<section>
+<h2>ONE MORE SWITCH: UPNP</h2>
+<p>It lets devices open doors in the router without asking. Game consoles like it. If nobody games online, turn it off. If they do, leave it on, and look at the list of open ports now and then.</p>
+</section>
+<section>
+<h2>MORE IN SECURITY</h2>
+<ul class="cards">
+  <li><a href="../spot-ai-fakes/">SPOT AI FAKES AND CLONED VOICES</a><p>How scammers use AI to fake voices, videos, photos and stores, and the one habit that beats all of it.</p></li>
+  <li><a href="../passwords-2fa/">PASSWORDS, PASSKEYS AND TWO-STEP LOGIN</a><p>How password managers, passkeys and two-step login fit together, which accounts to fix first and how each system stores them.</p></li>
+  <li><a href="../updates-encryption/">KEEP IT PATCHED AND LOCK THE DISK</a><p>How to keep Windows, macOS and Linux updated, what to do about Windows 10, and how to turn on disk encryption without locking yourself out.</p></li>
+  <li><a href="../backups/">BACK UP YOUR COMPUTER BEFORE YOU NEED TO</a><p>The 3-2-1 backup rule in plain language, and the built-in backup tools on Windows, Mac and Linux.</p></li>
+</ul>
+</section>
+<section class="continue"><div class="say"><h2>CONTINUE? <span class="count" aria-hidden="true">9</span></h2><p>Rather hand it off? That&rsquo;s what I&rsquo;m here for.</p><a class="go" href="../../#continue">START A JOB</a></div></section>
 </main>
 <footer class="foot">
   <div class="footrow">

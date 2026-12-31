@@ -1,13 +1,4 @@
-:root{color-scheme:dark;--screen:#140B2E;--panel:#1B1040;--ink:#0B0620;--text:#F5F0FF;--dim:#C9BFEA;--coin:#FFE14D;--hot:#FF6FB5;--shadow:#D6257F;--cyan:#3DE8FF;--oneup:#7CFF6B;--pixel:"Press Start 2P","Courier New",monospace;--term:VT323,"Courier New",monospace}
-*{box-sizing:border-box}
-body{margin:0;background:var(--screen);color:var(--text);font:400 26px/1.3 var(--term);font-variant-ligatures:none}
-h1,h2,h3{font-family:var(--pixel);font-weight:400;margin:0}
-p{margin:0}
-a{color:var(--cyan)}
-a:hover{color:#fff}
-:focus-visible{outline:3px solid var(--coin);outline-offset:4px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 24px 48px;display:flex;flex-direction:column;gap:36px}
-h1{font-size:clamp(20px,4.6vw,46px);line-height:1.4;color:var(--coin);text-shadow:4px 4px 0 var(--shadow)}
+/* The inner pages: guides, tips, prices, privacy, terms and the 404. */
 .lede{max-width:56ch}
 section{display:flex;flex-direction:column;gap:12px}
 h2{font-size:15px;line-height:1.8;color:var(--oneup)}
@@ -19,8 +10,6 @@ ul,ol{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
 .cards li{border:3px solid var(--cyan);background:var(--panel);padding:16px 18px;display:flex;flex-direction:column;gap:6px}
 .cards a{font:400 14px/1.7 var(--pixel);color:var(--coin);text-decoration:none}
 .cards a:hover{color:#fff}
-.go{align-self:flex-start;font:400 14px/1.4 var(--pixel);background:var(--coin);color:var(--screen);text-decoration:none;padding:14px 20px;box-shadow:6px 6px 0 var(--shadow)}
-.go:hover{color:var(--screen);background:#FFEC85}
 h3{font-size:13px;line-height:1.8;color:var(--cyan)}
 code{font:400 .68em/1.5 ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;background:var(--ink);border:1px solid #3B2A72;padding:2px 6px;overflow-wrap:anywhere;color:#EDE8FF}
 .meta{display:flex;flex-wrap:wrap;gap:2px 18px;font:400 11px/1.8 var(--pixel);color:var(--hot)}
@@ -31,26 +20,21 @@ code{font:400 .68em/1.5 ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,"D
 .cats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 @media (min-width:760px){.cats{grid-template-columns:repeat(4,1fr)}}
 .cats a{display:flex;align-items:center;justify-content:space-between;gap:10px;font:400 10px/1.6 var(--pixel);text-decoration:none;color:var(--cyan);background:var(--panel);border:2px solid currentColor;padding:12px 10px;transition:transform .1s steps(2),box-shadow .1s steps(2)}
+.cats a{position:relative}
 .cats a:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--shadow)}
-.cats span{font-size:10px;opacity:.75}
+.cats a:hover::after{content:"";position:absolute;inset:-2px -4px -4px -2px}      /* the edge it lifted away from stays part of it: see the buttons in base.css */
+.cats span{font-size:10px}
 .os{display:flex;flex-direction:column;gap:22px}
-.os>div{display:flex;flex-direction:column;gap:10px;border-left:4px solid var(--cyan);padding:2px 0 2px 18px;scroll-margin-top:16px}
+.os>div{display:flex;flex-direction:column;gap:10px;border-left:4px solid var(--cyan);padding:2px 0 2px 18px;}
 .os>div:nth-child(2){border-color:var(--hot)}
 .os>div:nth-child(3){border-color:var(--oneup)}
 .os>div:nth-child(2) h3{color:var(--hot)}
 .os>div:nth-child(3) h3{color:var(--oneup)}
-section[id]{scroll-margin-top:16px}
-@media (min-width:700px){.cards.two{display:grid;grid-template-columns:1fr 1fr}}
-.foot{display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:10px;font-size:22px;color:var(--dim);border-top:2px solid #3B2A72;padding-top:22px}
-.foot nav{display:flex;flex-wrap:wrap;gap:6px 22px}
-.foot a{color:var(--dim)}
-.foot a:hover{color:#fff}
 
 /* pricing and privacy */
 .draft{border:3px dashed var(--coin);padding:14px 18px;font:400 12px/1.8 var(--pixel);color:var(--coin)}
 .updated{color:var(--dim)}
-.shop{border:4px solid var(--cyan);background:var(--panel);padding:clamp(18px,4vw,32px);display:flex;flex-direction:column;gap:14px}
-.shop h2{font-size:clamp(16px,2.4vw,22px);line-height:1.5;color:var(--coin)}
+.shop{border-color:var(--cyan);gap:14px}
 .items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
 .items li{display:grid;grid-template-columns:1fr auto;gap:4px 24px;align-items:baseline;padding:12px 0;border-top:2px solid #3B2A72}
 .items li:first-child{border-top:0}
@@ -60,39 +44,30 @@ section[id]{scroll-margin-top:16px}
 @media (max-width:520px){.items li{grid-template-columns:1fr}.items .price{text-align:left}}
 
 /* ---------- panels: inner pages are built from the same bordered boxes as the home page ---------- */
-main>section:first-of-type{padding:clamp(12px,3vw,32px) 0 4px;gap:16px;animation:crt .6s cubic-bezier(.2,.8,.2,1) both}
-@keyframes crt{0%{transform:scale(.3,.006);filter:brightness(5)}35%{transform:scale(1,.006);filter:brightness(5)}100%{transform:none;filter:none}}
-main>section:not(:first-of-type):not(:has(>.cards)):not(.shop){border:4px solid #4A3790;background:var(--panel);padding:clamp(18px,4vw,32px);transition:border-color .12s steps(3)}
-main>section:not(:first-of-type):not(:has(>.cards)):not(.shop):hover{border-color:var(--cyan)}
-main>section>h2{font-size:clamp(14px,2vw,18px);line-height:1.6;color:var(--coin)}
+main>section:first-of-type{padding:clamp(12px,3vw,32px) 0 4px;gap:16px}
+:where(main>section:not(:first-of-type):not(:has(>.cards)):not(.continue)){border:var(--edge) solid #4A3790;background:var(--panel);padding:var(--pad);transition:border-color .12s steps(3)}
+:where(main>section:not(:first-of-type):not(:has(>.cards)):not(.continue)):hover{border-color:var(--cyan)}
 main>section:has(>.cards)>h2{color:var(--oneup)}
 .wrap p,.wrap li{max-width:76ch}
-.wrap .tiplist li,.wrap .cards li,.wrap .items li{max-width:none}
-main>section.more-help.more-help{border-color:var(--coin);gap:16px}
-.more-help h2::after{content:" 9";color:var(--hot);animation:blink 1s steps(1) infinite}
+.wrap .tiplist li,.wrap .cards li,.wrap .items li,.wrap .foot p,.wrap .draft{max-width:none}
 @media (min-width:860px){.cards{display:grid;grid-template-columns:1fr 1fr}}
-.cards a::before{content:"> ";color:var(--hot)}
+/* the second form tells a screen reader the mark isn't part of the link's name; a browser that doesn't know it keeps the first */
+.cards a::before{content:"> ";content:"> " / "";color:var(--hot)}
 .cards li:hover a::before{animation:blink .5s steps(1) infinite}
 
 /* ---------- motion: small, stepped, and mostly in answer to the pointer ---------- */
-html{scroll-behavior:smooth}
-body{position:relative}
-body::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) 3px,rgba(0,0,0,.18) 3px,rgba(0,0,0,.18) 4px)}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){
-  h1{background:repeating-linear-gradient(to bottom,#FFE14D 0 16px,#FFC53D 16px 24px,#FF9A4D 24px 32px,#FF6FB5 32px 40px,#FF9A4D 40px 48px,#FFC53D 48px 56px);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(clamp(2px,.45vw,4px) clamp(2px,.45vw,4px) 0 var(--shadow));animation:raster 2.8s steps(14) infinite}
-}
-@keyframes raster{to{background-position:0 56px}}
 .cards li{position:relative;transition:transform .1s steps(2),box-shadow .1s steps(2),border-color .1s steps(2)}
-.cards li:hover,.cards li:focus-within{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--shadow);border-color:var(--coin)}
+.cards li:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--shadow);border-color:var(--coin)}
+/* The same lift when the keyboard is on the card's link. Not for every focus: Back puts the focus on the link a visitor left by, and a mouse user's card would stay raised. */
+.cards li:has(a:focus-visible){transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--shadow);border-color:var(--coin)}
+/* browsers from before :has() still lift the card for the keyboard */
+@supports not selector(:has(a)){.cards li:focus-within{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--shadow);border-color:var(--coin)}}
 .cards a::after{content:"";position:absolute;inset:0}
-.go{transition:transform .08s steps(2),box-shadow .08s steps(2)}
-.go:active{transform:translate(6px,6px);box-shadow:0 0 0 var(--shadow)}
+.cards li:hover a::after{inset:0 -6px -6px 0}      /* covers the edge the card lifted away from, so it doesn't flicker under a pointer resting there */
 .tiplist li{transition:padding-left .1s steps(2),color .1s steps(2)}
 .tiplist li:hover{padding-left:10px;color:var(--coin)}
 .jump a{transition:color .1s steps(2)}
 .jump a:hover{color:var(--coin)}
-.os>div:target{animation:hit 1s steps(1)}
-@keyframes hit{0%,40%{background:rgba(61,232,255,.16)}20%,60%,100%{background:none}}
 /* 404: the alien who isn't there */
 .e404{align-items:center;text-align:center;gap:20px}
 .hideout{width:min(560px,100%);height:auto;overflow:hidden}
@@ -107,14 +82,19 @@ body::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
 @keyframes freeze{50%{transform:translateX(1px)}}
 .scan{font:400 13px/1.8 var(--pixel);color:var(--oneup);min-height:3.6em}
 .acts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:20px}
-.scanbtn{font:400 14px/1.4 var(--pixel);background:none;color:var(--hot);border:3px solid var(--hot);padding:12px 18px;cursor:pointer}
-.scanbtn:hover{background:var(--hot);color:var(--ink)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 li a,p a{overflow-wrap:anywhere}
 
 @media (max-width:640px){.jump>span{grid-column:1/-1}}
 
+/* words to copy, as opposed to code: these wrap */
+pre.words code{white-space:pre-wrap;overflow-wrap:anywhere}
 pre{max-width:100%;overflow-x:auto;margin:0;padding:16px 18px;color:#7CFF6B;background:#0B0620;border:2px solid #4A3790}
 pre code{display:block;padding:0;border:0;background:none;color:inherit;font-size:18px;line-height:1.5;white-space:pre}
 @media (max-width:640px){pre{padding:12px}pre code{font-size:15px}}
+/* On paper nothing scrolls sideways, so long lines of code wrap instead of running off the sheet. The CONTINUE box is only a button, and goes. */
+@media print{
+  pre{overflow:visible}
+  pre,pre code{white-space:pre-wrap;overflow-wrap:anywhere}
+  .continue{display:none}
+}

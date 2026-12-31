@@ -8,6 +8,7 @@ Every release is kept as a branch, so any version can be browsed or downloaded a
 
 | Version | Branch |
 | --- | --- |
+| 3.7.0 | `backup/v3.7.0` |
 | 3.4.1 | `backup/v3.4.1` |
 | 3.4.0 | `backup/v3.4.0` |
 | 3.3.0 | `backup/v3.3.0` |
@@ -27,6 +28,39 @@ Every release is kept as a branch, so any version can be browsed or downloaded a
 | 1.0.0 | `backup/v1.0.0` |
 
 The older `v1-backup` and `v2-backup` branches are the same as `backup/v1.1.0` and `backup/v2.5.0`.
+
+## [3.7.0] - 2026-12-31
+
+Follows 3.4.1. The numbers 3.5 and 3.6 were used for work that was never released or was taken back out.
+
+### Added
+- Attempted Hacks, a game on the home page: five pretend ways to break in (guess the login, catch the alien, the cheat code, whack the TV, open the treasure chest), a light for each, an ending and START OVER. The score stays in the browser tab and is never sent anywhere; the privacy page says so. G grabs the alien from the keyboard.
+- Words-to-copy boxes in guides (`> ` lines): text meant to be copied wraps instead of scrolling sideways.
+- The build checks itself: every line of every guide must appear on its page, and every page has exactly one `h1`.
+- `RELEASING.md`, the steps for a release, and `src/release.py`, which puts a release together and checks it.
+
+### Changed
+- One animation everywhere: the old TV switching off and on, which BACK TO TOP always had, now plays for page changes, jumps within a page, Back and Forward, quest windows and the first screen. The warp and slide effects are gone.
+- Shared styles for headings, buttons, the CONTINUE box and the footer, so every page matches. Every page ends with the same CONTINUE box.
+- Jumps land with the heading in view, including after fonts load and on Back and Forward.
+- Tips and guides re-read: 41 tips and about 170 guide lines reworded. Tips that disagreed with guides now agree. Facts brought up to date: Gmail pulling mail by POP ends January 2027, Netflix casting, Windows 10 extended updates, Apple Business and the PlayStation reset steps. American phrasing throughout, and examples use a made-up town.
+- The terms page no longer mentions ads. The privacy page says there are none.
+- Text contrast raised where it was low. Buttons keep their shape in Windows high-contrast mode.
+
+### Fixed
+- Text after the last Windows, Mac or Linux block of a guide was left off the page.
+- Keyboard: after a page change, focus lands on the part you asked for (START A JOB on a guide went to the logo). Back returns to the link you came from. The cheat code ignores Ctrl, Alt and held keys.
+- Back and Forward return to where you were instead of the top. A page change that fails no longer leaves LOADING on screen forever, and a click during a jump is no longer lost.
+- The game: the score was stale after coming Back, START OVER with the chest open made the ending unreachable, and two password sets could not always be solved from the clues.
+- START A JOB no longer drags you to the form if you tapped something else first.
+- Printing a guide: long code wraps, and the menu, music button and toast stay off the paper.
+- Buttons and tiles no longer flicker when the pointer sits on their bottom edge.
+- Screen readers: no announcements on arrival, and finding the fifth way in is announced.
+- Phones: opening the treasure chest scrolls the code into view instead of leaving it above the screen. Back to the home page lands where you left it, not a few hundred pixels short. Announcements are smaller. At 320 pixels wide the cipher wheel stays on one row and CONTINUE? 9 on one line.
+- A phone on its side, and tablets: the headline and START A JOB are on the first screen, and menu and footer links are 44 pixels tall for a finger.
+- Older iPhones (before iOS 16): a page that never answers no longer leaves a blank screen with dead links. It is given up on after ten seconds and loaded the ordinary way.
+- Back pressed while another page is loading returns to the page you were on as it was, game included.
+- Reduced motion: LOADING on a slow page sits in a box of its own instead of on top of the text.
 
 ## [3.4.1] - 2026-12-30
 

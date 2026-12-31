@@ -92,7 +92,7 @@ The first layer is everything. In printing and in pancakes.
 If the print looks like spaghetti, it’s spaghetti. Start over.
 AI is confident, not correct. Check its homework.
 Don’t paste your passwords into a chatbot.
-A good question beats a fancy subscription.
+With AI, a good question beats a fancy subscription.
 Plants don’t need Wi-Fi. They need you to stop overwatering.
 Hot glass looks exactly like cold glass. Ask me how I know.
 Half of tech support is “is it plugged in.” The rest is swearing.
@@ -121,7 +121,7 @@ A wooden toothpick cleans a charging port. Gently. Powered off.
 Wireless charging through a thick case is a warm coaster.
 Charging under your pillow cooks the phone. Maybe the pillow.
 A phone left in a freezing truck sulks until it warms up.
-Cold phone, warm house: give it a minute before charging.
+Cold phone, warm house: let it warm up before charging.
 Speaker sounds muffled? It’s full of pocket.
 Can’t hear callers? Clean the earpiece before blaming the carrier.
 Bluetooth acting up? Forget the device and pair it again.
@@ -131,13 +131,13 @@ Storage full? It’s 400 screenshots of nothing.
 Clear out the group chat videos. All six gigabytes.
 Your photos are backed up, right? Right?
 Cloud backup takes two minutes to turn on. Regret takes years.
-Know your Apple ID password before the phone breaks, not after.
+Know your Apple Account password before the phone breaks, not after.
 A phone locked to someone else’s account is a paperweight.
 Buying used? Make sure it isn’t locked, blacklisted or stolen.
 Phones too cheap to be real are too cheap to be real.
 That refurbished phone has a past. Ask about battery health.
 Sign out and wipe it before you sell it. In that order.
-Factory reset before handing a phone to anyone. Anyone.
+Selling or giving away a phone? Factory reset it first. Every time.
 A PIN of 1234 protects you from nobody.
 Your lock screen shows message previews to the whole bar.
 Apps don’t need your location “always.” Most don’t need it at all.
@@ -233,7 +233,7 @@ One-app lock keeps little fingers where they belong.
 Old chargers aren’t trash. Swollen power banks are hazards.
 A power bank left in a hot car is a science experiment.
 Cheap power banks lie about capacity. All of them.
-Car charger buzzing through the radio? Cheap charger. Bin it.
+Car charger buzzing through the radio? Cheap charger. Toss it.
 A vent phone mount blocks your heat in January. Choose wisely.
 Car screen acting up? Try a better cable before blaming the car.
 Phone-to-car connection drops? It’s the cable. It’s always the cable.
@@ -247,19 +247,19 @@ Bring the charger and the passcode. I need both.
 I can’t unlock a phone you don’t own. Don’t ask.
 If the phone works fine, stop reading tips and go outside.
 A PC that won’t turn on: check the switch on the back first.
-The power strip has a switch too. It’s off.
+Nothing turns on? The power strip has a switch too. It’s off.
 No picture? The monitor is on the wrong input.
 One beep is fine. Eight beeps is a conversation.
 Motherboard lights aren’t decoration. The red one means something.
 Standoffs go under the motherboard. Skip them and it shorts.
-The back plate goes in first. Everyone forgets once.
+Building a PC? The back plate goes in first. Everyone forgets once.
 Peel the plastic off the cooler before installing it. Please.
 The CPU only fits one way. Force is not a strategy.
 Bent pins are fixable with patience and bad language.
 More thermal paste is not more cooling.
 Old thermal paste turns to chalk. Chalk doesn’t cool.
 Fans have arrows. The arrows mean airflow, not vibes.
-Front in, back out. Air has to go somewhere.
+PC fans: front in, back out. Air has to go somewhere.
 Every fan blowing out makes a vacuum. Dust loves a vacuum.
 A case with a solid glass front is a greenhouse.
 Zip ties are cheaper than regret.
@@ -292,12 +292,12 @@ Carry a laptop by the base, not the screen.
 Lines on the laptop screen after a drop? That’s the panel.
 Works on an external monitor? The screen died, not the laptop.
 Hinge crunching? Stop opening it from one corner.
-Spilled on the laptop? Power off, unplug, flip it. Then call.
+Spilled on the laptop? Unplug it, power off, flip it. Then call.
 Sticky keys after soda are forever unless someone cleans them.
 A keyboard holds more crumbs than a toaster.
 Turn the keyboard over and shake. Marvel. Feel shame.
 A laptop battery at 40% health lasts as long as a sneeze.
-Leaving a laptop plugged in is fine. Leaving it hot is not.
+Laptop always plugged in? Turn on the charge limit, and keep it cool.
 Wrong-wattage charger: slow charge, no charge or drama.
 Barrel plugs all look alike. They are not alike.
 USB-C charges everything, except when it doesn’t.
@@ -383,9 +383,9 @@ Buy the monitor for your graphics card, not your dreams.
 Last year’s parts on sale beat this year’s at full price.
 Don’t pre-order hardware. Reviews exist for a reason.
 Keep the box for 30 days. Returns go easier with boxes.
-Register the warranty. Future you will lose the receipt.
+Photograph the receipt. That’s your warranty.
 Open-box deals are great. Test them the day they arrive.
-Windows 10 support ended. Limping along has a cost.
+Windows 10 still gets free updates until October 2027. If you enroll.
 Your old PC can run Linux. It may even enjoy it.
 Chromebooks expire. Check the update date before buying used.
 A Mac is still a computer. It still needs backups.
@@ -400,7 +400,7 @@ Change the router’s admin password. “admin” is not a secret.
 Wi-Fi password taped to the router is fine. Bank password isn’t.
 Guest network for guests. And for the smart fridge.
 Smart bulbs don’t need to share a network with your taxes.
-Unplug the router for 30 seconds. Ten isn’t enough. Count.
+Unplug the router for a full minute. Ten seconds isn’t enough. Count.
 Restarting the router monthly is just hygiene.
 Routers get old. Six years is a good run.
 A new router won’t fix slow internet you’re not paying for.
@@ -420,14 +420,14 @@ The broken clip on the plug is why it keeps falling out.
 A $20 network switch adds ports. No setup. Plug and forget.
 The modem and the router are different boxes. Sometimes one box.
 Lights on the modem mean things. Red is never good.
-Blinking orange on the modem means call the provider, not me.
+Modem lights still wrong after a restart? Call the provider, not me.
 If the whole street is down, I can’t fix the street.
 Rural internet has more options than it did last year. Ask.
 A satellite dish under a tree is a tree-shaped outage.
 Snow on the dish? That’s your outage.
 Fixed wireless needs line of sight. The grain bin is in the way.
 Data caps are real. The 4K stream ate yours.
-The kids’ tablet updates ate the rest.
+Out of data already? The kids’ tablet updates ate it.
 Schedule big downloads overnight. The internet’s empty at 3 a.m.
 Somebody on your Wi-Fi? Change the password. Solved.
 The neighbor’s kid has had your password since 2019.
@@ -490,7 +490,7 @@ The login alert you ignored was the important one.
 Check the link before you click. Hover. Read. Squint.
 “paypa1.com” is not PayPal.
 The padlock means encrypted, not honest.
-Typos in the email are a clue. So is “Dear Customer.”
+Good spelling proves nothing. Check what it asks and where it goes.
 Invoice for something you didn’t buy? Don’t call the number on it.
 Weird attachment from a friend? Text them first.
 Your friend “selling a couch” got hacked.
@@ -510,8 +510,8 @@ Your kid’s name, school and birthday don’t need to be public.
 Check your privacy settings yearly. They move them on purpose.
 Search your own name. Then start deleting.
 Data brokers sell your address for pocket change. Opt out.
-Freeze your credit. It’s free and takes ten minutes.
-Check your credit report yearly. Also free.
+Freeze your credit. It’s free and takes half an hour.
+Check your credit reports. They’re free every week.
 A breach notice isn’t junk mail. Change that password.
 Old accounts you forgot still have your data. Close them.
 Shred mail with your name on it. Dumpster diving is real.
@@ -526,7 +526,7 @@ Use a credit card online, not debit. Better protection.
 If the site looks like 2004, don’t type your card number.
 A brand-new store with a too-good deal is the bait.
 Check the address bar on the checkout page. Every time.
-“Your package is being held” texts go straight in the bin.
+“Your package is being held” texts go straight in the trash.
 Report scam texts, then delete. Don’t reply to strangers.
 Robocall says press 1? Press nothing. Hang up.
 Teach your parents the gift card rule. Then teach it again.
@@ -541,8 +541,8 @@ Fan getting louder over the months is dust, not age.
 Yanking the HDMI cable sideways kills the port.
 Unplug the cables before moving a console. Ports aren’t handles.
 No signal? Try another HDMI cable before you cry.
-Then another TV port. Then you may cry.
-A console that beeps and shuts off is overheating.
+New HDMI cable, still no picture? Try another TV port. Then you may cry.
+A console that quits an hour into every game is usually overheating.
 Disc won’t read? Clean it with a soft cloth, center out.
 Wiping in circles is how you scratch a disc. Go straight out.
 Toothpaste doesn’t fix discs. It fixes teeth.
@@ -565,10 +565,10 @@ Joy-Con drift is a design problem, not a you problem.
 Magnetic sticks don’t wear the same way. Worth the upgrade.
 Air under the stick cap is a band-aid. Sometimes a good one.
 Controller won’t sync? Plug it in with a cable first.
-The pinhole on the back of the controller is a reset button.
+The pinhole on the back of a PlayStation controller is a reset button.
 Some USB cables only charge. They lie by omission.
 Rage-throwing a controller is a $70 decision.
-The wall did not start it.
+Threw the controller? The wall did not start it.
 Sticky buttons are soda, chips or both.
 Wash your hands before gaming. Controllers are petri dishes.
 Controller dying fast? The battery is replaceable.
@@ -618,7 +618,7 @@ Reproduction carts aren’t the real thing. Know what you’re buying.
 If the “rare” game is $15, it’s not the rare game.
 A box with “50,000 games” has 49,000 you’ll never open.
 One good setup beats ten thousand broken games.
-Back up your own cartridges. That’s the clean way.
+Buy your old games legally. That’s the clean way.
 Good filters make old games look how you remember them.
 Input lag ruins platformers. Wired controller, game mode.
 Save states aren’t cheating. They’re self-care.
@@ -653,7 +653,7 @@ Test new plugins on a copy, not on the world with the castle.
 Permissions: deny by default, then add. Never the reverse.
 The answer to “can I have creative mode” is no.
 Operator status is for adults and proven non-arsonists.
-Hosting from home shows your address to every player. Know them.
+Hosting from home shows your internet address to every player. Know them.
 Paid server hosts are cheap. Your electric bill isn’t.
 A Raspberry Pi can run a small server. Small.
 LAN parties are back. Bring a power strip and a network switch.
@@ -670,7 +670,7 @@ Take a break every hour. Wrists aren’t replaceable.
 Blink. You haven’t since the boss fight started.
 The game will be there tomorrow. So will the save, if you saved.
 If it’s just a bad game, I can’t fix that.
-Three copies, two places, one not in your house.
+Three copies, two kinds of storage, one not in your house.
 A backup on the same drive is a second copy of the problem.
 A drive in a drawer since 2019 is a hope, not a backup.
 Backups you have to remember don’t get done.
@@ -691,7 +691,7 @@ Drive clicking or grinding? Power it off. Every minute costs data.
 The freezer trick for dead drives is a myth. Skip it.
 Don’t open a hard drive. Dust is a boulder in there.
 Data recovery is expensive. Backups are cheap. Do the math.
-Deleted isn’t gone until something writes over it. Stop writing.
+On a hard drive, deleted isn’t gone until something writes over it. Stop writing.
 Recovery software goes on a different drive, not the dying one.
 “Delete” doesn’t wipe a drive. Selling it takes more.
 The old computer in the closet still holds your tax returns.
@@ -736,7 +736,7 @@ The printer is offline because it’s sulking. Restart both.
 Clear the print queue. One stuck job blocks the rest.
 “Paper jam” with no jam visible? It’s in the back.
 Fan the paper before loading. Damp paper jams.
-Ink dries up if you never print. Print a page a month.
+Ink dries up if you never print. Print a page every week or two.
 Inkjet for photos, laser for everything else.
 Laser toner lasts years. Inkjets drink.
 “Starter” cartridges come half empty. On purpose.
@@ -763,7 +763,7 @@ Pull the plug, not the cord.
 The cable that came in the box was the cheap one.
 Long USB cables lose power. Short and thick wins.
 A hub without its own power can’t run everything.
-HDMI past 25 feet gets flaky. There are better ways.
+HDMI past 25 feet gets flaky. For 4K, stay under about ten.
 Adapters stacked on adapters are a tower of maybe.
 Two ports that look identical aren’t. Check the tiny symbol.
 The right cable is in the box you threw away.
@@ -794,7 +794,7 @@ Lids on drinks. This is the whole tip.
 Don’t eat over the keyboard. The crumbs unionize.
 The cat walked on the keyboard. That’s why it’s in Arabic.
 Leaned on Shift and it beeped? You turned on Sticky Keys. It’s fine.
-Screen sideways? Ctrl+Alt+arrow. The kid did it.
+Screen sideways? Display settings, Orientation, Landscape. The kid did it.
 Browser lost its top bar? F11. Press it again.
 Everything huge? Ctrl+0. You held Ctrl and scrolled.
 Typing over your own words? You bumped the Insert key.
@@ -811,8 +811,8 @@ If it works, don’t touch it. If you touched it, tell me what.
 Level the print bed. Then level it again. Then accept it.
 A clean print bed sticks. A greasy fingerprint doesn’t.
 Wash the build plate with dish soap. Magic.
-Too close and it won’t come off. Too far and it won’t stay on.
-Watch the first layer. Then you can walk away. Maybe.
+Nozzle too close, the print won’t come off. Too far, it won’t stay on.
+Watch a 3D print’s first layer. Then you can walk away. Maybe.
 Wet filament pops and strings. Dry it.
 Filament left out all summer is a sponge.
 PLA in a hot car becomes modern art.
@@ -821,8 +821,8 @@ ABS smells bad because it is bad. Ventilate.
 Flexible filament prints slow. No, slower.
 Faster isn’t better if the little boat looks melted.
 Supports are a necessary evil. Turning the part is the cure.
-Overhangs past 45 degrees want help.
-Bridges need cooling and optimism.
+3D printing: overhangs past 45 degrees want help.
+Bridges in a 3D print need cooling and optimism.
 Stringing is retraction, temperature or wet filament. Pick three.
 A layer shift halfway up is a loose belt or a collision.
 A clicking extruder is a clogged nozzle giving up.
@@ -833,7 +833,7 @@ An enclosure keeps heat in and cats out.
 Cats love moving print beds. Print beds don’t love cats.
 Print turned to spaghetti? Stop it and save the filament.
 A failed print at 95% is a rite of passage.
-More walls, less infill, stronger part.
+3D prints: more walls, less infill, stronger part.
 Print holes a hair big. Plastic shrinks, bolts don’t.
 Print a test piece before the 14-hour version.
 Measure twice, slice once.
@@ -859,7 +859,7 @@ AI is great at explaining error messages. Paste the whole thing.
 AI summaries save time and skip things. Skim the original.
 Voice clones exist. “Mom” asking for money gets a callback.
 That celebrity pushing crypto in a video isn’t that celebrity.
-If a photo looks too perfect, count the fingers.
+Counting fingers doesn’t catch fakes anymore. Judge what it wants from you.
 AI “detectors” guess. Don’t bet a grade on one.
 Free AI tools are free the way puppies are free.
 You don’t need six AI subscriptions. Pick one. Learn it.
@@ -888,13 +888,13 @@ Tiny flies around the pot mean the soil’s too wet.
 Repot when roots escape the bottom, not on a whim.
 Plants lean toward light. Turn the pot weekly.
 Dusty leaves can’t breathe. Wipe them.
-New plant? Keep it apart for a week. Bugs hitchhike.
+New plant? Keep it apart for two weeks. Bugs hitchhike.
 A grow light on a timer fixes February.
 “It just stopped” is step two. I need step one.
 Tell me what happened right before. Even the embarrassing part.
-I’ve heard worse. I promise.
+Embarrassed about how it broke? I’ve heard worse. I promise.
 “My kid did it” is popular. So is “my husband.” No judgment.
-Bring the password. I can’t guess it and I won’t try.
+Bring the passcode. I can’t guess it and I won’t try.
 Bring the charger. Especially the weird one.
 Back it up before you hand it over, if it still turns on.
 I’ll tell you if it’s not worth fixing. That part’s free.
@@ -945,13 +945,13 @@ Store demo mode makes the TV look radioactive. Turn it off.
 Extended TV warranties pay for the salesman’s lunch.
 The streaming app froze? Unplug the TV for a minute.
 Sharing streaming passwords was fun while it lasted.
-Cancel the free trial the day you start it. You keep the month.
+Cancel the free trial the day you start it. Most let you keep the month.
 Five streaming services cost more than cable did. Count them.
 An antenna gets local channels free. Forever. In HD.
 A dash cam costs less than one argument with an insurance adjuster.
 Dash cam memory cards wear out fast. Check it yearly.
 Trail cam not sending photos? Dead batteries or a dead plan.
-Lithium batteries last in the cold. Alkalines give up in January.
+Lithium AAs last in the cold. Alkalines give up in January.
 Rechargeables are for remotes and controllers, not smoke alarms.
 The smoke alarm chirp at 3 a.m. is a battery. It’s always 3 a.m.
 Smart thermostat offline? It lost Wi-Fi, not its mind.
@@ -981,7 +981,7 @@ Selling used? Photos of the actual item. With today’s date.
 Listing says “for parts”? Believe the listing.
 A stock photo on a used listing means there’s no item.
 Paying a stranger by cash app is a gift, not a purchase.
-Traveling? Photograph your passport and email it to yourself.
+Traveling? Keep a photo of your passport in your password manager.
 Hotel Wi-Fi is public Wi-Fi with nicer carpet.
 Airport charging stations are fine with your own brick and cable.
 Pack the charger in the carry-on. Luggage gets lost. Outlets don’t.

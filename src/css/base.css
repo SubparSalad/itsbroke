@@ -1,6 +1,35 @@
-/* Shared by every page: fonts, the starfield, section reveals and page-to-page transitions. */
+/* Shared by every page: fonts, colours, spacing, headings, buttons, the CONTINUE? box, the top bar and footer, and the TV that switches off and on. */
 @font-face{font-family:"Press Start 2P";src:url(fonts/press-start-2p.woff2) format("woff2");font-display:swap}
 @font-face{font-family:VT323;src:url(fonts/vt323.woff2) format("woff2");font-display:swap}
+
+/* ---------- The world: one set of colours, sizes and spacing for the home page and every inner page ---------- */
+:root{color-scheme:dark;--screen:#140B2E;--panel:#1B1040;--ink:#0B0620;--text:#F5F0FF;--dim:#C9BFEA;--line:#3B2A72;--coin:#FFE14D;--hot:#FF6FB5;--shadow:#D6257F;--cyan:#3DE8FF;--oneup:#7CFF6B;
+  --pixel:"Press Start 2P","Courier New",monospace;--term:VT323,"Courier New",monospace;
+  --gap:44px;--pad:clamp(18px,4vw,32px);--edge:4px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+/* Without scripts a link to a #part glides there. With them every move, Back and Forward included, is the TV's (base.js). */
+html:not(.js){scroll-behavior:smooth}
+body{margin:0;background:var(--screen);color:var(--text);font:400 26px/1.3 var(--term);font-variant-ligatures:none;position:relative}
+body::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) 3px,rgba(0,0,0,.18) 3px,rgba(0,0,0,.18) 4px)}
+h1,h2,h3{font-family:var(--pixel);font-weight:400;margin:0}
+p{margin:0}
+a{color:var(--cyan)}
+a:hover{color:#fff}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--coin);outline-offset:4px}
+[tabindex="-1"]:focus{outline:none}      /* where a jump lands: the keyboard carries on from here, without a frame round the whole block */
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px 48px;display:flex;flex-direction:column;gap:var(--gap)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+section[id],.os>div{scroll-margin-top:16px}
+h1{font-size:clamp(20px,4.6vw,46px);line-height:1.4;color:var(--coin);text-shadow:4px 4px 0 var(--shadow)}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  h1{background:repeating-linear-gradient(to bottom,#FFE14D 0 16px,#FFC53D 16px 24px,#FF9A4D 24px 32px,#FF6FB5 32px 40px,#FF9A4D 40px 48px,#FFC53D 48px 56px);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(clamp(2px,.45vw,4px) clamp(2px,.45vw,4px) 0 var(--shadow));animation:raster 2.8s steps(14) infinite}
+}
+@keyframes raster{to{background-position:0 56px}}
+/* the heading of a panel, wherever the panel is */
+.label,main>section>h2{font-size:clamp(16px,2.4vw,22px);line-height:1.5;color:var(--coin)}
+
 #stars{position:fixed;left:0;top:0;z-index:-1;image-rendering:pixelated;pointer-events:none}
 @keyframes blink{50%{opacity:0}}
 
@@ -26,12 +55,32 @@ main{display:contents}
   @keyframes hp{to{clip-path:inset(0 0 0 0)}}
 }
 
-/* Every button is the same kind of button: it lifts toward you, then presses flat. */
-.start,.go,.coin,.tip button,.totop,.scanbtn{transition:transform .1s steps(2),box-shadow .1s steps(2),background-color .1s steps(2),color .1s steps(2)}
-.coin:hover,.tip button:hover,.totop:hover,.scanbtn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 #D6257F}
-.start:hover,.go:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 #D6257F}
-.start:active,.go:active{transform:translate(6px,6px);box-shadow:0 0 0 #D6257F}
-.coin:active,.tip button:active,.totop:active,.scanbtn:active{transform:translate(2px,2px);box-shadow:0 0 0 #D6257F}
+/* Every button is the same kind of button: it lifts toward you, then presses flat. Yellow and solid starts something; an outline does something here. */
+.start,.go{align-self:flex-start;font:400 15px/1.4 var(--pixel);background:var(--coin);color:var(--screen);text-decoration:none;padding:16px 24px;box-shadow:6px 6px 0 var(--shadow)}
+.start:hover,.go:hover{color:var(--screen);background:#FFEC85;transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--shadow)}
+.start:active,.go:active{transform:translate(6px,6px);box-shadow:0 0 0 var(--shadow)}
+:is(.coin,.scanbtn,.tip button,.vault button,.vault .mail,.hacks button){display:inline-block;font:400 13px/1.4 var(--pixel);color:var(--b,var(--hot));background:none;border:3px solid var(--b,var(--hot));padding:12px 16px;min-height:46px;cursor:pointer;text-decoration:none}
+:is(.coin,.scanbtn,.tip button,.vault button,.vault .mail,.hacks button):hover{background:var(--b,var(--hot));color:var(--ink)}
+:is(.coin,.scanbtn,.tip button,.vault button,.vault .mail,.hacks button,.totop):hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--shadow)}
+:is(.coin,.scanbtn,.tip button,.vault button,.vault .mail,.hacks button,.totop):active{transform:translate(2px,2px);box-shadow:0 0 0 var(--shadow)}
+/* A raised button has moved out from under a pointer resting on its far edge, and a pressed one from under a pointer on its near edge.
+   An unseen strip keeps the edge it left part of the button, so it doesn't flicker there and the click still counts. */
+.start,.go,.coin,.scanbtn,.tip button,.vault button,.vault .mail,.hacks button,.totop{position:relative}
+.start:hover::after,.go:hover::after{content:"";position:absolute;inset:0 -2px -2px 0}
+.start:active::after,.go:active::after{content:"";position:absolute;inset:-6px 0 0 -6px}
+:is(.coin,.scanbtn,.tip button,.vault button,.vault .mail,.hacks button):hover::after{content:"";position:absolute;inset:-3px -5px -5px -3px}
+:is(.coin,.scanbtn,.tip button,.vault button,.vault .mail,.hacks button):active::after{content:"";position:absolute;inset:-5px -3px -3px -5px}
+.totop:hover::after{content:"";position:absolute;inset:-2px -4px -4px -2px}
+.totop:active::after{content:"";position:absolute;inset:-4px -2px -2px -4px}
+.start,.go,.coin,.scanbtn,.tip button,.vault button,.vault .mail,.hacks button,.totop{transition:transform .1s steps(2),box-shadow .1s steps(2),background-color .1s steps(2),color .1s steps(2)}
+
+/* CONTINUE? The same box closes the home page, the tips and every guide. */
+.continue{border:var(--edge) solid var(--coin);background:var(--panel);padding:clamp(24px,5vw,48px);display:grid;grid-template-columns:1fr;justify-items:center;align-items:center;text-align:center;gap:36px}
+.continue .say{display:flex;flex-direction:column;align-items:center;gap:18px}
+.continue .go{align-self:auto}
+.continue h2{font-size:clamp(22px,4vw,44px);line-height:1.35;color:var(--coin);text-shadow:4px 4px 0 var(--shadow)}
+.continue h2 span{color:var(--hot)}
+@media (min-width:820px){.continue{justify-items:start;text-align:left;gap:48px}.continue .say{align-items:flex-start}.continue:has(.cab){grid-template-columns:1fr auto}}
 
 /* The music switch, in every page's top bar. */
 #snd{display:inline-flex;align-items:center;gap:10px;font:400 12px/1.4 var(--pixel);background:var(--ink);color:var(--hot);border:3px solid var(--hot);padding:9px 12px;cursor:pointer}
@@ -45,39 +94,42 @@ main{display:contents}
 .rgb{color:hsl(calc(var(--h0,190) + var(--hh)) 100% 78%)!important;animation:hue 26s linear infinite,breathe var(--dur,4s) ease-in-out infinite;animation-delay:0s,var(--off,0s)}
 .rgb:hover,.rgb:focus-visible{animation-play-state:paused,paused;opacity:1;text-shadow:0 0 12px currentColor}
 @keyframes hue{to{--hh:360}}
-@keyframes breathe{0%,100%{opacity:.72;text-shadow:0 0 0 transparent}50%{opacity:1;text-shadow:0 0 12px currentColor}}
+/* .82 is as dim as it may go: the darkest colour on the wheel (blue, #8F8FFF) then still reads 4.6:1 on a panel and 4.9:1 on the page */
+@keyframes breathe{0%,100%{opacity:.82;text-shadow:0 0 0 transparent}50%{opacity:1;text-shadow:0 0 12px currentColor}}
 
-/* Sections below the fold power on once, the first time they scroll into view. */
+/* The old TV: how everything here arrives and leaves. base.js plays it for jumps, page changes, windows and blocks below the fold.
+   These are the same two curves, for the two moments it can't: the first block of a freshly loaded page, and an ordinary page load. */
+@keyframes tv-on{0%{transform:scale(0,.004);filter:brightness(8)}10%{transform:scale(1,.004);filter:brightness(5)}20%{transform:scale(1,.47);filter:brightness(3.1)}30%{transform:scale(1,.71);filter:brightness(2.1)}40%{transform:scale(1,.84);filter:brightness(1.6)}60%{transform:scale(1,.95);filter:brightness(1.2)}100%{transform:none;filter:none}}
+@keyframes tv-off{0%{transform:none;filter:none}35%{transform:scale(1,.89);filter:brightness(1.5)}50%{transform:scale(1,.74);filter:brightness(2)}70%{transform:scale(1,.4);filter:brightness(3.4)}84%{transform:scale(1,.004);filter:brightness(5)}100%{transform:scale(0,.004);filter:brightness(8)}}
+.title,main>section:first-of-type{animation:tv-on .48s linear both}
+.swapped .title,.swapped main>section:first-of-type{animation:none}
 .rv{opacity:0}
-.rv.in{opacity:1;animation:rv .42s steps(7) backwards}
-@keyframes rv{from{opacity:1;clip-path:inset(0 0 100% 0);filter:brightness(1.7)}to{opacity:1;clip-path:inset(0 0 0 0);filter:none}}
+.rv.in{opacity:1}
 /* Anything off screen stops animating, so the page only moves where you're looking. */
 /* (Only what's inside a block pauses. Pausing the block's own power-on could freeze it half drawn.) */
 .off *,.off *::before,.off *::after{animation-play-state:paused!important}
 
-/* Where a jump within the page lands: the section blinks a frame around itself. */
-.landed{animation:landed .9s steps(1)}
-.landed:focus{outline:none}
-@keyframes landed{0%,40%{outline:3px solid #FFE14D;outline-offset:8px}20%,60%,100%{outline:3px solid transparent;outline-offset:8px}}
-
-/* While a page slides or warps, nothing may widen the page or show a sideways scrollbar. */
-html.moving,html.moving body{overflow-x:hidden}
-/* Slow connection: after half a second with nothing on screen, say so. */
+/* Slow connection: a moment after the old page has switched off, say so. */
 html.moving::after{content:"LOADING...";position:fixed;left:0;right:0;top:45%;text-align:center;font:400 16px/1.6 "Press Start 2P","Courier New",monospace;color:#FFE14D;opacity:0;animation:wait 1s steps(1) .6s infinite}
 @keyframes wait{0%{opacity:1}60%,100%{opacity:.25}}
+@keyframes said{to{opacity:1}}
 
-/* Moving between pages with an ordinary page load (the fallback): the old screen cuts out, the new one scans in. */
+/* Going somewhere with an ordinary page load (the cafe, or when a page change fails): the browser plays the same TV across it. */
 @view-transition{navigation:auto}
-::view-transition-old(root){animation:vt-out .14s steps(3) both}
-::view-transition-new(root){animation:vt-in .26s steps(6) both}
-@keyframes vt-out{to{opacity:0}}
-@keyframes vt-in{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+::view-transition{background:#140B2E}
+::view-transition-old(root){animation:tv-off .36s linear both;mix-blend-mode:normal}
+::view-transition-new(root){animation:tv-on .48s linear .36s both;mix-blend-mode:normal}
 
 /* The site icon, beating once a second or so beside the copyright line. */
 .life{width:.72em;height:.72em;margin-right:.4em;image-rendering:pixelated;animation:beat 1.6s steps(1) infinite}
 @keyframes beat{0%,14%,28%,100%{transform:none}7%,21%{transform:scale(1.3)}}
 
-/* Back to top: the screen powers off where you are and powers back on at the top (see base.js). */
+/* The footer. */
+.foot{display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:10px;font-size:22px;color:var(--dim);border-top:2px solid var(--line);padding-top:22px}
+.foot nav{display:flex;flex-wrap:wrap;gap:6px 22px}
+.foot p{max-width:none}
+.foot a{color:var(--dim)}
+.foot a:hover{color:#fff}
 .footrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px}
 .totop{display:inline-flex;align-items:center;gap:10px;font:400 12px/1 "Press Start 2P","Courier New",monospace;color:#3DE8FF;text-decoration:none;border:2px solid currentColor;padding:10px 12px;background:rgba(11,6,32,.7);transition:color .1s steps(2)}
 .foot .totop{color:#3DE8FF}
@@ -87,13 +139,24 @@ html.moving::after{content:"LOADING...";position:fixed;left:0;right:0;top:45%;te
 @keyframes bob{50%{transform:translateY(-3px)}}
 
 @media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html:not(.js){scroll-behavior:auto}
   .rv{opacity:1}
   ::view-transition-old(root),::view-transition-new(root){animation:none}
+  /* a slow page still says LOADING after the same pause: it turns up once and stays put, with no blinking */
+  /* the old page stays on screen behind it here, so the word gets a box of its own to be read in */
+  html.moving::after{animation:said 1ms .6s forwards!important;left:50%;right:auto;transform:translateX(-50%);white-space:nowrap;padding:14px 20px;background:#0B0620;border:3px solid #FFE14D;z-index:30}
+}
+/* Windows high contrast puts the visitor's own colours everywhere and drops fills and shadows. What was drawn with only a fill gets a real edge. */
+@media (forced-colors:active){
+  .start,.go{border:2px solid ButtonText}
+  .hud nav a[aria-current]{text-decoration:underline}
+  :focus-visible{outline:3px solid Highlight}
 }
 /* On paper: dark text on white, and none of the arcade furniture. */
 @media print{
   .rv{opacity:1}
-  html::before,.peek,.toast,#stars,.hud nav,.totop,.scroller,.cats,.jump,.go,body::before{display:none!important}
+  html::before,html::after,.peek,.toast,#stars,.hud nav,#snd,.totop,.scroller,.cats,.jump,.go,body::before,body::after{display:none!important}
   html,body,.wrap *{background:none!important;color:#111!important;text-shadow:none!important;box-shadow:none!important;filter:none!important;animation:none!important}
   .wrap a{text-decoration:underline}
 }
@@ -116,8 +179,8 @@ html.moving::after{content:"LOADING...";position:fixed;left:0;right:0;top:45%;te
 @keyframes duck{from{transform:none}to{transform:translateY(44px)}}
 @media (max-width:640px){.peek.peek{width:48px;height:29px}.peek svg{width:38px;height:26px;margin-top:3px}}
 /* One-line announcements: catching him, or the cheat code. */
-.toast{position:fixed;left:50%;bottom:22px;z-index:20;transform:translate(-50%,0);width:max-content;max-width:calc(100vw - 32px);padding:14px 18px;font:400 12px/1.7 "Press Start 2P","Courier New",monospace;text-align:center;color:#7CFF6B;background:#0B0620;border:3px solid currentColor;visibility:hidden}
-.toast.on{visibility:visible;animation:toast .25s steps(4)}
-@keyframes toast{from{transform:translate(-50%,90px)}}
+.toast{position:fixed;left:16px;right:16px;bottom:22px;z-index:20;width:fit-content;max-width:640px;margin:0 auto;padding:14px 18px;font:400 12px/1.7 var(--pixel);text-align:center;color:var(--oneup);background:var(--ink);border:3px solid currentColor;opacity:0;pointer-events:none}      /* see-through between messages, never hidden: it's the page's status region */
+.toast.on{opacity:1}
+.toast span{display:block;margin-top:6px;color:var(--coin)}
 /* The cheat: everything on a green phosphor monitor. */
 html.cheat body::after{content:"";position:fixed;inset:0;z-index:30;pointer-events:none;background:#38FF5B;mix-blend-mode:color}

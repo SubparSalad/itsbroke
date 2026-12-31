@@ -2,6 +2,16 @@
 
 What changed, in plain language. The technical list is in [CHANGELOG.md](CHANGELOG.md).
 
+## PATCH 3.7 "ATTEMPTED HACKS"
+
+- There's a game on the home page. Five pretend ways to break in, a light for each, and an ending. Your score stays in your browser tab. Nobody is keeping a file on you.
+- One effect everywhere: the screen switches off like an old TV and comes back on where you wanted to be. The warp and the slide have been unplugged.
+- Back and Forward put you back where you were, not at the top.
+- 41 tips and about 170 lines in the guides got reworded. A few of them had been arguing with each other. They've made up.
+- Some guides were missing their last few lines. Found them.
+- Printed guides look like guides now. The music button stays off the paper, where it never worked anyway.
+- Phones got a going-over: the treasure chest no longer opens off the top of the screen, and a phone held sideways gets the headline instead of half a TV.
+
 ## PATCH 3.4.1
 
 - Visits are counted now, without cookies. The privacy page says exactly what that means.

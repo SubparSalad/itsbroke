@@ -87,7 +87,7 @@ A new computer has been sitting in a box for months. It's out of date, half of t
 - Ubuntu and Mint: `sudo apt update && sudo apt full-upgrade`. Fedora: `sudo dnf upgrade --refresh`. Or use the Software Updater app.
 - Disk encryption is chosen when Linux is installed. If you skipped it, the clean way to get it is to reinstall before you settle in.
 - Ubuntu and Mint: `sudo ufw enable` turns the firewall on. Fedora's is on already.
-- Nvidia graphics card? Install the maker's driver from Additional Drivers on Ubuntu and Mint, or from the third-party repositories on Fedora.
+- NVIDIA graphics card? Install the maker's driver from Additional Drivers on Ubuntu and Mint, or from the third-party repositories on Fedora.
 - Take a [[https://github.com/linuxmint/timeshift|Timeshift]] snapshot once everything works, so a bad update can be undone.
 [end]
 # ONE LAST THING
@@ -107,7 +107,7 @@ Most "top 50 free programs" lists are padding. This is the short list: tools tha
 - [[https://obsproject.com|OBS Studio]]: records or streams your screen.
 [win]
 - [[https://learn.microsoft.com/windows/powertoys/|PowerToys]], from Microsoft: window layouts, bulk file renaming, a color picker, pulling text out of a picture and a dozen more small helpers.
-- [[https://www.voidtools.com|Everything]]: finds any file by name instantly. Windows search will feel broken afterwards.
+- [[https://www.voidtools.com|Everything]]: finds any file by name instantly. Windows search will feel broken afterward.
 - [[https://www.7-zip.org|7-Zip]]: opens every archive format. Update it by hand now and then. The real site ends in .org. A copycat on 7zip.com was caught handing out malware.
 - [[https://diskanalyzer.com|WizTree]]: shows what's filling a drive in a few seconds.
 - [[https://getsharex.com|ShareX]]: screenshots and screen recording with arrows, blur and automatic saving.
@@ -182,7 +182,7 @@ A full drive makes a computer slow, breaks updates and eventually stops it from 
 # RULES BEFORE YOU DELETE
 - Look first. A map of the drive beats guessing.
 - Delete things you recognize. If you don't know what a folder is, leave it and look it up.
-- Empty the trash afterwards, or nothing was freed.
+- Empty the trash afterward, or nothing was freed.
 - Keep about a tenth of the drive free. Solid-state drives slow down and wear faster when packed full.
 [win]
 - Settings, then System, then Storage shows the breakdown. Cleanup recommendations lists what's safe to remove.
@@ -330,7 +330,7 @@ An inbox with 14,000 unread messages isn't a personal failing. It's what happens
 - Mail shows an Unsubscribe banner at the top of mailing-list messages. Right-click a sender to block them.
 - With iCloud+, Hide My Email makes aliases from the Mail compose window and from Safari's sign-up forms.
 [linux]
-- [[https://www.thunderbird.net|Thunderbird]] is the usual choice. Filters are under Tools, then Message Filters, and can be run on a whole folder afterwards.
+- [[https://www.thunderbird.net|Thunderbird]] is the usual choice. Filters are under Tools, then Message Filters, and can be run on a whole folder afterward.
 - Evolution and Geary are the lighter alternatives. For most webmail, the browser is the best client.
 [end]
 # TEN MINUTES A WEEK
@@ -438,7 +438,7 @@ Two settings do more for a computer's safety than any security product: updates 
 Encryption does its job on thieves and on you alike. A forgotten password with no recovery key means the data is gone, and no shop can get it back. That's why the key and a backup come first.
 
 @ backups | SECURITY | BACK UP YOUR COMPUTER BEFORE YOU NEED TO | The 3-2-1 backup rule in plain language, and the built-in backup tools on Windows, Mac and Linux.
-Drives don't give notice. Neither do thieves, spilled drinks or ransomware. The only question that matters afterwards is whether there was a second copy.
+Drives don't give notice. Neither do thieves, spilled drinks or ransomware. The only question that matters afterward is whether there was a second copy.
 # THE RULE
 - Three copies of anything you'd cry over.
 - On two different things, like the computer and an external drive.
@@ -539,7 +539,7 @@ A screenshot of the error beats a description of the error every time. It also b
 # PHONES AND TABLETS
 - iPhone with Face ID: side button and volume up together. With a Home button: Home and the side or top button.
 - Android: power and volume down together.
-- Both can take a full-page capture of a long web page. Look for the option in the preview that pops up afterwards.
+- Both can take a full-page capture of a long web page. Look for the option in the preview that pops up afterward.
 - Screen recording is in Control Center on iPhone and in the quick settings panel on Android.
 # WHEN A SCREENSHOT ISN'T ENOUGH
 If the problem is something that moves, like flickering, a crash or a ten-step process that fails at step seven, record ten seconds of video. It saves three rounds of questions.
@@ -620,63 +620,146 @@ One freeze is a bad day. A freeze every week is a symptom, and the pattern says 
 - During games or video, with the fan roaring: heat.
 The last three are hardware, and no amount of force quitting cures them.
 
-@ wet-phone | FIX + DECIDE | MY PHONE GOT WET. NOW WHAT? | What to do in the first ten minutes after a phone gets wet, and what makes it worse.
+@ wet-phone | FIX + DECIDE | MY PHONE GOT WET. NOW WHAT? | What to do in the first ten minutes after a phone gets wet, what makes it worse, how long to wait, and when it needs to be opened.
 Water doesn't kill a phone on contact. Electricity moving through wet parts does, and so does the corrosion that sets in over the next few days. What you do in the first ten minutes decides most of it.
 # DO THIS
 1. Turn it off. If it's already off, leave it off.
 2. Unplug it. Never charge a wet phone to see if it still works.
 3. Take off the case and pull the SIM tray so air can get in.
 4. Wipe it down and stand it up with the charging port facing down.
-5. Leave it somewhere dry with moving air for at least a day before you try it.
+5. Leave it somewhere dry with moving air for at least a day before you try it. In front of a fan is good.
 # SKIP THIS
-- Rice. It doesn't pull water out of a sealed phone, and the dust gets in the ports.
+- Rice. It doesn't pull water out of a sealed phone, and the dust gets in the ports. Apple tells people not to.
 - Hair dryers, ovens and the top of the wood stove. Heat warps screens and cooks batteries.
 - Shaking it or pressing buttons. Both push water further in.
+- Canned air. It drives the water deeper.
+# WHAT DID IT LAND IN?
+- Clean water, in and out: good odds. Dry it and wait.
+- Pool, lake or washing machine: fair. Soap and chlorine leave a film.
+- Salt water, pop, coffee or beer: poor. If it's truly soaked and already off, a quick rinse of the outside with clean water is less harmful than letting salt or sugar dry on it. Then get it opened soon.
+- Toilet: same as clean water for the phone. Wear gloves. We won't talk about it again.
+# "BUT IT'S WATERPROOF"
+It's water resistant, which was measured on a new phone in still, clean water. The seals wear out with age, heat and drops. A cracked screen or an earlier repair can mean there's no protection left at all. Warranties mostly don't cover water, whatever the ad showed.
+# IT SAYS LIQUID DETECTED
+That's the port talking, not the phone. Unplug the cable, tap the phone gently with the port facing down and give it a few hours. A wireless pad works in the meantime if the phone is otherwise dry. Don't press Override unless it's a real emergency.
+# THE NEXT DAY
+1. Turn it on without plugging it in.
+2. Back it up right away. Phones that survive a swim sometimes fail a week later.
+3. Test the speaker, the microphone, every camera, the buttons and then the charging.
+4. If it won't turn on, try one charge from a wall plug for half an hour while you're in the room. Feel for heat.
 # WHEN TO GET IT LOOKED AT
-Salt water, pop, coffee and pool water leave residue that keeps eating at the board after it dries, so those need opening and cleaning quickly. The same goes for a phone that works afterwards but has a foggy camera, a muffled speaker or a battery that suddenly drains fast.
-If it does power back on, back it up straight away. Phones that survive a swim sometimes fail a week later.
+Salt water, pop, coffee and pool water leave residue that keeps eating at the board after it dries, so those need opening and cleaning quickly. The same goes for a phone that works afterward but has a foggy camera, a muffled speaker or a battery that suddenly drains fast. Hot, swollen or smelling sweet? Leave it off, away from anything that burns.
+# IT'S DEAD AND THE PHOTOS WERE ON IT
+Don't give up yet. Look at [[https://www.icloud.com/photos|iCloud]] or [[https://photos.google.com|Google Photos]] from a computer first. If they aren't there, a phone can often be revived just long enough to copy them, so tell whoever opens it that the photos matter more than the phone.
 
-@ loud-console | FIX + DECIDE | WHY YOUR CONSOLE SOUNDS LIKE A JET | The three reasons a PlayStation or Xbox gets loud, what you can fix yourself and when it needs opening.
+@ loud-console | FIX + DECIDE | WHY YOUR CONSOLE SOUNDS LIKE A JET | The three reasons a PlayStation or Xbox gets loud, what you can clean yourself without opening it, and when it needs to come apart.
 A console fan speeds up when the inside gets hot. If yours has gotten louder over the months, it isn't getting old. It's getting clogged.
+# FIRST, WHICH NOISE IS IT?
+- A steady whoosh that rises during big games: air. That's heat, and it's what this page is about.
+- Grinding, ticking or rattling: something's touching the fan, or its bearing is worn. Cleaning won't cure a bearing.
+- Loud only when a disc is spinning: the drive. Normal while it installs. Copying the game to the console quiets most of it.
+- A high whine that changes with the picture: electrical parts humming. Annoying and harmless.
 # THE THREE USUAL CAUSES
 - Dust. Fans pull in whatever is in the room: lint, pet hair, carpet fluff. It packs into the heatsink like felt.
 - No room to breathe. A closed cabinet, a shelf tight against the wall or another console stacked on top all trap hot air.
-- Tired thermal paste. The paste between the chip and the heatsink dries out after a few years and stops passing heat along.
+- Tired thermal paste. The paste between the chip and the heatsink dries out after some years and stops passing heat along.
 # WHAT YOU CAN DO TODAY
-- Move it into open air with a few inches clear on every side.
-- With the console off and unplugged, clean the vents from the outside. Use short bursts of air.
-- Get it off the carpet and away from the heat register.
+1. Move it into open air, with four to six inches clear on every side. Get it off the carpet and away from the heat register.
+2. Shut it down completely, not sleep mode. Pull the plug and give it ten minutes.
+3. Vacuum the outside vents with a soft brush attachment. Keep it moving, and don't press hard.
+4. Then use short bursts of canned air through the vents. Keep the can upright. Do it outdoors, unless you'd like to breathe last year's cat.
+5. Put it back and play the game that made it scream. Listen for ten minutes.
+# BY CONSOLE
+- PlayStation 5: the plastic side covers come off with no tools. Under them are two small dust holes made to be vacuumed. Sony shows how in its [[https://www.playstation.com/en-us/support/hardware/clean-ps5-console/|cleaning instructions]]. Stop at the covers.
+- PlayStation 4: the loud one. Vents run along the back and the sides of the middle groove.
+- Xbox Series X: air comes in at the bottom and leaves by the top. Never put anything on top of it.
+- Xbox Series S and Xbox One: the big round vent is the exhaust. Keep it clear.
+- Switch: the dock isn't the vent. The slot on the top edge of the tablet is. Lint there means a hot, throttled handheld.
+# QUICK WINS IN THE SETTINGS
+- Lower the frame rate limit or choose the 60 frame option in a game with a 120 one. Less work, less heat.
+- Menus with no limit can run hotter than the game does. Don't leave it paused for an hour.
+- Install system updates. Some have changed how the fan behaves.
 # WHEN IT NEEDS OPENING
-If it's still loud after that, shuts itself off mid-game or shows an overheating warning, the dust is deep inside or the paste is done. That means taking it apart, cleaning the fan and heatsink properly and putting fresh paste on. Left alone, heat is what eventually kills consoles.
+If it's still loud after that, shuts itself off mid-game or shows an overheating warning, the dust is deep inside or the paste is done. That means taking it apart, cleaning the fan and heatsink properly and putting fresh paste on.
+The PlayStation 5 is a special case. It uses liquid metal, which conducts electricity and ruins the board if it goes where it shouldn't. Don't learn on that one.
+# CAN I JUST IGNORE IT?
+For a week, yes. Left alone, heat is what eventually kills consoles, and it kills them in the middle of something. Copy your saves to the cloud while it still works.
+# KEEP IT QUIET
+Vacuum the vents every couple of months, more with pets or a wood stove. Two minutes, no tools.
 
-@ wifi-dead-zones | FIX + DECIDE | FIX WI-FI DEAD ZONES BEFORE YOU BUY ANYTHING | Free fixes for weak Wi-Fi, how to tell Wi-Fi trouble from internet trouble, and when new gear is worth it.
+@ wifi-dead-zones | FIX + DECIDE | FIX WI-FI DEAD ZONES BEFORE YOU BUY ANYTHING | Free fixes for weak Wi-Fi, how to tell Wi-Fi trouble from internet trouble, how to map your house, and which new gear is worth it.
 Most weak Wi-Fi is a placement problem, not an equipment problem. Try the free fixes first.
-# MOVE THE ROUTER
-- Middle of the house, up high, out in the open. Not the basement corner, not inside a cabinet, not behind the TV.
-- Keep it away from fish tanks, mirrors, microwaves and big metal things. Water and metal block the signal.
-- Metal buildings and thick concrete walls stop Wi-Fi almost completely. A shop or garage usually needs its own access point.
 # WORK OUT WHAT'S ACTUALLY SLOW
-Run a speed test standing next to the router, then again in the bad room. Slow in both places means the internet plan or the provider. Fast by the router and slow in the bedroom means Wi-Fi coverage.
+Run a speed test standing next to the router, then again in the bad room. [[https://fast.com|Fast.com]] works on anything.
+- Slow in both places: the internet plan, the provider or the router itself.
+- Fast by the router and slow in the bedroom: Wi-Fi coverage. You're on the right page.
+- Fine all day and slow at 8 p.m.: everybody's streaming, in your house or on your street. Moving the router won't help.
+# MOVE THE ROUTER
+1. Middle of the house, up high, out in the open. Not the basement corner, not inside a cabinet, not behind the TV.
+2. Keep it away from fish tanks, mirrors, microwaves and big metal things. Water and metal block the signal.
+3. Antennas? Point one straight up and one sideways if you have two floors.
+4. Can't move it because the line comes in at the wrong end? A longer cable to the router is the cheapest upgrade there is.
+# KNOW WHAT'S IN YOUR WALLS
+- Drywall: hardly matters.
+- Brick, plaster on metal mesh, tile and heated floors: hurts a lot.
+- Concrete and foil-backed insulation: nearly stops it.
+- A metal building: stops it cold. A shop or garage usually needs its own access point, fed by a cable.
+# DRAW A TWO-MINUTE MAP
+Sketch the house. Walk around with your phone, run the test in each room and write down the number. You'll see the wall that's doing it. This also saves you from buying three of something when you needed one.
+# THE TWO NETWORKS
+- 2.4 GHz reaches further and is slower. Good for the far end and for smart plugs.
+- 5 GHz is fast and fades quickly through walls. 6 GHz is faster still and fades more.
+If your phone hangs on to a weak 5 GHz signal at the far end, turn its Wi-Fi off and on. If one gadget won't join at all, it probably only speaks 2.4.
 # WIRE WHAT DOESN'T MOVE
-TVs, consoles and desktop PCs do better on a cable. Every device you wire is one less fighting for airtime, and the buffering usually stops.
+TVs, consoles and desktop PCs do better on a cable. Every device you wire is one less fighting for airtime, and the buffering usually stops. Old cable TV wiring in the walls can carry a network too, with a pair of small boxes called MoCA adapters.
 # IF YOU DO BUY SOMETHING
-- A mesh system beats a plug-in extender. Extenders repeat a weak signal and halve its speed.
+- A mesh system beats a plug-in extender. Most extenders repeat a weak signal at about half the speed.
 - Put mesh units halfway to the dead spot, where the signal is still good, not in the dead spot itself.
-- A router more than about six years old is worth replacing, especially on a fast plan.
+- If you can run a cable between mesh units, do. It's the difference between good and excellent.
+- Two units cover most houses. Too many get in each other's way.
+- A router more than about six years old is worth replacing, especially on a fast plan. One that no longer gets updates is worth replacing [[router-security|for safety as well]].
+- Don't pay for the newest standard if your phone and laptop can't use it.
+# SKIP THIS
+Foil behind the router, "boosters" that plug in and promise double speed, and apps that claim to strengthen your signal. An app can't grow an antenna.
+# STILL STUCK?
+Outbuildings, long farmyards and three-story houses need a plan and not a gadget. That's cable, access points and sometimes a pair of small dishes pointed at each other.
 
-@ fix-or-replace | FIX + DECIDE | FIX IT OR REPLACE IT? | A quick way to decide whether a broken phone, console or computer is worth repairing.
+@ fix-or-replace | FIX + DECIDE | FIX IT OR REPLACE IT? | A quick way to decide whether a broken phone, console or computer is worth repairing, with real math and the exceptions that change the answer.
 Sometimes the honest answer is don't fix it. Here's how to tell before you spend anything.
 # THE HALF RULE
 If the repair costs less than about half of what a comparable replacement would, and the device still gets software updates, fixing it is usually the better deal.
+"Comparable" is the word people skip. Don't compare the repair with a brand new one. Compare it with the same thing, used, in good shape. That's what you really have.
+# DO THE MATH
+1. Look up what your exact model sells for used. Check sold prices, not asking prices.
+2. Get a real quote for the repair, parts and labor together.
+3. Divide the second by the first. Under half, fix it. Over three quarters, let it go. In between, read on.
+Say your phone sells for 300 used. A 110 dollar battery and port is an easy yes. A 260 dollar screen on the same phone is a no.
+# IS IT STILL GETTING UPDATES?
+This beats every other question. A perfect repair on a phone that stopped getting security updates buys you a nice-looking risk.
+- iPhone: Settings, General, Software Update. If it can't get the current version or security fixes for the last one, it's done.
+- Android: Settings, then Security. Look at the date of the last update. More than a year old is a bad sign.
+- Windows: see [[windows-10|your options if you're still on Windows 10]].
 # USUALLY WORTH FIXING
 - Cracked screens and tired batteries on phones from the last few years.
 - Consoles with a bad port, a loud fan or a drifting controller.
 - Slow computers that only need a solid-state drive or more memory.
-- Anything holding photos or files you haven't backed up.
+- Anything holding photos or files you haven't backed up, even if you retire it afterward.
 # USUALLY NOT
 - Phones and tablets that no longer get security updates.
 - Heavy liquid damage or a bent frame, where one repair tends to lead to the next.
 - Cheap laptops whose repair costs more than the laptop did.
+- The third repair on the same thing in a year.
+# THINGS THAT CHANGE THE ANSWER
+- You love it. A keyboard you can type on or a small phone nobody makes now is worth something to you.
+- Moving is work. Setting up a new computer costs you a weekend. Count it.
+- Two problems at once. Ask for one price for both, since it only gets opened once.
+- It's under warranty, or you have insurance through a credit card or carrier. Check before you pay anybody.
+- It's a gift from someone. Do what you like.
+# IF YOU LET IT GO
+1. Get your files off first. A device that's not worth fixing may still be worth switching on once.
+2. Sign out and erase it properly.
+3. Sell it for parts. A dead phone with a good screen has buyers.
+4. Recycle what's left. Never put anything with a battery in the trash.
 # ASK FIRST
 Get a price before anyone opens it up. I'll tell you if it isn't worth fixing, and that part is free.
 
@@ -704,6 +787,20 @@ Don't wipe it the same day. Something always turns out to be missing, and the ol
 1. iPhone: sign out of your Apple Account so Find My lets go of it, then Settings, General, Transfer or Reset iPhone, Erase All Content and Settings.
 2. Android: remove your Google account first, then factory reset. Skip that and the next owner gets locked out.
 3. Take out the SIM and any memory card.
+# THE FIRST NIGHT
+1. Update it, all the way.
+2. Set a six-digit code and your face or finger.
+3. Turn on Find My or Find Hub, and check that it shows up on another device.
+4. Make a call, send a text and get a login code by text. All three should work before you put the old one down.
+5. Open your bank, your authenticator and your work apps.
+6. Put on a case. You will drop it this week. Everyone does.
+# CARRIER TRAPS
+- "Free" phones are often paid back as credits over three years. Leave early, and you owe the rest.
+- Ask if it's locked to them, and for how long.
+- Say no to insurance at the counter until you've checked whether your credit card already covers it.
+- An activation or upgrade fee is sometimes waived if you ask. So ask.
+# WHAT TO DO WITH THE OLD ONE
+Still getting updates? Sell it or hand it down. Too old for that? It makes a good camera for the bird feeder, a music player for the shop or a spare for the glove box. A phone from the last several years can still call 911 with no plan. The really old 3G ones can't. Get the wiping right before it leaves the house.
 # READ NEXT
 - [[passwords-2fa|Passwords, passkeys and two-step login]]
 
@@ -732,6 +829,21 @@ A few hundred photos or a long video goes faster over a wire. Use the cable that
 Copy the files, open a few on the other end, and only then delete the originals. A cable that wiggles loose halfway through a move can cost you both copies.
 # PUBLIC PLACES
 Turn AirDrop and Quick Share back to Contacts Only when you're done. Strangers can send you things otherwise, and some of them do.
+# WHICH WAY IS FASTEST?
+- One photo, across the room: AirDrop or Quick Share.
+- Fifty photos, any two devices: LocalSend.
+- A thousand photos, or a two-hour video: the cable.
+- You're in one town and it's in another: a link from your cloud.
+- You do it every single day: let it sync by itself.
+# IT KEEPS STOPPING
+1. Keep the phone unlocked, with the screen on.
+2. Turn off battery saver.
+3. Same Wi-Fi on both. Not the guest network, which keeps devices apart on purpose.
+4. Turn off the VPN on both.
+5. Windows asks if the network is public or private? For LocalSend at home, choose private.
+6. Send it in smaller lots. If it always stops at the same file, that file's damaged. Skip it.
+# DID IT ALL ARRIVE?
+Compare the number of files and the total size, on both ends. Then open the last one, not only the first. Transfers that die usually die near the end.
 
 @ phone-battery | HOW-TO | MAKE A PHONE BATTERY LAST | What really drains a phone, which battery habits matter, and how to tell when the battery itself is worn out.
 Two different problems get called "bad battery." One is a phone that's working too hard. The other is a battery that's worn out. Settings fix the first and never fix the second.
@@ -756,6 +868,20 @@ Two different problems get called "bad battery." One is a phone that's working t
 Cold doesn't ruin a battery, it puts it to sleep. Keep the phone in an inside pocket. If it's frozen, let it warm up before you plug it in. Charging a frozen battery is what does the damage.
 # IF THE BACK IS LIFTING
 A screen or back panel that's bulging means the battery is swelling. Stop using it, don't charge it, don't press on it, and keep it away from anything that burns. That one needs to come out, and not with a kitchen knife.
+# CAUGHT AT 9 PERCENT
+1. Low Power Mode or Battery Saver, now.
+2. Brightness down.
+3. Airplane mode, if you don't need calls. Turn it on for a minute when you do.
+4. Send one text: "Phone's dying, I'm at the north door."
+5. Leave it alone. Checking it is what kills it.
+# IS A NEW BATTERY WORTH IT?
+If the phone still gets updates and you like it, yes. It's one of the cheapest repairs there is, and it makes a four-year-old phone feel new. It may get faster, too, since iPhones and some others slow down to protect a weak battery. If updates have stopped, put the money toward the next one. [[fix-or-replace|How to work it out]].
+# POWER BANKS
+- 10,000 mAh is about two full charges, and still fits in a coat.
+- The number on the box is always a bit hopeful. Expect about two thirds of it.
+- Buy a known brand, and look up recalls. Several big ones have had them.
+- On a plane it goes in your carry-on, never in the checked bag.
+- In the glove box, top it up twice a year. Left empty for a winter, it won't come back.
 
 @ windows-10 | FIX + DECIDE | STILL ON WINDOWS 10? HERE ARE YOUR OPTIONS | Windows 10 support has ended, but free security updates run to October 2027. How to get them, and what to do after that.
 Regular Windows 10 support ended on October 14, 2025. Your computer didn't stop working that day, and you don't have to throw it out. You do have to pick one of these.
@@ -765,7 +891,7 @@ Microsoft's Extended Security Updates cover home computers until October 12, 202
 2. Install everything it offers. The computer has to be on version 22H2.
 3. Look for the enroll link on that same page and follow it.
 4. You'll need a Microsoft account. Syncing your PC settings makes it free. If you'd rather not sync, it's a one-time $30, and one sign-up covers up to 10 computers.
-Already enrolled? It carries on by itself.
+Already enrolled? It keeps going by itself.
 # OPTION 1: MOVE TO WINDOWS 11
 Free, if the computer qualifies. Microsoft's PC Health Check app gives you a yes or no with the reason. A common "no" is a security chip called TPM that's there but switched off, and that's a setting, not a new computer.
 # OPTION 2: PUT LINUX ON IT
@@ -776,6 +902,19 @@ Makes sense if it's slow as well as old. Before you do, see whether it's only sl
 - Don't use a hacked-up installer that skips the requirements on a computer you care about. Microsoft can stop updating those whenever it likes.
 - Don't pay a pop-up that says your Windows has expired. It hasn't. That's a scam.
 - Don't start any of this without a [[backups|backup]].
+# WHICH ONE FITS YOU?
+- It runs well, and it qualifies: move to Windows 11. Do it on a weekend, not the night before taxes.
+- It runs well, and it doesn't qualify: enroll now, and use the time to decide between Linux and a replacement.
+- It's slow, and it has a spinning hard drive: a solid-state drive comes first, whatever you choose after that.
+- It's a shop machine that never goes online: leave it be. No internet, little risk. Don't check email on it.
+# IF YOU MOVE TO WINDOWS 11
+1. Back up, and find your BitLocker key if you have one.
+2. Start it from Settings, Windows Update. Files and programs come along.
+3. Allow two hours, plugged in.
+4. You have ten days to go back, under Settings, System, Recovery. After that the old version is cleared away.
+5. Test your printer and any odd hardware in those ten days, not on day eleven.
+# AFTER OCTOBER 2027
+The computer will still turn on. New holes won't get fixed, and browsers will slowly stop supporting it. Don't bank or shop on it past that point.
 
 @ slow-computer | FIX + DECIDE | WHY IS MY COMPUTER SO SLOW? | How to find the one thing slowing down a Windows PC, Mac or Linux machine, in the right order, before you spend money.
 A slow computer nearly always has one bottleneck. Find that and fix it. Everything else is guessing.
@@ -890,6 +1029,18 @@ The device list shows everything connected. Names are cryptic, so turn Wi-Fi off
 # GOOD TO KNOW
 - Hiding the network name doesn't hide it. It only annoys you.
 - A factory reset puts the sticker password back. Do that with any used router, then start at step 1.
+# CAN'T GET IN AT ALL?
+1. Find the router's address. On Windows, open a terminal, run `ipconfig` and look for Default Gateway. On a phone, look in the Wi-Fi network's details for Router or Gateway.
+2. Type that in a browser, on a device that's joined to the network.
+3. Nobody knows the password? Hold the small reset button for ten seconds with a paper clip. Everything goes back to the sticker, so have ten minutes to set it up again. Give it the old Wi-Fi name and password, and your gadgets will come back by themselves.
+# SIGNS THAT SOMEBODY'S BEEN IN THERE
+- The admin password doesn't work, and you didn't change it.
+- The DNS settings point somewhere you've never heard of. That sends you to fake sites. They should say automatic, or a name you chose.
+- Websites that you know send you somewhere odd, on every device in the house.
+- Port forwarding rules you didn't make.
+Reset it, update it, set new passwords, then check your computers.
+# ONE MORE SWITCH: UPNP
+It lets devices open doors in the router without asking. Game consoles like it. If nobody games online, turn it off. If they do, leave it on, and look at the list of open ports now and then.
 
 @ spot-ai-fakes | SECURITY | SPOT AI FAKES AND CLONED VOICES | How scammers use AI to fake voices, videos, photos and stores, and the one habit that beats all of it.
 You can't reliably spot a good fake by looking anymore. Counting fingers stopped working. So don't judge the picture. Judge the request.
@@ -913,6 +1064,19 @@ Faces can be faked live now. If money comes up, ask them to do something odd: tu
 Use a reverse image search such as [[https://tineye.com|TinEye]] or Google Lens to see where it came from first. For news, see whether anyone else is reporting it. "AI detector" sites are wrong too often to trust in either direction.
 # IF YOU ALREADY PAID
 Call the bank or card company first, right now. Then report it at [[https://reportfraud.ftc.gov|reportfraud.ftc.gov]]. Nobody who contacts you offering to get the money back is real. And tell someone. These work on smart people every day.
+# HAVE THIS TALK AT DINNER
+Say it out loud, once, before it happens.
+1. "If I call you in trouble, ask me for the word."
+2. "I'll never be angry that you hung up on me to check."
+3. "Nobody we love will ask for gift cards."
+The second one matters most. People get fooled because they're afraid of being rude.
+# MAKE IT HARDER TO COPY YOU
+- Set your videos and your friends list to friends only.
+- Use the phone's own robot voice for your voicemail greeting.
+- When an unknown number calls, let them talk first.
+You can't stay off the internet altogether, and you don't need to. The word and the callback do the work.
+# AT WORK
+The same trick is aimed at whoever pays the bills. "The boss" on a video call wants a transfer done today. One rule covers it: any new account number, or any change to one, gets checked by phone on a number you already had. No exceptions, and the boss has to follow it too.
 
 @ game-lag | GAMES | WHY IS MY GAME LAGGING? | Tell network lag from low frame rate on a PC, Mac, Linux machine or console, and fix the right one.
 "Lag" is two problems wearing one hat. Buying a faster computer won't fix the internet, and buying faster internet won't fix the computer. Work out which one you have.
@@ -962,7 +1126,7 @@ That old console didn't get worse. It was built for a glass tube, and a flat TV 
 - Red, green and blue component: about as good as most consoles of the 2000s can do. The PlayStation 2, GameCube, Wii and first Xbox all have some version of it, though not every GameCube has the port.
 # THE $15 ADAPTER TRAP
 Those little boxes that turn old plugs into HDMI do work, in the sense that you get a picture. Most of them mistake an old console's signal for regular TV, so you get blur, shimmer and extra delay.
-A proper retro scaler, such as a RetroTINK or an OSSC, treats every line as a game drew it. It costs a lot more and it's worth it if you play often. Once a year? Keep the cheap one.
+A real retro scaler, such as a RetroTINK or an OSSC, treats every line as a game drew it. It costs a lot more and it's worth it if you play often. Once a year? Keep the cheap one.
 # OR KEEP A TUBE TV
 Free on the curb and still the best picture for these machines, with no delay at all. Two cautions: they're heavier than they look, and never open one. The inside holds a dangerous charge long after it's unplugged.
 Light gun games only work on a tube. The gun reads the way that kind of screen draws.
@@ -971,6 +1135,23 @@ Light gun games only work on a tube. The gun reads the way that kind of screen d
 - Don't blow in them. It never worked. Taking it out and putting it back is what worked.
 - Use the right power supply. Some old plugs fit and are wired backwards, and that kills a console in a second.
 - Saves on old cartridges depend on a small battery that's now decades old. If the game still remembers you, enjoy it, and don't be shocked the day it doesn't.
+# WHAT DO I HAVE?
+Look at the back of the console for the best plug that it offers.
+- NES: yellow at best. The small top-loading one has antenna only.
+- Super Nintendo, Nintendo 64: S-Video, with the right cable.
+- PlayStation 1 and 2: S-Video, and component on the 2.
+- Genesis: yellow, without special cables.
+- Xbox and Wii: component. The cables are cheap.
+- GameCube: S-Video. Component needs an early model and a rare, costly cable.
+- Xbox 360, PlayStation 3 and up: HDMI. No tricks needed.
+Some TVs hide the yellow plug inside the green component one. Look for a "Video" label beside it.
+# NO PICTURE, OR BLACK AND WHITE?
+- Black and white: yellow is in the wrong hole. Or the TV expects component. Change the input setting.
+- Rolling or flickering: another cable first.
+- Nothing at all: many new TVs simply don't understand the oldest signal, called 240p. That's when a real scaler stops being a luxury.
+- Channel 3 consoles: run a channel scan in antenna mode.
+# WANT THE GAMES AND NOT THE CABLES?
+Official collections and mini consoles plug straight in over HDMI, and cost less than a good scaler. Many old favorites are a few dollars on new consoles, too.
 
 @ minecraft-server | GAMES | BEFORE YOU START A MINECRAFT SERVER | Java or Bedrock, home or hosted, how much computer you need, and the settings that keep strangers out of a kids' server.
 Ten minutes of deciding now beats moving a world later. Here's what to settle before anybody places a block.
@@ -984,7 +1165,7 @@ Ten minutes of deciding now beats moving a world later. Here's what to settle be
 - At home: no monthly fee, but it only runs when that computer does, and your upload speed decides how it feels.
 # HOW MUCH COMPUTER?
 - Plain game, a handful of friends: 2 to 4 GB of memory set aside for it.
-- Plugins and ten or more people: 6 to 8 GB.
+- Plugins and ten or more people: 8 to 10 GB.
 - Big modpacks: 8 GB and up. Some ask for a lot more.
 - Speed per core matters more than the number of cores. Most of the game runs on one.
 # DO THESE FIVE OR DON'T OPEN IT
@@ -1002,6 +1183,21 @@ Ten minutes of deciding now beats moving a world later. Here's what to settle be
 - Friends can't connect but you can: that's the network at your end, not the server.
 - It worked yesterday: the game updated itself and the server didn't. Versions have to match.
 - Players rubber-band when someone explores: new land is hard work to create. Generate the map ahead of time.
+# YOUR FIRST EVENING, IN ORDER
+1. Pick the edition and where it'll live.
+2. Start it once with nothing added, and join it yourself.
+3. Turn on the whitelist, and add two friends.
+4. Set the difficulty, and agree on the rules.
+5. Make a backup, and put it back once for practice.
+6. Now add plugins, one at a time.
+7. Invite everybody else.
+People do step 7 first. Then they do step 5 in a panic.
+# WHAT IT COSTS
+- Realms: about the price of a sandwich a month.
+- Rented hosting: roughly 5 to 20 dollars a month for a friend group. More memory costs more.
+- At home: the power bill, and your evenings.
+# THE PART NOBODY MENTIONS
+Someone has to run it. Updates, arguments, "who took my horse." Pick two people for that before you start, and say how long the server's meant to last. A world with an ending gets finished. One without one just goes quiet.
 
 @ pick-filament | MAKE + GROW | WHICH 3D PRINTING PLASTIC DO I NEED? | PLA, PETG, ABS, ASA and TPU compared by heat, strength and weather, so a 3D printed part doesn't melt in your truck.
 Most printed parts that fail were made from the wrong plastic, not printed badly. Answer three questions and it picks itself.
@@ -1026,6 +1222,23 @@ A print is a stack of thin layers, and it snaps between them like string cheese 
 - Anything touching a burner, an exhaust or a hot engine.
 # KEEP IT DRY
 Filament soaks up water from the air. If a print is stringy or pops and hisses, the spool is damp. A sealed box with a drying pack fixes that.
+# WHERE WILL IT LIVE?
+- Dashboard, or behind a truck's window: ASA. PETG will sag by August.
+- Mailbox, deck or garden: ASA, or PETG if it's cheap to replace.
+- Shower or dishwasher: PETG in the shower. Nothing printed belongs in a dishwasher.
+- Shop bracket: PETG, with extra walls.
+- Phone stand, toy or box: PLA. Don't overthink it.
+- Something with a hinge or a snap: PETG. PLA snaps once.
+- Knob on a stove: near the burners, none of them.
+# HOW HARD ARE THEY TO PRINT?
+PLA first, then PETG, TPU, ASA and ABS, then nylon. If you're new, get good at the first two. They cover nine jobs out of ten.
+# READING THE LABEL
+- "PLA+" and "tough PLA": a bit less brittle. Same trouble with heat.
+- "Silk": shiny and weaker. For looking at.
+- "High speed": melts easier. Worth it on a fast printer.
+- Wood, glow and glitter: pretty, and they grind down a brass nozzle.
+# NOT SURE?
+Print a small piece in PETG and put it where it's going to live for a week. It costs fifty cents to find out.
 # READ NEXT
 - [[find-models|Find a good model to print]]
 
@@ -1050,11 +1263,25 @@ There are millions of free models out there. A lot of them have never been print
 1. Digital calipers cost about as much as a pizza and beat a ruler every time.
 2. Measure in millimeters. Nearly every model is made in them, and a file that's 25 times too big or small was made in inches.
 3. For holes, measure across the inside. For posts, across the outside.
-4. Leave a gap. Parts that slide together need about 0.2 to 0.4 mm of room.
+4. Leave a gap. Parts that slide together need about 0.2 to 0.3 mm of room.
 5. Take photos from straight on, with a coin or ruler beside the part.
 Keep every piece of the broken one. Three chunks taped back together tell more than any photo.
 # CHECK THE LICENSE
 Free to download doesn't mean free to sell. Many designs are for personal use only, and the page says so. Characters and logos belong to somebody.
+# FIX IT BEFORE YOU GIVE UP ON IT
+Nearly right is often good enough.
+- Wrong size: scale it in the slicer. Turn off uniform scaling to stretch only one side.
+- Holes too small: drill them out. Printed plastic drills fine if you go slowly.
+- Too big for your printer: cut it in the slicer, and glue it.
+- Needs a small change: pull it into [[https://www.tinkercad.com|Tinkercad]], add a block, or cut a hole in it.
+# LOOK IN THESE PLACES TOO
+- The maker of the thing. Some companies now give away files for spare parts.
+- Hardware makers such as [[https://www.mcmaster.com|McMaster-Carr]] have exact drawings of screws, hinges and brackets, to design around.
+- NASA, museums and the [[https://3d.si.edu|Smithsonian]], for the fun of it.
+# BE KIND TO THE DESIGNER
+If you print it, post a photo and say what settings worked. That's the only pay that most of them get, and it's how the next person tells the good ones from the bad.
+# WHEN NOBODY'S MADE IT
+If it's only a bracket or a knob, that's an hour's work, not a mystery.
 # READ NEXT
 - [[pick-filament|Which plastic do I need?]]
 
@@ -1087,6 +1314,17 @@ Save both for spring, when it's growing again.
 # HARD TO KILL
 - Low light and forgetful owners: snake plant, ZZ plant, pothos.
 - Got pets that chew? Those three can make them sick. Spider plant, cast iron plant and parlor palm are on the [[https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants|ASPCA's non-toxic list]].
+# A SIMPLE CALENDAR
+- October: bring them in before the nights drop under 50 °F. Check for bugs first. Wash the windows.
+- November: move them to the bright side of the house. Cut the watering in half. Stop feeding.
+- December to February: check with a finger once a week, and turn each pot a quarter. Put the light on its timer.
+- March: new leaves show up. Water a bit more. Now you may repot and feed.
+- April: ease them back from the south window before the sun burns them.
+- Late May: outdoors, in the shade, once the frost is done.
+# IT'S LOSING LEAVES. SHOULD I WORRY?
+A few old ones at the bottom, no. A ficus drops half of its leaves every time you move it, purely out of spite, and grows them back. New leaves going brown, or soft stems, are a real problem. That's nearly always too much water.
+# WHEN THE POWER GOES OUT
+Pull them away from the windows and into the middle of the house, in one room, close together. A sheet over the top helps. Most will come through a night in the 40s. Wait to water until it's warm again.
 
 @ first-script | WEB, CODE + AI | WRITE YOUR FIRST USEFUL SCRIPT | Install Python on Windows, Mac or Linux and write a six-line program that finds the biggest files in your Downloads folder.
 You don't need a course. You need one small annoying job and about twenty minutes. This one finds what's filling up your Downloads folder. It only looks. It doesn't change or delete anything.
@@ -1166,6 +1404,19 @@ For medical, legal and money questions, use it to work out what to ask. Then ask
 - Other people's private details, and anything your workplace says to keep inside.
 - Medical records with a name on them.
 Look in the settings for whether your chats are used for training, and switch that off if you'd rather they weren't.
+# THREE TO COPY
+> Here's a letter from my insurance company. Tell me in plain words what they want, by when, and what happens if I don't. Then list anything I should ask them about.
+> 
+> I'm cooking for six on Sunday. One doesn't eat dairy. I have a ham, potatoes and carrots. Give me a plan with times, working back from noon.
+> 
+> Here are my notes for a talk. Ask me five questions that a bored person in the back row would ask.
+They say what you have, what you want and what it should look like. Swap in your own facts.
+# SHOW IT, DON'T DESCRIBE IT
+Most of them can look at a photo. A dead plant, a strange plug, an error on a screen, the inside of a fuse box, for a name and not for wiring advice. "What is this, and how sure are you?" is a good first question.
+# WHICH ONE SHOULD I USE?
+The big ones are closer together than their fans say. Try the same real job in two, on the free plan, and keep the one whose answers you had to fix less. Pay only once you hit the free limit every week. Look again in six months, because they leapfrog.
+# MAKE IT REMEMBER HOW YOU LIKE THINGS
+Look for custom instructions in the settings. "Plain words. Short. Say when you're not sure. I use Windows and an Android phone." Now you don't have to say it every time.
 # READ NEXT
 - [[spot-ai-fakes|Spot AI fakes and cloned voices]]
 
@@ -1199,3 +1450,19 @@ A domain is the one piece of a website that can't be replaced. You can rebuild t
 The only company you pay is the one you bought it from. Not sure who that is? [[https://lookup.icann.org|ICANN's lookup page]] will tell you.
 # IF IT EXPIRES
 Act today. There's usually a few weeks to renew at the normal price, then a few more at a painful one, then anyone can have it.
+# THE DAY YOU BUY IT
+1. Turn on two-step login and auto-renew.
+2. Check that the owner's name and email are yours. A confirmation email arrives. Click it, or the name can be switched off after about two weeks.
+3. Add a second way to pay.
+4. Put the renewal date in your calendar, a month early. Don't rely on their email.
+5. Write the login down where the family or your partner can find it.
+# MOVING IT SOMEWHERE ELSE
+You can leave any company you like.
+1. Most need to have been at the old place for 60 days. Some companies ask for less.
+2. Turn off the lock, and ask for the transfer code.
+3. Start the move at the new company, and pay for one year. With most endings, that gets added to what you've got left.
+4. Copy all of the DNS records first.
+It takes five to seven days. The site stays up if step 4 was done right.
+# SHOULD I BUY FIVE OF THEM?
+One good one is plenty. Buy a second if there's an obvious misspelling, or if a rival could use the `.com`. Point it at the first. Each extra is another bill, forever.
+

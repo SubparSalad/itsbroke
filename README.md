@@ -20,12 +20,13 @@ Plain HTML, CSS and JavaScript, with no framework. Visits are counted by Cloudfl
 
 - [PATCH_NOTES.md](PATCH_NOTES.md): what changed in each release, in plain language.
 - [CHANGELOG.md](CHANGELOG.md): the full technical list.
+- [RELEASING.md](RELEASING.md): how a new version is put together and published.
 
 ## What's in the repository
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The home page: services, pro tips, how a job works, tip jar and contact. |
+| `index.html` | The home page: services, pro tips, the Attempted Hacks game, how a job works, tip jar and contact. |
 | `tips/` | All 1,000 pro tips on one page, grouped by topic. |
 | `guides/` | An index and 40 how-to guides in ten categories, one folder each. Most have separate Windows, Mac and Linux steps. |
 | `pricing/` | Draft price list. Not linked or indexed yet. |
@@ -49,12 +50,12 @@ python3 src/build.py     # writes the site to dist/
 python3 -m http.server 8000 --directory dist
 ```
 
-Check it at `http://localhost:8000`, copy the contents of `dist/` over the repository root and push to `main`. GitHub Pages publishes in about a minute.
+Check it at `http://localhost:8000`. Don't copy `dist/` over the repository by hand: a release is put together and checked by `src/release.py`, and goes out in one push. The steps are in [RELEASING.md](RELEASING.md).
 
 | To change | Edit |
 | --- | --- |
 | Pro tips | `src/content/tips.txt`, one per line. The home page shuffles them on every load; the last line always comes last. |
-| Guides | `src/content/guides.txt`. Recheck the steps before changing the date shown. |
+| Guides | `src/content/guides.txt`, and batches listed in `src/content/released.txt`. Recheck the steps before changing the date shown. |
 | Services ("quests") | `src/content/quests.txt` |
 | Home, prices, privacy | `src/templates/` |
 | Footer, terms, 404 page, QR codes | `src/build.py` |

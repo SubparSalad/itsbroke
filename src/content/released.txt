@@ -1,0 +1,3 @@
+# Guide batches that are live. One name per line, matching a file in batches/ (without .txt).
+# Nothing in batches/ is built into the real site, linked, counted or put in the sitemap until its name is here.
+# A preview (--draft) or an analysis copy (--analysis) always shows everything.

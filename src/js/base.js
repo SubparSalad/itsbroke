@@ -1,4 +1,4 @@
-/* Shared by every page: motion preference, starfield, music, page-to-page loading, reveals and back-to-top. */
+/* Shared by every page: motion preference, starfield, music, page-to-page loading, the TV that switches off and on, the visitor and the hacking game's score. */
 (function(){
 'use strict';
 var d=document,
@@ -111,7 +111,7 @@ d.addEventListener('visibilitychange',function(){
 });
 
 /* ---------- Starfield: one third-resolution canvas behind the page ---------- */
-var warp=0,sc=d.createElement('canvas'),sx=sc.getContext('2d'),SW=0,SH=0,stars=[],TINT=['#32266A','#5A49A6','#9C8BE0'];
+var sc=d.createElement('canvas'),sx=sc.getContext('2d'),SW=0,SH=0,stars=[],TINT=['#32266A','#5A49A6','#9C8BE0'];
 sc.id='stars';sc.setAttribute('aria-hidden','true');d.body.insertBefore(sc,d.body.firstChild);
 function size(){
   var w=Math.ceil(innerWidth/3),h=Math.ceil(innerHeight/3);
@@ -120,19 +120,47 @@ function size(){
   SW=sc.width=w;SH=sc.height=h;sc.style.width=w*3+'px';sc.style.height=h*3+'px';stars=[];
   for(var i=0;i<Math.round(w*h/1300);i++)stars.push({x:Math.random()*w,y:Math.random()*h,z:1+(i%3)});
 }
-function draw(){
-  var boost=Math.max(level(),warp),streak=1+Math.round(warp*6);
-  if(warp>0&&!busy)warp=Math.max(0,warp-.06);      /* ease back to cruising speed after a jump */
+function draw(k){
+  k=k||1;
+  var boost=level();
   sx.clearRect(0,0,SW,SH);
   for(var i=0;i<stars.length;i++){
-    var s=stars[i];s.x-=s.z*.12*(1+boost*5);if(s.x<0){s.x+=SW;s.y=Math.random()*SH}
-    sx.fillStyle=TINT[s.z-1];sx.fillRect(s.x|0,s.y|0,streak,1);
+    var s=stars[i];s.x-=s.z*.12*k*(1+boost*5);if(s.x<0){s.x+=SW;s.y=Math.random()*SH}
+    sx.fillStyle=TINT[s.z-1];sx.fillRect(s.x|0,s.y|0,1,1);
   }
   if(on)drawEq();
 }
-function loop(){draw();requestAnimationFrame(loop)}
+/* Drawn 30 times a second whatever the screen's own rate. The stars move in 3-pixel steps, so more frames only cost battery. */
+var drawn=0;
+function loop(t){requestAnimationFrame(loop);var dt=t-drawn;if(dt<30)return;drawn=t;draw(Math.min(dt,100)/16.67)}
 addEventListener('resize',function(){size();if(calm)draw()});
 size();if(calm)draw();else requestAnimationFrame(loop);
+
+/* ---------- The old TV: the one way anything on this site leaves or arrives ----------
+   Off: the picture squashes to a bright line and the line pinches to a dot. On: the dot opens to a line and the line
+   opens to the picture. Back to Top, page changes, jumps, windows, blocks scrolling into view and announcements all use it.
+   base.css has the same two curves, for what happens before this script runs. */
+var OFF=[{transform:'none',filter:'none'},{transform:'scale(1,.004)',filter:'brightness(5)',offset:.55},{transform:'scale(0,.004)',filter:'brightness(8)'}],
+    ON=[{transform:'scale(0,.004)',filter:'brightness(8)'},{transform:'scale(1,.004)',filter:'brightness(5)',offset:.4},{transform:'none',filter:'none'}],
+    still=calm||!d.body.animate;      /* reduced motion, or a very old browser: everything just changes */
+/* How far down the page something sits. Measured from the layout, so a picture halfway through switching on doesn't fool it. */
+function topOf(e){var y=e.offsetTop;while((e=e.offsetParent))y+=e.offsetTop+e.clientTop;return y}
+/* The line forms across the middle of the part that's on screen. */
+function middle(e){
+  var h=e.offsetHeight,t=topOf(e)-scrollY,a=Math.max(0,-t),b=Math.min(h,innerHeight-t);
+  e.style.transformOrigin='50% '+Math.round(b>a?(a+b)/2:h/2)+'px';
+}
+function tvOff(e,done){
+  if(still){if(done)done();return}
+  middle(e);e.animate(OFF,{duration:360,easing:'cubic-bezier(.4,0,.8,.2)',fill:'forwards'}).onfinish=function(){if(done)done()};
+}
+function tvOn(e,done){
+  if(still){if(done)done();return}
+  middle(e);e.animate(ON,{duration:480,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=function(){tvClear(e);e.style.transformOrigin='';if(done)done()};
+}
+/* Let go of a finished picture. The stylesheet's own animations carry a name and are left alone. */
+function tvClear(e){if(e.getAnimations)e.getAnimations().forEach(function(x){if(!x.animationName)x.cancel()})}
+IB.tvOn=tvOn;IB.tvOff=tvOff;IB.tvClear=tvClear;
 
 /* ---------- Per-page setup: runs on first load and again after every page change ---------- */
 var wrap,rest,show,hues={};
@@ -159,22 +187,29 @@ function setupPage(){
     es.forEach(function(e){e.target.classList.toggle('off',!e.isIntersecting)});
   },{rootMargin:'120px 0px'});
   [].forEach.call(d.querySelectorAll('main>*,.foot'),function(b){rest.observe(b)});
-  if(calm)return;
-  /* Blocks that start below the fold scan in the first time they're reached. What's on screen is left alone. */
+  if(still)return;
+  /* Blocks that start below the fold switch on the first time they're reached. What's on screen is left alone. */
   show=new IntersectionObserver(function(es){
-    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');show.unobserve(e.target)}});
+    if(busy||moving)return;      /* a page squashed to a line has everything "on screen" at once: settle() sorts it out afterwards */
+    es.forEach(function(e){if(e.isIntersecting&&show){show.unobserve(e.target);e.target.classList.add('in');tvOn(e.target)}});
   },{rootMargin:'0px 0px -48px 0px'});
+  /* A block made of cards (or of one part per system) leaves the switching on to them: nothing switches on inside something that is. */
   [].forEach.call(d.querySelectorAll('main>*,.foot,.cards>li,.os>div'),function(b){
-    if(b.getBoundingClientRect().top>innerHeight*.94){b.classList.add('rv');show.observe(b)}
+    if(b.getBoundingClientRect().top>innerHeight*.94&&!b.querySelector('.cards>li,.os>div')){b.classList.add('rv');show.observe(b)}
   });
 }
 /* ---------- Announcements, the visitor and the cheat code ---------- */
-var toast,toastT;
-function say(msg){
-  if(!toast){toast=d.createElement('p');toast.className='toast';toast.setAttribute('role','status');d.body.appendChild(toast)}
-  clearTimeout(toastT);toast.classList.remove('on');toast.textContent=msg;void toast.offsetWidth;toast.classList.add('on');
-  toastT=setTimeout(function(){toast.classList.remove('on')},Math.max(4200,msg.length*95));
+var toast=d.createElement('p'),toastT;
+toast.className='toast';toast.setAttribute('role','status');d.body.appendChild(toast);
+function say(msg,note){
+  clearTimeout(toastT);tvClear(toast);toast.textContent=msg;
+  if(note){var b=d.createElement('span');b.textContent=note;toast.appendChild(b)}
+  toast.classList.add('on');tvOn(toast);
+  /* the box is only ever see-through, never taken away: a screen reader can miss news put into a region that was hidden a moment before */
+  toastT=setTimeout(function(){tvOff(toast,function(){toast.classList.remove('on');toast.textContent='';tvClear(toast)})},Math.max(4200,toast.textContent.length*95));
 }
+IB.say=say;
+function hush(){clearTimeout(toastT);tvClear(toast);toast.classList.remove('on');toast.textContent=''}
 var HEAD='<svg viewBox="0 0 19 13" shape-rendering="crispEdges" aria-hidden="true"><path fill="#7CFF6B" d="M4 0h1v1H4zM14 0h1v1h-1zM5 1h1v1H5zM13 1h1v1h-1zM6 2h7v1H6zM4 3h11v1H4zM3 4h13v1H3zM2 5h15v5H2zM3 10h13v1H3zM4 11h11v1H4zM5 12h9v1H5z"/><path fill="#F5F0FF" d="M3 6h4v3H3zM12 6h4v3h-4z"/><path class="eye" fill="#0B0620" d="M4 7h2v2H4zM13 7h2v2h-2z"/><path fill="#0B0620" d="M8 11h3v1H8z"/></svg>',
     /* His jokes are the hints for the Secret Level: the wheel first, the riddle once the wheel is right, then gloating. */
     HINTS=[[
@@ -195,6 +230,25 @@ var HEAD='<svg viewBox="0 0 19 13" shape-rendering="crispEdges" aria-hidden="tru
     ]],told=[0,0,0],
     peek,peekT;
 IB.stage=0;
+/* ---------- Attempted Hacks: five ways in, and which of them this visitor has found ----------
+   The score is kept in this tab (sessionStorage), so it survives page changes and a reload, and goes when the tab is closed. */
+var WAYS=['login','alien','cheat','tv','chest'],SAVE='itsbroke-hacks';
+function clean(){return {tries:0,login:0,alien:0,cheat:0,tv:0,chest:0}}
+function save(){try{sessionStorage.setItem(SAVE,JSON.stringify(IB.score))}catch(e){}}
+IB.score=clean();
+function load(){try{var kept=JSON.parse(sessionStorage.getItem(SAVE))||{},s=clean();for(var way in s){var v=Math.floor(+kept[way]);if(v>0&&v<1e6)s[way]=v}IB.score=s}catch(e){}}
+load();
+IB.found=function(){return WAYS.filter(function(k){return IB.score[k]>0}).length};
+IB.reset=function(){IB.score=clean();save();hush();if(IB.board)IB.board()};
+/* Count an attempt, or a way in. Returns the news to announce when it's the first time for that way in. */
+IB.bump=function(k){
+  var s=IB.score,first=k!=='tries'&&!s[k];
+  s.tries++;if(k!=='tries')s[k]++;
+  save();if(IB.board)IB.board(k,first);
+  if(!first)return '';
+  var n=IB.found();
+  return (n===5?'THAT\u2019S ALL FIVE WAYS IN. YOUR ENDING IS':'WAY IN '+n+' OF 5. YOUR SCORE IS')+(IB.board?' UNDER ATTEMPTED HACKS.':' ON THE HOME PAGE, UNDER ATTEMPTED HACKS.');
+};
 IB.hint=function(){var h=HINTS[IB.stage];return h[told[IB.stage]++%h.length]};
 function hidePeek(){clearTimeout(peekT);if(peek&&peek.parentNode)peek.parentNode.removeChild(peek);peek=null}
 function peekSoon(ms){clearTimeout(peekT);peekT=setTimeout(peekNow,ms)}
@@ -213,25 +267,30 @@ function peekNow(){
   var me=peek;
   me.addEventListener('click',function(){
     if(me.classList.contains('got'))return;
-    me.classList.remove('up');me.style.visibility='visible';me.classList.add('got');say(IB.hint());
+    me.classList.remove('up');me.style.visibility='visible';me.classList.add('got');say(IB.hint(),IB.bump('alien'));
     setTimeout(function(){if(peek===me)hidePeek();peekSoon(20000)},calm?0:260);
   });
   clearTimeout(peekT);peekT=setTimeout(function(){hidePeek();peekSoon(14000+Math.random()*12000)},4700);
 }
 /* Up up down down left right left right B A. On a phone: five quick taps on the arcade cabinet's control panel. */
 var CODE='ArrowUp ArrowUp ArrowDown ArrowDown ArrowLeft ArrowRight ArrowLeft ArrowRight b a'.split(' '),keyAt=0,taps=0,tapT;
-function cheat(){var on=d.documentElement.classList.toggle('cheat');say(on?'CHEAT ACTIVATED: GREEN SCREEN MODE':'CHEAT OFF. BACK TO COLOR.');return on}
+function cheat(){var on=d.documentElement.classList.toggle('cheat');if(IB.green)IB.green(on);return on}
 IB.cheat=cheat;
+/* The chest switches the green screen on too. If the code's first use then switches it off, "CHEAT OFF" would sit oddly beside "WAY IN". */
+function code(){var on=cheat(),news=IB.bump('cheat');say(on?'CHEAT ACTIVATED: GREEN SCREEN MODE':news?'CHEAT CODE ACCEPTED. BACK TO COLOR.':'CHEAT OFF. BACK TO COLOR.',news)}
 d.addEventListener('keydown',function(e){
-  if(e.target&&e.target.tagName==='INPUT')return;
+  /* Typing somewhere, a shortcut such as Ctrl+B, or a key held down until it repeats: none of those is the code, or a grab. */
+  var at=e.target;
+  if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||(at&&(at.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(at.tagName))))return;
   var k=e.key&&e.key.length===1?e.key.toLowerCase():e.key;
   keyAt=k===CODE[keyAt]?keyAt+1:(k===CODE[0]?(keyAt===2?2:1):0);
-  if(keyAt===CODE.length){keyAt=0;cheat()}
+  if(keyAt===CODE.length){keyAt=0;code()}
+  if(k==='g'&&peek)peek.click();      /* G for grab: catching him without a mouse */
 });
 d.addEventListener('click',function(e){
   if(!e.target.closest||!e.target.closest('.deck'))return;
   clearTimeout(tapT);tapT=setTimeout(function(){taps=0},1500);
-  if(++taps===5){taps=0;cheat()}
+  if(++taps===5){taps=0;code()}
 });
 function leavePage(){
   hidePeek();
@@ -239,87 +298,92 @@ function leavePage(){
   if(rest)rest.disconnect();if(show)show.disconnect();rest=show=null;
 }
 
-/* ---------- Back to top: power the screen off here, power it on at the top ---------- */
-var busy=false;
-function jump(y){
-  var r=d.documentElement,was=r.style.scrollBehavior;
-  /* 'instant' overrides the page's smooth scrolling; the style swap covers browsers that don't know the word */
-  r.style.scrollBehavior='auto';
-  try{scrollTo({top:y||0,left:0,behavior:'instant'})}catch(e){scrollTo(0,y||0)}
-  requestAnimationFrame(function(){r.style.scrollBehavior=was});
+/* ---------- Moving around a page: switch off here, switch on there ---------- */
+var busy=false,moving=false,doing,queued=null,late=false;
+/* Scrolling is only smooth when scripts are off (base.css), so a jump is a plain one; older browsers don't know the word 'instant'. */
+function jump(y){try{scrollTo({top:y||0,left:0,behavior:'instant'})}catch(e){scrollTo(0,y||0)}}
+function focusOn(e){if(e)try{e.focus({preventScroll:true})}catch(x){}}
+function focusTop(){focusOn(d.querySelector('.hud .mark'))}
+/* A heading or a whole block takes the keyboard only once it's told it may. No frame is drawn round it (see base.css). */
+function stand(e){if(e&&e.tabIndex<0&&!e.hasAttribute('tabindex'))e.setAttribute('tabindex','-1');focusOn(e)}
+/* Whatever is on screen after a jump arrives with the picture, so it doesn't switch on a second time by itself. */
+function settle(){
+  if(show)[].forEach.call(d.querySelectorAll('.rv:not(.in)'),function(b){if(topOf(b)<scrollY+innerHeight){show.unobserve(b);b.classList.add('in')}});
 }
-function focusTop(){var m=d.querySelector('.hud .mark');if(m)try{m.focus({preventScroll:true})}catch(e){}}
-function origin(){wrap.style.transformOrigin='50% '+Math.round(scrollY+innerHeight/2-wrap.offsetTop)+'px'}
-function toTop(){
-  if(busy||moving)return;
-  if(calm||!wrap||!wrap.animate){jump();focusTop();return}
-  busy=true;origin();
+/* One cut at a time. A click during one waits for it to finish, and the last such click wins. If that one asks for the very cut that's under way, nothing waits. */
+function cut(move,done,key){
+  if(moving)return;
+  if(busy){queued=key!==doing?function(){cut(move,done,key)}:null;return}
+  hidePeek();busy=true;doing=key;kept=null;
   var w=wrap;
-  /* off: squash to a bright line, then pinch the line to a dot */
-  w.animate([{transform:'none',filter:'none'},
-             {transform:'scale(1,.004)',filter:'brightness(5)',offset:.55},
-             {transform:'scale(0,.004)',filter:'brightness(8)'}],{duration:360,easing:'cubic-bezier(.4,0,.8,.2)',fill:'forwards'})
-  .onfinish=function(){
-    jump();focusTop();origin();
-    /* on: the dot opens to a line, the line opens to the page */
-    var up=w.animate([{transform:'scale(0,.004)',filter:'brightness(8)'},
-                      {transform:'scale(1,.004)',filter:'brightness(5)',offset:.4},
-                      {transform:'none',filter:'none'}],{duration:480,easing:'cubic-bezier(.2,.8,.2,1)'});
-    up.onfinish=function(){w.getAnimations().forEach(function(x){x.cancel()});w.style.transformOrigin='';busy=false;catchUp()};
-  };
+  tvOff(w,function(){move();settle();tvOn(w,function(){settle();busy=false;if(done)done();catchUp()})});
 }
-
-/* ---------- Jumps within a page: warp there instead of scrolling ----------
-   Back to Top switches the screen off and on. A jump to a section is its own thing: the page rushes
-   toward you and fades, the stars streak past, and the destination pulls into place and blinks. */
-function warpTo(dest,hash){
-  if(busy||moving)return;
-  busy=true;d.documentElement.classList.add('moving');
-  var w=wrap,y=Math.max(0,Math.round(dest.getBoundingClientRect().top+scrollY-16));   /* measured before anything moves */
-  origin();warp=1.3;
-  w.animate([{transform:'none',opacity:1},{transform:'scale(1.4)',opacity:0}],{duration:240,easing:'steps(6)',fill:'forwards'})
-  .onfinish=function(){
-    try{history.replaceState({y:scrollY,i:idx},'');idx++;history.pushState({i:idx},'',hash)}catch(e){}
-    jump(y);origin();
-    var inn=w.animate([{transform:'scale(.7)',opacity:0},{transform:'none',opacity:1}],{duration:320,easing:'steps(8)'});
-    inn.onfinish=function(){
-      w.getAnimations().forEach(function(x){x.cancel()});w.style.transformOrigin='';busy=false;d.documentElement.classList.remove('moving');catchUp();
-      dest.classList.remove('landed');void dest.offsetWidth;dest.classList.add('landed');
-      if(!dest.hasAttribute('tabindex'))dest.setAttribute('tabindex','-1');
-      try{dest.focus({preventScroll:true})}catch(e){}
-    };
-  };
+function toTop(){cut(function(){jump();focusTop()},null,'#top')}
+/* A landing spot is 16 pixels above the block. If the page above it changes height just after landing, land again, unless the visitor has moved on. */
+var target=null,kept=null;      /* kept: after a reload or a return from somewhere else, [how far down the reader was last time, where that put them now] */
+function land(e){jump(Math.max(0,topOf(e)-16));target={e:e,y:Math.round(scrollY)}}
+function put(){jump(kept[0]);kept[1]=Math.round(scrollY)}
+IB.land=function(){
+  if(kept){if(Math.abs(scrollY-kept[1])<400&&Math.abs(scrollY-kept[0])>1){put();settle()}return}      /* same rule as below: not if the reader has moved on */
+  if(!target){var e=byHash(location.hash);if(!e||e.id==='top'||Math.abs(topOf(e)-16-scrollY)>160)return;target={e:e,y:Math.round(scrollY)}}
+  if(d.contains(target.e)&&Math.abs(scrollY-target.y)<400&&Math.abs(topOf(target.e)-16-scrollY)>1){land(target.e);settle()}
+};
+var parsed=false,keepT;d.addEventListener('DOMContentLoaded',function(){parsed=true});
+['wheel','touchmove','keydown','pointerdown'].forEach(function(k){addEventListener(k,function(){
+  target={e:null,y:0};kept=null;
+  /* moved before the page finished arriving: the browser's own late jump to the #part would drag them back */
+  if(!parsed&&location.hash.length>1)try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}
+},{passive:true})});
+/* Where the reader is on this page: how far down, and which link the keyboard is on (a, when a click says so). It's kept in the
+   history entry, so Back and Forward can return to both. */
+function spot(a){
+  a=a||d.activeElement;
+  var i=wrap&&a&&a.matches&&a.matches('a[href]')&&wrap.contains(a)?[].indexOf.call(wrap.querySelectorAll('a[href]'),a):-1;
+  return {y:Math.round(scrollY),f:i<0?null:[i,a.href]};
+}
+function keep(s){try{history.replaceState(s||spot(),'')}catch(e){}}
+function keepSoon(){clearTimeout(keepT);keepT=setTimeout(function(){if(!moving&&!busy&&norm(location.pathname)===here)keep()},200)}
+addEventListener('scroll',keepSoon,{passive:true});d.addEventListener('focusin',keepSoon);
+/* Arriving: the keyboard and the screen reader land where the eyes do. On a return that's the link the reader left by;
+   otherwise the #part, or the page's heading. */
+function arrive(s,t){
+  var l=s&&s.f&&wrap.querySelectorAll('a[href]')[s.f[0]];
+  if(l&&l.href===s.f[1])focusOn(l);else stand(t||wrap.querySelector('h1')||d.querySelector('.hud .mark'));
+}
+function jumpTo(dest,hash,a){
+  cut(function(){
+    keep(spot(a));try{if(location.hash!==hash){history.pushState({},'',hash);history.scrollRestoration='manual'}}catch(e){}
+    land(dest);
+  },function(){stand(dest)},hash);
 }
 
 /* ---------- Page changes without a reload, so the music never stops ----------
    A link to another page of this site is fetched and its content swapped in. Anything unexpected
    (a failed fetch, a page built differently, an old browser) falls back to an ordinary page load. */
-var soft=!!(window.fetch&&window.DOMParser&&window.URL&&window.Promise&&history.pushState),here=norm(location.pathname),moving=false,
-    idx=(history.state&&history.state.i)||0;      /* this page's place in the visit, so Back and Forward slide the right way */
+var soft=!!(window.fetch&&window.DOMParser&&window.URL&&window.Promise&&history.pushState),here=norm(location.pathname);
 /* The head's links (icon, fonts, stylesheet) are written relative to the first page. Pin them to full addresses so they still point at the right files once the address changes. */
 [].forEach.call(d.querySelectorAll('head link[href],.hud a[href]'),function(l){l.href=l.classList.contains('mark')?l.href.split('#')[0]:l.href});
-try{history.replaceState(history.state,'',location.href)}catch(e){soft=false}
+/* Every history entry this script has seen carries a note ({} at least), and the script, not the browser, puts the reader back
+   where an entry was left: that is what lets Back and Forward within a page use the TV like any other jump. See back(). */
+try{history.replaceState(history.state||{},'',location.href);history.scrollRestoration='manual'}catch(e){soft=false}
 function norm(p){return p.replace(/index\.html$/,'')}
+/* A mangled #part in a link must not stop a page change halfway. */
+function byHash(h){try{return h.length>1?d.getElementById(decodeURIComponent(h.slice(1))):null}catch(e){return null}}
 function abs(doc,sel,attr,base){var n=doc.querySelector(sel);return n?new URL(n.getAttribute(attr),base).href:''}
-var leaving=[];
-function slideAll(w,frames,opt,done){
-  var parts=[].filter.call(w.querySelectorAll('main>*,.foot'),function(e){return e.getClientRects().length}),last;
-  parts.forEach(function(e){last=e.animate(frames,opt);if(opt.fill)leaving.push(last)});
-  if(last)last.onfinish=done;else done();
-}
-function go(href,push,y,back){
-  if(moving||busy)return;moving=true;
-  var u=new URL(href,location.href),dir=back?1:-1,old=wrap,slide=!calm&&old&&old.animate,fresh=null,
-      cur=d.querySelector('link[rel="stylesheet"]');
-  /* The old screen scrolls off (left going forward, right going back) while the next page is fetched. */
-  d.documentElement.classList.add('moving');
-  var out=slide?new Promise(function(done){
-    slideAll(old,[{transform:'none'},{transform:'translateX('+dir*110+'vw)'}],{duration:240,easing:'steps(9)',fill:'forwards'},done);
-  }):Promise.resolve();
-  var page=fetch(u.href).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(text){
+/* A page that never answers is given up on after a while, and loaded the ordinary way. (AbortSignal.timeout would be shorter, but iPhones before 2022 don't have it.) */
+function limit(ms){if(!window.AbortController)return {};var c=new AbortController();setTimeout(function(){c.abort()},ms);return {signal:c.signal}}
+function go(href,push,was,a,dark){
+  if(moving)return;
+  if(busy){if(push)queued=function(){go(href,push,was,a)};return}
+  moving=true;kept=null;
+  var from=location.href,u=new URL(href,from),old=wrap,fresh=null,cur=d.querySelector('link[rel="stylesheet"]');
+  hidePeek();d.documentElement.classList.add('moving');
+  /* The old page switches off while the next one is fetched. (dark: it already has.) */
+  var out=dark?Promise.resolve():new Promise(function(ok){tvOff(old,ok)});
+  var page=fetch(u.href,limit(10000)).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(text){
     var doc=new DOMParser().parseFromString(text,'text/html'),nw=doc.querySelector('.wrap'),
         css=abs(doc,'link[rel="stylesheet"]','href',u),homejs=abs(doc,'script[src*="assets/home.js"]','src',u);
-    if(!nw||!css||!cur)throw 0;
+    if(!nw||!css||!cur||nw.querySelector('[data-full-load]')||old.querySelector('[data-full-load]'))throw 0;
     var got={doc:doc,nw:nw,homejs:homejs};
     if(cur.href===css)return got;
     /* the other kind of page has its own stylesheet: fetch it switched off, then switch over in one step */
@@ -330,8 +394,20 @@ function go(href,push,y,back){
   });
   Promise.all([page,out]).then(function(r){
     var got=r[0];
+    /* Back or Forward was pressed while this page was on its way. Drop it, spare stylesheet and all, and fetch what the address bar asks for. */
+    if(push&&location.href!==from){
+      if(fresh){fresh.onload=fresh.onerror=null;d.head.removeChild(fresh)}
+      /* ...to another part of the page that never left: switch it back on there, as it was (a fresh copy would forget the game) */
+      if(norm(location.pathname)===here){
+        var s0=history.state||{},t0=byHash(location.hash);
+        d.documentElement.classList.remove('moving');tvClear(old);
+        if(t0&&s0.y==null)land(t0);else{target=null;jump(s0.y||0)}
+        settle();tvOn(old,function(){settle();moving=late=false;arrive(s0,t0);catchUp()});return;
+      }
+      moving=late=false;go(location.href,false,history.state,null,true);return;
+    }
     leavePage();
-    if(push){try{history.replaceState({y:scrollY,i:idx},'')}catch(e){}idx++;history.pushState({i:idx},'',u.href)}
+    if(push){keep(spot(a));history.pushState({},'',u.href);history.scrollRestoration='manual'}
     here=norm(u.pathname);d.title=got.doc.title;
     /* clearing the handlers matters: each one remembers the page it was made on, and so on back to the first */
     if(fresh){fresh.onload=fresh.onerror=null;fresh.media='all';cur.parentNode.removeChild(cur)}
@@ -345,28 +421,42 @@ function go(href,push,y,back){
     /* the top bar is the same everywhere, so the one already on screen stays */
     var bar=old.querySelector('.hud'),spare=next.querySelector('.hud');
     if(bar&&spare)next.replaceChild(bar,spare);
+    next.classList.add('swapped');      /* the whole page switches on, so its first block doesn't do it again */
     old.parentNode.replaceChild(next,old);
-    /* a finished slide still holds on to what it moved: let go, so the old page can be cleared from memory */
-    if(old.getAnimations)old.getAnimations({subtree:true}).forEach(function(x){x.cancel()});
-    leaving.forEach(function(x){x.cancel()});leaving=[];
+    tvClear(old);      /* a finished animation holds on to what it moved: let go, so the old page can be cleared from memory */
     [].forEach.call(d.querySelectorAll('script[data-page]'),function(s){s.parentNode.removeChild(s)});
-    var t=u.hash&&d.getElementById(decodeURIComponent(u.hash.slice(1)));
-    if(t){jump(0);jump(Math.max(0,Math.round(t.getBoundingClientRect().top+scrollY-16)))}else jump(y||0);
-    setupPage();focusTop();
+    var t=byHash(u.hash),y=was&&was.y;
+    /* a place to go back to is held (kept) while the page finishes arriving: it is taller for a moment, and a phone would land short */
+    if(t&&y==null)land(t);else{target=null;if(y){kept=[y,0];put()}else jump(0)}
+    setupPage();arrive(was,t);
+    if(d.fonts&&d.fonts.ready)d.fonts.ready.then(IB.land);      /* the other stylesheet loads the lettering again, and the page is taller until it has */
     if(got.homejs){var s=d.createElement('script');s.src=got.homejs;s.setAttribute('data-page','');d.head.appendChild(s)}
-    function done(){d.documentElement.classList.remove('moving');moving=false;catchUp()}
-    /* ...and the new screen scrolls in from the other side. */
-    if(slide)slideAll(next,[{transform:'translateX('+(-dir*110)+'vw)'},{transform:'none'}],{duration:300,easing:'steps(11)'},done);
-    else done();
-  }).catch(function(){location.href=u.href});
+    d.documentElement.classList.remove('moving');
+    tvOn(next,function(){IB.land();settle();moving=false;catchUp()});
+  }).catch(function(){out.then(function(){if(u.href===location.href)location.reload();else location.href=u.href})});
 }
-/* Back or Forward pressed during a page change or a jump: once things settle, go where the address bar says. */
-function catchUp(){if(soft&&!moving&&!busy&&norm(location.pathname)!==here)go(location.href,false,history.state&&history.state.y,true)}
+/* Back or Forward. Another page is fetched. Another part of this page gets the same cut as a clicked jump, to wherever that entry was left. */
+function back(s){
+  if(busy||moving){late=true;return}      /* halfway through a move: catchUp() comes back to it */
+  late=false;
+  if(norm(location.pathname)!==here){if(soft)go(location.href,false,s);return}
+  /* No note: the browser has just jumped to a #part by itself (reduced motion, or a part this page doesn't have). Leave it be, and leave a
+     blank note: where it ended up is written in by the scrolling. */
+  if(!s){keep({});return}
+  var t=byHash(location.hash),y=s.y;
+  cut(function(){if(t&&y==null)land(t);else{target=null;jump(y||0)}},function(){arrive(s,t)});
+}
+/* When a move ends: first anything Back or Forward asked for meanwhile, so the page ends where the address bar says; then a click that waited. */
+function catchUp(){
+  var q=queued;queued=null;
+  if(late||norm(location.pathname)!==here)back(history.state);else if(q)q();
+}
 /* The browser can bring back a page frozen halfway through leaving. Put its content back on screen. */
 addEventListener('pageshow',function(e){
   if(!e.persisted)return;
-  if(wrap&&wrap.getAnimations)wrap.getAnimations({subtree:true}).filter(function(x){return !x.animationName}).forEach(function(x){x.cancel()});
-  d.documentElement.classList.remove('moving');moving=busy=false;
+  if(wrap)tvClear(wrap);
+  d.documentElement.classList.remove('moving');moving=busy=late=false;queued=null;
+  load();if(IB.board)IB.board();
 });
 d.addEventListener('click',function(e){
   if(e.defaultPrevented||e.button)return;
@@ -378,21 +468,40 @@ d.addEventListener('click',function(e){
   var u=new URL(a.href,location.href);
   if(u.origin!==location.origin)return;
   if(norm(u.pathname)===norm(location.pathname)){                       /* a jump within this page */
-    if(u.hash.length<2){if(u.pathname!==location.pathname||!u.search){e.preventDefault();toTop()}return}
-    if(calm||!wrap||!wrap.animate)return;
+    if(u.hash.length<2){if(u.pathname!==location.pathname||!u.search||u.search===location.search){e.preventDefault();toTop()}return}
     if(u.hash==='#top'){e.preventDefault();toTop();return}
-    var dest=d.getElementById(decodeURIComponent(u.hash.slice(1)));
-    if(dest){e.preventDefault();warpTo(dest,u.hash)}
+    if(still)return;
+    var dest=byHash(u.hash);
+    if(dest){e.preventDefault();jumpTo(dest,u.hash,a)}
     return;
   }
   if(!soft||!/(\/|\.html)$/.test(u.pathname))return;
-  e.preventDefault();go(u.href,true);
+  /* The cafe brings its own scripts, so going there or leaving is an ordinary page load. Newer browsers play the TV across it
+     themselves (see @view-transition in base.css). For the rest, switch off here before leaving. */
+  if(/\/cafe\/$/.test(norm(u.pathname))||wrap.querySelector('[data-full-load]')){
+    if(still||window.CSSViewTransitionRule)return;
+    e.preventDefault();if(busy||moving)return;
+    moving=true;tvOff(wrap,function(){location.href=u.href});return;
+  }
+  e.preventDefault();go(u.href,true,null,a);
 });
-addEventListener('popstate',function(e){
-  var i=(e.state&&e.state.i)||0,back=i<idx;idx=i;
-  if(!soft||norm(location.pathname)===here)return;      /* a jump within the page: the browser handles it */
-  go(location.href,false,e.state&&e.state.y,back);
-});
+/* Pointing at a link, or putting a finger on it, starts fetching that page, so it's usually there by the time of the click. */
+var warmed={};
+function warm(e){
+  var a=soft&&e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;
+  var u=new URL(a.href,location.href),k=u.origin+u.pathname;
+  if(u.origin!==location.origin||warmed[k]||norm(u.pathname)===here||!/(\/|\.html)$/.test(u.pathname)||(navigator.connection&&navigator.connection.saveData))return;
+  warmed[k]=1;fetch(k).then(function(r){return r.text()}).catch(function(){warmed[k]=0});
+}
+d.addEventListener('pointerover',warm,{passive:true});d.addEventListener('touchstart',warm,{passive:true});
+addEventListener('popstate',function(e){back(e.state)});
 
+/* CONTINUE? counts down from nine, over and over, on every page that asks. */
+if(!calm)setInterval(function(){var c=d.querySelector('.count');if(c&&!d.hidden)c.textContent=(+c.textContent+9)%10},1000);
+
+/* A reload, or Back from another site: the reader goes back where this entry was left, and stays there while the page finishes arriving. */
+if(history.state&&history.state.y!=null){kept=[history.state.y,0];put()}
 setupPage();
+addEventListener('load',function(){IB.land()});
+if(d.fonts&&d.fonts.ready)d.fonts.ready.then(function(){IB.land()});
 })();

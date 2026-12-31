@@ -170,7 +170,7 @@ def scene():
     return ('<svg class="tv" id="tv" viewBox="0 -9 64 65" shape-rendering="crispEdges" role="img" aria-label="An old TV with a sad face, wired to a smoking game console">'
             f'<path fill="{PAL["n"]}" opacity=".5" d="M0 55h64v1H0z"/>{layer(set_)}'
             f'<g class="sad"><g class="face">{layer(sad)}</g><rect class="static" x="13" y="13" width="29" height="2" fill="{PAL["m"]}"/>{layer(crack)}{puff}{smoke}</g>'
-            f'<g class="happy">{layer(happy)}<g class="spark">{layer(stars_)}</g></g><g class="bolt">{layer(bolt)}</g></svg>')
+            f'<g class="happy"><g class="lit">{layer(happy)}</g><g class="spark">{layer(stars_)}</g></g><g class="bolt">{layer(bolt)}</g></svg>')
 
 if __name__ == "__main__":
     h = '<body style="background:#1B1040;margin:10px">' + "".join(f'<span style="display:inline-block;width:150px;margin:6px">{two_frame(f)}</span>' for f in ICONS)
