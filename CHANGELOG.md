@@ -9,8 +9,11 @@ Every release is kept as a branch, so any version can be browsed or downloaded a
 | Version | Branch |
 | --- | --- |
 | 3.7.0 | `backup/v3.7.0` |
+| 3.5.0 analysis copy (not released) | `backup/v3.5.0-analysis-unoptimized` |
+| 3.5.0 draft (not released) | `backup/v3.5.0-draft` |
 | 3.4.1 | `backup/v3.4.1` |
 | 3.4.0 | `backup/v3.4.0` |
+| 3.4.0 draft | `backup/v3.4.0-draft` |
 | 3.3.0 | `backup/v3.3.0` |
 | 3.2.1 draft | `backup/v3.2.1-draft` |
 | 3.2.0 draft | `backup/v3.2.0-draft` |
@@ -43,7 +46,7 @@ Follows 3.4.1. The numbers 3.5 and 3.6 were used for work that was never release
 - One animation everywhere: the old TV switching off and on, which BACK TO TOP always had, now plays for page changes, jumps within a page, Back and Forward, quest windows and the first screen. The warp and slide effects are gone.
 - Shared styles for headings, buttons, the CONTINUE box and the footer, so every page matches. Every page ends with the same CONTINUE box.
 - Jumps land with the heading in view, including after fonts load and on Back and Forward.
-- Tips and guides re-read: 41 tips and about 170 guide lines reworded. Tips that disagreed with guides now agree. Facts brought up to date: Gmail pulling mail by POP ends January 2027, Netflix casting, Windows 10 extended updates, Apple Business and the PlayStation reset steps. American phrasing throughout, and examples use a made-up town.
+- Tips and guides re-read: 41 tips and about 170 guide lines reworded. Tips that disagreed with guides now agree. Facts brought up to date: Windows 10 extended security updates now run to October 2027. American phrasing throughout, and examples use a made-up town.
 - The terms page no longer mentions ads. The privacy page says there are none.
 - Text contrast raised where it was low. Buttons keep their shape in Windows high-contrast mode.
 
